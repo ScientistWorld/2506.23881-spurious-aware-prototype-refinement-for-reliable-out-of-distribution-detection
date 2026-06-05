@@ -9,60 +9,38 @@
           "id_accuracy": 100.0
         },
         "sprod_softmax": {
-          "auroc": 99.99659722222222,
+          "auroc": 99.99645833333334,
           "fpr95": 0.0,
-          "aupr_in": 99.99659833618625,
+          "aupr_in": 99.99645903758565,
           "id_accuracy": 100.0
         },
         "initial_prototype": {
-          "auroc": 80.521875,
-          "fpr95": 74.0,
-          "aupr_in": 84.68601544607426,
-          "id_accuracy": 67.83333333333333
+          "auroc": 80.51909722222223,
+          "fpr95": 73.83333333333333,
+          "aupr_in": 84.68984329550744,
+          "id_accuracy": 67.91666666666667
         }
       }
     },
     "synthetic_spurious_ood_hard": {
       "results": {
         "sprod": {
-          "auroc": 92.54659722222223,
+          "auroc": 92.55402777777778,
           "fpr95": 36.833333333333336,
-          "aupr_in": 92.93980948314176,
-          "id_accuracy": 100.0
+          "aupr_in": 92.94688519899542,
+          "id_accuracy": 99.91666666666667
         },
         "sprod_softmax": {
-          "auroc": 97.66381944444444,
-          "fpr95": 12.833333333333332,
-          "aupr_in": 97.97299250008096,
-          "id_accuracy": 100.0
+          "auroc": 97.66965277777777,
+          "fpr95": 12.5,
+          "aupr_in": 97.97620955026095,
+          "id_accuracy": 99.91666666666667
         },
         "initial_prototype": {
-          "auroc": 56.85083333333334,
+          "auroc": 56.85444444444444,
           "fpr95": 99.16666666666667,
-          "aupr_in": 70.69695983389666,
-          "id_accuracy": 63.16666666666667
-        }
-      }
-    },
-    "synthetic_scoring_ablation": {
-      "results": {
-        "sprod": {
-          "auroc": 100.0,
-          "fpr95": 0.0,
-          "aupr_in": 100.0,
-          "id_accuracy": 100.0
-        },
-        "sprod_softmax": {
-          "auroc": 100.0,
-          "fpr95": 0.0,
-          "aupr_in": 100.0,
-          "id_accuracy": 100.0
-        },
-        "initial_prototype": {
-          "auroc": 100.0,
-          "fpr95": 0.0,
-          "aupr_in": 100.0,
-          "id_accuracy": 100.0
+          "aupr_in": 70.69844243716472,
+          "id_accuracy": 63.33333333333333
         }
       }
     }

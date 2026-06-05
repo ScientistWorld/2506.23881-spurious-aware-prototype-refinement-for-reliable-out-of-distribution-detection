@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU test job to run the new SPROD softmax scoring ablation and surface the generated metrics for reference/doc updates."
+notes: "Strict CPU validation job after adding sprod_softmax to the schema and removing the trivial scoring-ablation target."

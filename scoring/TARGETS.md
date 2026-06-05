@@ -6,6 +6,7 @@ Improve ID-versus-spurious-OOD separation on the controlled feature benchmark.
 
 - **Metric**: `auroc` (higher is better)
 - **Companion metric**: `fpr95` (lower is better)
+- **Included comparisons**: `initial_prototype`, `sprod_softmax`, `sprod`
 - **Run**: `scripts/reproduce.sh`, then `scripts/evaluate.sh`
 
 ## Constraint: synthetic_spurious_ood
@@ -21,6 +22,7 @@ Improve ID-versus-spurious-OOD separation when the OOD core is closer to ID core
 
 - **Metric**: `auroc` (higher is better)
 - **Companion metric**: `fpr95` (lower is better)
+- **Included comparisons**: `initial_prototype`, `sprod_softmax`, `sprod`
 - **Run**: `scripts/reproduce.sh`, then `scripts/evaluate.sh`
 
 ## Constraint: synthetic_spurious_ood_hard

@@ -26,6 +26,7 @@
       },
       "results": {
         "initial_prototype": {"type": "baseline", "auroc": 80.5191, "fpr95": 73.8333, "aupr_in": 84.6898, "id_accuracy": 67.9167},
+        "sprod_softmax": {"type": "proposed", "auroc": 99.9965, "fpr95": 0.0, "aupr_in": 99.9965, "id_accuracy": 100.0},
         "sprod": {"type": "proposed", "auroc": 100.0, "fpr95": 0.0, "aupr_in": 100.0, "id_accuracy": 100.0}
       }
     },
@@ -41,7 +42,8 @@
       },
       "results": {
         "initial_prototype": {"type": "baseline", "auroc": 56.8544, "fpr95": 99.1667, "aupr_in": 70.6984, "id_accuracy": 63.3333},
-        "sprod": {"type": "proposed", "auroc": 92.5540, "fpr95": 36.8333, "aupr_in": 92.9469, "id_accuracy": 99.9167}
+        "sprod": {"type": "proposed", "auroc": 92.5540, "fpr95": 36.8333, "aupr_in": 92.9469, "id_accuracy": 99.9167},
+        "sprod_softmax": {"type": "proposed", "auroc": 97.6697, "fpr95": 12.5, "aupr_in": 97.9762, "id_accuracy": 99.9167}
       }
     }
   }

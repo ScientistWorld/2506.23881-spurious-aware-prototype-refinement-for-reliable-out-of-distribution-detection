@@ -3,6 +3,11 @@ set -euo pipefail
 
 cd /home/user
 
+rm -rf \
+  outputs/sprod_score_ablation \
+  outputs/sprod_softmax_score_ablation \
+  outputs/initial_prototype_score_ablation
+
 inputs=()
 methods=()
 experiments=()
@@ -35,21 +40,6 @@ if [ -f outputs/initial_prototype_hard/predictions.csv ]; then
   inputs+=(outputs/initial_prototype_hard/predictions.csv)
   methods+=(initial_prototype)
   experiments+=(synthetic_spurious_ood_hard)
-fi
-if [ -f outputs/sprod_score_ablation/predictions.csv ]; then
-  inputs+=(outputs/sprod_score_ablation/predictions.csv)
-  methods+=(sprod)
-  experiments+=(synthetic_scoring_ablation)
-fi
-if [ -f outputs/sprod_softmax_score_ablation/predictions.csv ]; then
-  inputs+=(outputs/sprod_softmax_score_ablation/predictions.csv)
-  methods+=(sprod_softmax)
-  experiments+=(synthetic_scoring_ablation)
-fi
-if [ -f outputs/initial_prototype_score_ablation/predictions.csv ]; then
-  inputs+=(outputs/initial_prototype_score_ablation/predictions.csv)
-  methods+=(initial_prototype)
-  experiments+=(synthetic_scoring_ablation)
 fi
 
 if [ "${#inputs[@]}" -eq 0 ]; then

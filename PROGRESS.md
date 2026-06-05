@@ -25,6 +25,8 @@ This extends the core claim to an additional controlled setting, supporting `cor
 
 Packaged job `aeb936ff-079` re-ran the integrated two-experiment path and confirmed that `scripts/reproduce.sh` now writes both `synthetic_spurious_ood` and `synthetic_spurious_ood_hard` into `scoring/scores.json`. `python validate.py --compare` passed in the container. The current completed milestone is `core_claim_plus`.
 
+Packaged job `dd5e9780-e19` measured a softmax-scored SPROD variant that uses the same refined prototypes as the default method. It initially failed validation because the new method was not listed in `reference.json`; this schema issue has been fixed. Packaged job `134aac2b-9bc` also tested a proposed scoring-ablation synthetic setting, but that setting was trivial because all methods reached AUROC 100.0 and FPR@95 0.0. It was removed from the scored target set rather than overclaiming `secondary_claims`.
+
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
@@ -35,6 +37,7 @@ Packaged job `aeb936ff-079` re-ran the integrated two-experiment path and confir
 
 - A higher-fidelity reproduction would add real Waterbirds feature extraction if the image assets and pretrained backbone can be downloaded within budget.
 - Additional paper-table coverage would require implementing image-feature extraction and more baselines; the current gym already validates the actual SPROD algorithm on two controlled SP-OOD settings.
+- The paper's scoring-mechanism secondary claim is implemented as a softmax-scored SPROD variant, but it is not reproduced on the current synthetic replacement settings.
 
 ## Issues
 
