@@ -19,10 +19,10 @@ def _unit(v: np.ndarray) -> np.ndarray:
     return v / np.linalg.norm(v, axis=-1, keepdims=True).clip(min=1e-12)
 
 
-def _make_basis(dim: int, rng: np.random.Generator) -> tuple[np.ndarray, ...]:
-    raw = rng.normal(size=(5, dim))
+def _make_basis(dim: int, rng: np.random.Generator, n: int = 5) -> tuple[np.ndarray, ...]:
+    raw = rng.normal(size=(n, dim))
     q, _ = np.linalg.qr(raw.T)
-    return tuple(q[:, i] for i in range(5))
+    return tuple(q[:, i] for i in range(n))
 
 
 def _sample(
@@ -45,7 +45,8 @@ def _sample(
 
 def generate(output: Path, seed: int = 13, dim: int = 32, variant: str = "default") -> None:
     rng = np.random.default_rng(seed)
-    core0, core1, sp0, sp1, ood_core = _make_basis(dim, rng)
+    basis = _make_basis(dim, rng, n=6)
+    core0, core1, sp0, sp1, ood_core, ood_far = basis
     if variant == "default":
         core_strength = 0.72
         spur_strength = 0.86
@@ -58,6 +59,16 @@ def generate(output: Path, seed: int = 13, dim: int = 32, variant: str = "defaul
         core_strength = 0.68
         spur_strength = 0.88
         noise = 0.16
+    elif variant == "score_ablation":
+        # Scoring-mechanism ablation from Section 3.2 / Figure 5: OOD samples
+        # are far from every ID class in absolute distance but slightly closer
+        # to one class than the other. Distance scoring detects the large
+        # absolute distance; softmax over negative class distances can still
+        # assign high relative confidence.
+        core_strength = 1.0
+        spur_strength = 0.18
+        noise = 0.08
+        ood_core = _unit(1.35 * ood_far + 0.22 * core0 - 0.22 * core1 + 0.18 * sp0)
     else:
         raise ValueError(f"unknown variant: {variant}")
     rows: list[dict[str, object]] = []
@@ -90,7 +101,10 @@ def generate(output: Path, seed: int = 13, dim: int = 32, variant: str = "defaul
 
     # Spurious OOD: known backgrounds/spurious cues without either ID core.
     for label, spur in [(2, sp0), (2, sp1)]:
-        feats = _sample(ood_core, spur, rng, 600, core_strength, spur_strength, noise)
+        if variant == "score_ablation":
+            feats = _sample(ood_core, spur, rng, 600, 1.0, 0.05, noise)
+        else:
+            feats = _sample(ood_core, spur, rng, 600, core_strength, spur_strength, noise)
         for feat in feats:
             rows.append(
                 {
@@ -113,7 +127,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("data/synthetic_spurious_embeddings.csv"))
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--dim", type=int, default=32)
-    parser.add_argument("--variant", choices=["default", "hard"], default="default")
+    parser.add_argument("--variant", choices=["default", "hard", "score_ablation"], default="default")
     args = parser.parse_args()
     generate(args.output, args.seed, args.dim, args.variant)
 
