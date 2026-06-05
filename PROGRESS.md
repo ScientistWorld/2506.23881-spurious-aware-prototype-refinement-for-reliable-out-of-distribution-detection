@@ -9,12 +9,12 @@
 
 ## Results Achieved
 
-Local smoke-test results on `synthetic_spurious_ood`:
+Packaged job `540dac2e-6d5` reproduced the controlled benchmark:
 
 - `initial_prototype`: AUROC 80.52, FPR@95 73.83, AUPR-IN 84.69, ID accuracy 67.92.
 - `sprod`: AUROC 100.00, FPR@95 0.00, AUPR-IN 100.00, ID accuracy 100.00.
 
-These numbers show the method path is functioning. The current submitted job is intended to reproduce them inside the packaged environment before claiming a higher milestone.
+The job exited with code 0 and `python validate.py --compare` passed inside the container, so the reproduction reaches `core_claim` on the controlled feature benchmark.
 
 ## Deviations from Paper
 
@@ -24,8 +24,7 @@ These numbers show the method path is functioning. The current submitted job is 
 
 ## What Remains
 
-- Run the scheduler job and inspect the packaged-environment results.
-- If the job reproduces the local improvement over the baseline, update the milestone to `core_claim`.
+- Run the newly added harder synthetic variant and inspect whether the SPROD effect survives under higher irrelevant noise and an OOD core closer to ID cores.
 - A higher-fidelity reproduction would add real Waterbirds feature extraction if the image assets and pretrained backbone can be downloaded within budget.
 
 ## Issues

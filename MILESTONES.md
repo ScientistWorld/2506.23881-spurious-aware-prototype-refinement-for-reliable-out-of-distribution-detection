@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,3 +16,8 @@
 - Audited the continuation workspace.
 - Confirmed the method implementation is SPROD rather than a surrogate.
 - Fixed stale shell-script template commands and clarified scoring documentation before submitting a packaged-environment job.
+
+### [2026-06-05 09:18] - core_claim
+- Job `540dac2e-6d5` ran `scripts/run.sh` successfully in the packaged CPU environment.
+- SPROD improved over the initial-prototype baseline on the controlled SP-OOD benchmark: AUROC 100.00 vs 80.52 and FPR@95 0.00 vs 73.83, while maintaining ID accuracy 100.00 vs 67.92.
+- Added a harder auxiliary synthetic setting for the next job to probe whether this extends beyond the minimum reproduction.

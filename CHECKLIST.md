@@ -15,7 +15,7 @@
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
 - [x] `scoring/DIRECTION.md`
-- [ ] Packaged job validated via `python validate.py --compare`
+- [x] Packaged job validated via `python validate.py --compare`
 
 ## Code
 
@@ -41,7 +41,7 @@
 ## Milestones
 
 - [x] `method_runs`
-- [ ] `core_claim`
+- [x] `core_claim`
 - [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`
