@@ -16,6 +16,13 @@ Packaged job `540dac2e-6d5` reproduced the controlled benchmark:
 
 The job exited with code 0 and `python validate.py --compare` passed inside the container, so the reproduction reaches `core_claim` on the controlled feature benchmark.
 
+Packaged job `89762d08-a34` also ran the harder synthetic variant:
+
+- `initial_prototype`: AUROC 56.85, FPR@95 99.17, AUPR-IN 70.70, ID accuracy 63.33.
+- `sprod`: AUROC 92.55, FPR@95 36.83, AUPR-IN 92.95, ID accuracy 99.92.
+
+This extends the core claim to an additional controlled setting, supporting `core_claim_plus`.
+
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
@@ -24,7 +31,7 @@ The job exited with code 0 and `python validate.py --compare` passed inside the 
 
 ## What Remains
 
-- Run the newly added harder synthetic variant and inspect whether the SPROD effect survives under higher irrelevant noise and an OOD core closer to ID cores.
+- Re-run the now-standard two-experiment evaluation path after integrating the hard setting into `scoring/scores.json`.
 - A higher-fidelity reproduction would add real Waterbirds feature extraction if the image assets and pretrained backbone can be downloaded within budget.
 
 ## Issues

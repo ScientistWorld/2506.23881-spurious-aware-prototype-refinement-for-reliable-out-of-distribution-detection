@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -21,3 +21,8 @@
 - Job `540dac2e-6d5` ran `scripts/run.sh` successfully in the packaged CPU environment.
 - SPROD improved over the initial-prototype baseline on the controlled SP-OOD benchmark: AUROC 100.00 vs 80.52 and FPR@95 0.00 vs 73.83, while maintaining ID accuracy 100.00 vs 67.92.
 - Added a harder auxiliary synthetic setting for the next job to probe whether this extends beyond the minimum reproduction.
+
+### [2026-06-05 09:28] - core_claim_plus
+- Job `89762d08-a34` ran the harder synthetic setting successfully.
+- SPROD again improved over the baseline: AUROC 92.55 vs 56.85 and FPR@95 36.83 vs 99.17, while maintaining ID accuracy 99.92 vs 63.33.
+- Promoted the hard setting into the standard scoring suite.

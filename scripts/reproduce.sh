@@ -2,7 +2,9 @@
 set -euo pipefail
 
 cd /home/user
-python data/synthetic_spurious.py --output data/synthetic_spurious_embeddings.csv
+mkdir -p tmp
+python data/synthetic_spurious.py --variant default --output data/synthetic_spurious_embeddings.csv
+python data/synthetic_spurious.py --variant hard --output tmp/synthetic_spurious_hard.csv
 scripts/baseline.sh
 scripts/method.sh
 scripts/evaluate.sh

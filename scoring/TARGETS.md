@@ -14,3 +14,18 @@ Maintain ID classification quality while improving OOD detection. A method that 
 
 - **Metric**: `id_accuracy` (higher is better)
 - **Run**: `scripts/evaluate.sh`
+
+## Primary: synthetic_spurious_ood_hard
+
+Improve ID-versus-spurious-OOD separation when the OOD core is closer to ID cores and irrelevant noise is higher.
+
+- **Metric**: `auroc` (higher is better)
+- **Companion metric**: `fpr95` (lower is better)
+- **Run**: `scripts/reproduce.sh`, then `scripts/evaluate.sh`
+
+## Constraint: synthetic_spurious_ood_hard
+
+Maintain ID classification quality on the harder setting.
+
+- **Metric**: `id_accuracy` (higher is better)
+- **Run**: `scripts/evaluate.sh`

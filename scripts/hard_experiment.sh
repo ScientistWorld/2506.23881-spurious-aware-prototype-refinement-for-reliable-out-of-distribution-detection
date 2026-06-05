@@ -19,4 +19,5 @@ python method/run_sprod.py \
 python eval/evaluate_predictions.py \
   --inputs outputs/sprod_hard/predictions.csv outputs/initial_prototype_hard/predictions.csv \
   --methods sprod initial_prototype \
+  --experiments synthetic_spurious_ood_hard synthetic_spurious_ood_hard \
   --out tmp/hard_scores.json

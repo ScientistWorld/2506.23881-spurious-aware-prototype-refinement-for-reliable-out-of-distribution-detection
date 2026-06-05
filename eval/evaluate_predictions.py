@@ -33,21 +33,24 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--inputs", nargs="+", type=Path, required=True)
     parser.add_argument("--methods", nargs="+", required=True)
+    parser.add_argument("--experiments", nargs="+", default=None)
     parser.add_argument("--out", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
     if len(args.inputs) != len(args.methods):
         raise SystemExit("--inputs and --methods must have the same length")
+    if args.experiments is None:
+        experiments = ["synthetic_spurious_ood"] * len(args.inputs)
+    else:
+        experiments = args.experiments
+        if len(args.inputs) != len(experiments):
+            raise SystemExit("--inputs and --experiments must have the same length")
 
-    results = {}
-    for method, path in zip(args.methods, args.inputs):
-        results[method] = eval_one(path)
+    grouped: dict[str, dict[str, dict[str, float]]] = {}
+    for experiment, method, path in zip(experiments, args.methods, args.inputs):
+        grouped.setdefault(experiment, {})[method] = eval_one(path)
 
     scores = {
-        "experiments": {
-            "synthetic_spurious_ood": {
-                "results": results,
-            }
-        }
+        "experiments": {experiment: {"results": results} for experiment, results in grouped.items()}
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(scores, indent=2) + "\n")
