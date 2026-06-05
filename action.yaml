@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Core claim reached on job 540dac2e-6d5. Next CPU test reruns the validated benchmark and additionally probes the harder synthetic SP-OOD variant written to tmp/hard_scores.json."
+milestone: core_claim_plus
+notes: "Hard probe from job 89762d08-a34 supports core_claim_plus. This CPU test verifies the integrated two-experiment scoring path writes both synthetic_spurious_ood and synthetic_spurious_ood_hard to scoring/scores.json."
