@@ -29,6 +29,8 @@ Packaged job `dd5e9780-e19` measured a softmax-scored SPROD variant that uses th
 
 Packaged job `5ce3fb2b-0f1` ran the strict CPU validation path after the schema cleanup. `scripts/run.sh` regenerated the default and hard controlled-benchmark outputs, and `python validate.py --compare` passed in the container. Final validated status remains `core_claim_plus`.
 
+Continuation-audit job `9c3d68fa-036` revalidated the inherited workspace in the packaged CPU container. The job exited with code 0, regenerated `scoring/scores.json`, and `python validate.py --compare` passed all scoring and structure checks. The restored milestone remains `core_claim_plus`.
+
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
@@ -47,3 +49,4 @@ Packaged job `5ce3fb2b-0f1` ran the strict CPU validation path after the schema 
 - Prior scripts contained template tails; `scripts/run.sh` would have failed by calling a nonexistent training file. This has been fixed.
 - The current validated reproduction is feature-level and synthetic rather than the full Waterbirds image benchmark. This is documented as a data/scale replacement, not an algorithm replacement.
 - The softmax-scored variant is available as an auxiliary comparison, but on the hard controlled setting it outperforms the paper's distance-score variant, so the scoring-mechanism secondary claim is deliberately not claimed as reproduced.
+- Login-node Python did not have NumPy during the continuation audit, so validation was run in the packaged CPU container where `environment/setup.sh` installs the required dependencies.

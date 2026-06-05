@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-05 08:39] - core_claim_plus
+- Audited the inherited workspace and confirmed that `method/` implements SPROD's actual prototype-refinement computation rather than a surrogate.
+- Reviewed the packaged CPU validation job `9c3d68fa-036`; it exited with code 0 and regenerated both scored experiments.
+- Confirmed `scripts/run.sh` and `python validate.py --compare` pass in the container with method-independent evaluation and clean separation checks.
+
 ### [2026-06-05 08:30] - core_claim_plus
 - Implemented SPROD's three-stage prototype refinement and a method-independent evaluator.
 - Validated the default controlled SP-OOD benchmark in a packaged CPU job: SPROD AUROC 100.00 vs. initial prototype AUROC 80.52.
