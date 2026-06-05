@@ -1,0 +1,11 @@
+## Stage 2 Design Handoff
+
+Checked the existing split harness for copy-paste mistakes, hardcoded method names, paper-agreement metrics, train/test leakage, detached evaluation, and early score stubs. The scripts already dispatch to the correct slice folders, enumerate prediction artifacts from `outputs/*/predictions.csv`, and write separate `scores_train.json` / `scores_test.json` paths. No `scores_train.json` or `scores_test.json` stub exists at handoff.
+
+Changed both `eval/train/evaluate.py` and `eval/test/evaluate.py` to add anti-shortcut metrics computed from the same method prediction artifacts: `worst_group_id_accuracy`, `id_group_accuracy_gap`, and `score_effect_size`. These triangulate the paper's SP-OOD claim beyond aggregate AUROC/FPR by checking whether a method preserves ID minority/majority behavior while separating ID from SP-OOD samples. The code is duplicated across train/test rather than cross-imported, preserving held-out independence.
+
+Updated `scoring/reference.json` so all metric definitions have `higher_is_better`, `coefficient`, and `description`. The active weight is concentrated on the two controlled synthetic SP-OOD experiments that the split evaluators can actually score. The paper-table Waterbirds entry remains as a low-weight contextual anchor because the existing validator requires positive experiment weights, but the current train/test scripts do not generate that experiment.
+
+Static checks run: `bash -n scripts/evaluate_train.sh`, `bash -n scripts/evaluate_test.sh`, `python -m json.tool scoring/reference.json`, `python -m py_compile eval/train/evaluate.py eval/test/evaluate.py`, and grep checks for train/test cross-imports, forbidden paper-agreement names, and early train/test score stubs.
+
+Runtime concerns for the next iteration: the default synthetic slice may still saturate for strong methods on AUROC/FPR/ID accuracy; the hard slice and the new group/effect-size metrics should carry more of the anti-shortcut signal. The evaluator assumes every future method writes `sample_id,split,label,group,pred,score` columns under `outputs/<method>/predictions.csv` and, for the hard variant, `outputs/<method>_hard/predictions.csv`. If a future method uses a different artifact layout, the method-side wrapper must adapt to this interface rather than changing eval.

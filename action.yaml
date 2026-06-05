@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: added subgroup robustness and score-separation metrics to train/test evaluators; completed metric metadata and reweighted active split experiments. Notes: default slice may saturate for strong methods; hard slice and new metrics should carry more anti-shortcut signal."

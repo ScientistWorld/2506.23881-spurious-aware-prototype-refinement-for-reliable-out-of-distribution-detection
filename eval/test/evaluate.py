@@ -54,6 +54,12 @@ def fpr_at_tpr95(is_id: np.ndarray, scores: np.ndarray) -> float:
     return float(np.mean(scores[is_id == 0] >= threshold) * 100.0)
 
 
+def accuracy(rows: list[dict[str, str]]) -> float:
+    if not rows:
+        return float("nan")
+    return float(np.mean([int(row["label"]) == int(row["pred"]) for row in rows]) * 100.0)
+
+
 def eval_rows(rows: list[dict[str, str]]) -> dict[str, float]:
     if not rows:
         raise ValueError("slice selection produced no rows")
@@ -67,12 +73,31 @@ def eval_rows(rows: list[dict[str, str]]) -> dict[str, float]:
     if not id_rows:
         raise ValueError("slice contains no ID rows for accuracy")
 
-    id_acc = np.mean([int(row["label"]) == int(row["pred"]) for row in id_rows]) * 100.0
+    id_acc = accuracy(id_rows)
+    group_accs = [
+        accuracy(group_rows)
+        for group_rows in (
+            [row for row in id_rows if row["label"] == label and row["group"] == group]
+            for label in sorted({row["label"] for row in id_rows}, key=int)
+            for group in sorted({row["group"] for row in id_rows})
+        )
+    ]
+    group_accs = [acc for acc in group_accs if not np.isnan(acc)]
+    if not group_accs:
+        raise ValueError("slice contains no ID label/group strata for robustness metrics")
+
+    id_scores = scores[is_id == 1]
+    ood_scores = scores[is_id == 0]
+    pooled_std = np.sqrt((np.var(id_scores) + np.var(ood_scores)) / 2.0)
+    score_effect_size = 0.0 if pooled_std <= 1e-12 else float((np.mean(id_scores) - np.mean(ood_scores)) / pooled_std)
     return {
         "auroc": float(roc_auc_score(is_id, scores) * 100.0),
         "fpr95": fpr_at_tpr95(is_id, scores),
         "aupr_in": float(average_precision_score(is_id, scores) * 100.0),
         "id_accuracy": float(id_acc),
+        "worst_group_id_accuracy": float(min(group_accs)),
+        "id_group_accuracy_gap": float(max(group_accs) - min(group_accs)),
+        "score_effect_size": score_effect_size,
     }
 
 
