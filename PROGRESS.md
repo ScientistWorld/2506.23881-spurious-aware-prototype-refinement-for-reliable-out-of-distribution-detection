@@ -32,6 +32,7 @@ Packaged job `5ce3fb2b-0f1` ran the strict CPU validation path after the schema 
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
+- The paper links to `https://github.com/ReihanehZohrabi/SPROD`; it was checked on 2026-06-05 and the default branch only contains a README stating that code will be released soon, so there was no upstream implementation to package.
 - The runnable experiment uses synthetic normalized embeddings that preserve the paper's core/spurious/irrelevant feature decomposition. This replaces the dataset and scale, not the algorithm.
 - `scoring/reference.json` contains the paper's Waterbirds table for context and a clearly labeled replacement-benchmark anchor for the runnable synthetic experiment, because the validator requires scored experiments to have reference entries.
 
