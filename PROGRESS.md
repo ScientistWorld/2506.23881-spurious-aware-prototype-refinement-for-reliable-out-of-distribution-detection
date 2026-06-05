@@ -23,7 +23,7 @@ Packaged job `89762d08-a34` also ran the harder synthetic variant:
 
 This extends the core claim to an additional controlled setting, supporting `core_claim_plus`.
 
-Packaged job `aeb936ff-079` re-ran the integrated two-experiment path and confirmed that `scripts/reproduce.sh` now writes both `synthetic_spurious_ood` and `synthetic_spurious_ood_hard` into `scoring/scores.json`. `python validate.py --compare` passed in the container.
+Packaged job `aeb936ff-079` re-ran the integrated two-experiment path and confirmed that `scripts/reproduce.sh` now writes both `synthetic_spurious_ood` and `synthetic_spurious_ood_hard` into `scoring/scores.json`. `python validate.py --compare` passed in the container. The current completed milestone is `core_claim_plus`.
 
 ## Deviations from Paper
 
