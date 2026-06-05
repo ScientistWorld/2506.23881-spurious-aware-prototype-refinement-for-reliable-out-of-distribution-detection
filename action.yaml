@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Hard probe from job 89762d08-a34 supports core_claim_plus. This CPU test verifies the integrated two-experiment scoring path writes both synthetic_spurious_ood and synthetic_spurious_ood_hard to scoring/scores.json."
+notes: "Integrated two-experiment reproduction passed in job aeb936ff-079. SPROD is validated on default and hard controlled SP-OOD settings; stopping at core_claim_plus."
