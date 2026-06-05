@@ -11,6 +11,11 @@ if [ -f outputs/sprod/predictions.csv ]; then
   methods+=(sprod)
   experiments+=(synthetic_spurious_ood)
 fi
+if [ -f outputs/sprod_softmax/predictions.csv ]; then
+  inputs+=(outputs/sprod_softmax/predictions.csv)
+  methods+=(sprod_softmax)
+  experiments+=(synthetic_spurious_ood)
+fi
 if [ -f outputs/initial_prototype/predictions.csv ]; then
   inputs+=(outputs/initial_prototype/predictions.csv)
   methods+=(initial_prototype)
@@ -19,6 +24,11 @@ fi
 if [ -f outputs/sprod_hard/predictions.csv ]; then
   inputs+=(outputs/sprod_hard/predictions.csv)
   methods+=(sprod)
+  experiments+=(synthetic_spurious_ood_hard)
+fi
+if [ -f outputs/sprod_softmax_hard/predictions.csv ]; then
+  inputs+=(outputs/sprod_softmax_hard/predictions.csv)
+  methods+=(sprod_softmax)
   experiments+=(synthetic_spurious_ood_hard)
 fi
 if [ -f outputs/initial_prototype_hard/predictions.csv ]; then

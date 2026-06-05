@@ -20,9 +20,33 @@ class SprodModel:
         z = l2_normalize(features)
         return np.linalg.norm(z[:, None, :] - self.prototypes[None, :, :], axis=2)
 
+    def class_distances(self, features: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        distances = self.distances(features)
+        classes = np.array(sorted(set(self.prototype_labels.tolist())))
+        per_class = np.stack(
+            [distances[:, self.prototype_labels == c].min(axis=1) for c in classes],
+            axis=1,
+        )
+        return classes, per_class
+
     def score(self, features: np.ndarray) -> np.ndarray:
         # Higher score means more ID-like, matching OOD convention in eval.
         return -self.distances(features).min(axis=1)
+
+    def softmax_score(self, features: np.ndarray) -> np.ndarray:
+        """Discriminative SPROD score from the paper's scoring ablation.
+
+        The refined prototypes are unchanged; only the OOD score changes from
+        nearest-prototype distance to maximum softmax probability over negative
+        distances.
+        """
+
+        _, class_distances = self.class_distances(features)
+        logits = -class_distances
+        logits = logits - logits.max(axis=1, keepdims=True)
+        probs = np.exp(logits)
+        probs = probs / probs.sum(axis=1, keepdims=True).clip(min=1e-12)
+        return probs.max(axis=1)
 
     def predict(self, features: np.ndarray) -> np.ndarray:
         nearest = self.distances(features).argmin(axis=1)

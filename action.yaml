@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "SPROD reproduction is packaged and validated on two controlled SP-OOD feature benchmarks; no further compute job is needed."
+notes: "CPU test job to run the new SPROD softmax scoring ablation and surface the generated metrics for reference/doc updates."

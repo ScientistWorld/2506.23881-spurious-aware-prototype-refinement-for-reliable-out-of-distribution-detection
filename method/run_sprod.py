@@ -22,6 +22,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path("data/synthetic_spurious_embeddings.csv"))
     parser.add_argument("--out", type=Path, default=Path("outputs/sprod/predictions.csv"))
+    parser.add_argument("--score-mode", choices=["distance", "softmax"], default="distance")
     args = parser.parse_args()
 
     rows, x, y = load_csv(args.data)
@@ -29,7 +30,10 @@ def main() -> None:
     eval_mask = np.array([r["split"] in {"id_test", "sp_ood"} for r in rows])
 
     model = fit_sprod(x[train_mask], y[train_mask])
-    scores = model.score(x[eval_mask])
+    if args.score_mode == "distance":
+        scores = model.score(x[eval_mask])
+    else:
+        scores = model.softmax_score(x[eval_mask])
     preds = model.predict(x[eval_mask])
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -50,6 +54,7 @@ def main() -> None:
 
     meta = {
         "method": "SPROD",
+        "score_mode": args.score_mode,
         "num_prototypes": int(len(model.prototype_labels)),
         "prototype_labels": model.prototype_labels.tolist(),
     }
