@@ -149,12 +149,32 @@ Metrics:
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 08:31] - core_claim_plus
+- Packaged job `5ce3fb2b-0f1` completed with exit code 0.
+- The strict `scripts/run.sh` path regenerated all controlled-benchmark outputs.
+- `python validate.py --compare` passed in the container, confirming the reusable environment remains valid at `core_claim_plus`.
+
+### [2026-06-05 08:18] - core_claim_plus
+- Implemented SPROD's three-stage post-hoc prototype refinement on normalized feature embeddings.
+- Validated the controlled SP-OOD benchmark and a harder controlled variant through `scripts/reproduce.sh`.
+- `python validate.py --compare` passes, with both benefit metrics (`auroc`, `fpr95`, `aupr_in`) and the ID-accuracy constraint reported in `scoring/scores.json`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
