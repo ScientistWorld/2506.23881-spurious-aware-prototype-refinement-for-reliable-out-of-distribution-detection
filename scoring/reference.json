@@ -1,0 +1,33 @@
+{
+  "experiments": {
+    "waterbirds_resnet50_sp_ood": {
+      "description": "Paper Table 2 Waterbirds SP-OOD detection with a ResNet-50 backbone.",
+      "weight": 0.45,
+      "primary_metric": "auroc",
+      "metrics": {
+        "auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "fpr95": {"higher_is_better": false, "coefficient": -0.6}
+      },
+      "results": {
+        "mds": {"type": "baseline", "auroc": 90.2, "fpr95": 49.2},
+        "knn": {"type": "baseline", "auroc": 98.6, "fpr95": 4.8},
+        "sprod": {"type": "proposed", "auroc": 98.8, "fpr95": 4.7}
+      }
+    },
+    "synthetic_spurious_ood": {
+      "description": "Controlled feature-space SP-OOD benchmark mirroring the paper's core/spurious/irrelevant feature decomposition.",
+      "weight": 0.55,
+      "primary_metric": "auroc",
+      "metrics": {
+        "auroc": {"higher_is_better": true, "coefficient": 1.0},
+        "fpr95": {"higher_is_better": false, "coefficient": -0.6},
+        "aupr_in": {"higher_is_better": true, "coefficient": 0.4},
+        "id_accuracy": {"higher_is_better": true, "coefficient": 0.2}
+      },
+      "results": {
+        "initial_prototype": {"type": "baseline", "auroc": 0.0, "fpr95": 100.0, "aupr_in": 0.0, "id_accuracy": 0.0},
+        "sprod": {"type": "proposed", "auroc": 0.0, "fpr95": 100.0, "aupr_in": 0.0, "id_accuracy": 0.0}
+      }
+    }
+  }
+}

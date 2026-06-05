@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "sprod": {
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "aupr_in": 100.0,
+          "id_accuracy": 100.0
+        },
+        "initial_prototype": {
+          "auroc": 80.51909722222223,
+          "fpr95": 73.83333333333333,
+          "aupr_in": 84.68984329550744,
+          "id_accuracy": 67.91666666666667
+        }
+      }
+    }
+  }
+}

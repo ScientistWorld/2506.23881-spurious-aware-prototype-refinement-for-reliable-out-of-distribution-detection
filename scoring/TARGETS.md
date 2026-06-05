@@ -48,3 +48,8 @@ Delete this comment block and fill in your actual targets below.
 <!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
 
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+# Targets
+
+Primary target: improve `auroc` on `synthetic_spurious_ood` while reducing `fpr95`.
+
+Constraint target: maintain high `id_accuracy` on the same experiment. Scores that separate OOD by making ID classification unusable do not satisfy the paper's reliability claim.

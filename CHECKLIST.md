@@ -43,3 +43,13 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [ ] `majority`
 - [ ] `near_complete`
 - [ ] `full`
+# Checklist
+
+- [x] Read paper and identify core claim
+- [x] Implement SPROD algorithm
+- [x] Implement baseline
+- [x] Implement method-agnostic evaluator
+- [x] Add scoring docs and reference numbers
+- [ ] Run scheduler job
+- [ ] Compare reproduced scores
+- [ ] Finalize milestone

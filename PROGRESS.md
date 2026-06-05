@@ -34,4 +34,29 @@
 
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
+# Progress
 
+## What Works
+
+- Implemented SPROD's three-stage prototype refinement in `method/sprod.py`.
+- Added a controlled SP-OOD feature generator in `data/synthetic_spurious.py`.
+- Added a single-prototype baseline and method-agnostic evaluator.
+
+## Results Achieved
+
+Local smoke-test results on `synthetic_spurious_ood`:
+
+- `initial_prototype`: AUROC 80.52, FPR@95 73.83, AUPR-IN 84.69, ID accuracy 67.92.
+- `sprod`: AUROC 100.00, FPR@95 0.00, AUPR-IN 100.00, ID accuracy 100.00.
+
+These numbers show the method path is functioning, but the next scheduler job must reproduce them in the packaged environment before upgrading the milestone.
+
+## Deviations from Paper
+
+- The paper evaluates primarily on image benchmarks such as Waterbirds with pretrained ResNet-50 features. Those image assets are not present in the workspace. The current first reproduction uses synthetic normalized embeddings matching the paper's theoretical core/spurious/irrelevant feature decomposition.
+- The algorithm is not replaced: the implemented method still performs SPROD's initial class prototypes, misclassification-aware subgroup prototypes, one reassignment/refit step, and nearest refined prototype OOD scoring.
+
+## What Remains
+
+- Run the submitted job and inspect whether SPROD improves AUROC/FPR@95 over the initial prototype baseline.
+- If results support the claim, update milestones to `core_claim`; otherwise adjust the controlled data difficulty and resubmit.

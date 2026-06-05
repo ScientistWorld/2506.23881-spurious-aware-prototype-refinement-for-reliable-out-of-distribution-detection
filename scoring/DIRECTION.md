@@ -92,3 +92,6 @@ sequence-processing component. ...
 
 Delete this comment block and fill in your actual direction below.
 -->
+# Direction
+
+Future work should stay within post-hoc feature-space OOD detection under spurious correlations. Valid improvements include better prototype refinement, subgroup discovery, robust distance metrics, and calibration-free scoring. Invalid shortcuts include training a supervised binary ID/OOD classifier on the evaluation OOD labels or changing the benchmark so the baseline becomes trivial.

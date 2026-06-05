@@ -57,3 +57,8 @@ Delete this comment block and fill in your actual experiments below.
 <!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
 
 <!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+# Experiments
+
+`synthetic_spurious_ood` tests whether a method can keep ID samples close while rejecting samples that share familiar spurious cues but lack an ID core feature. It compares the paper method against a single-prototype baseline and reports OOD detection metrics plus ID classification accuracy.
+
+`waterbirds_resnet50_sp_ood` records the paper's reported reference numbers for the main Waterbirds setting. It is included for context; the current runnable reproduction uses the controlled feature benchmark because the image dataset is not available in this workspace.

@@ -1,0 +1,92 @@
+"""SPROD prototype refinement from Zohrabi et al. (2025)."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+
+def l2_normalize(x: np.ndarray) -> np.ndarray:
+    return x / np.linalg.norm(x, axis=1, keepdims=True).clip(min=1e-12)
+
+
+@dataclass
+class SprodModel:
+    prototypes: np.ndarray
+    prototype_labels: np.ndarray
+
+    def distances(self, features: np.ndarray) -> np.ndarray:
+        z = l2_normalize(features)
+        return np.linalg.norm(z[:, None, :] - self.prototypes[None, :, :], axis=2)
+
+    def score(self, features: np.ndarray) -> np.ndarray:
+        # Higher score means more ID-like, matching OOD convention in eval.
+        return -self.distances(features).min(axis=1)
+
+    def predict(self, features: np.ndarray) -> np.ndarray:
+        nearest = self.distances(features).argmin(axis=1)
+        return self.prototype_labels[nearest]
+
+
+def _mean_or_none(features: np.ndarray) -> np.ndarray | None:
+    if len(features) == 0:
+        return None
+    return features.mean(axis=0)
+
+
+def fit_initial(features: np.ndarray, labels: np.ndarray) -> SprodModel:
+    z = l2_normalize(features)
+    classes = np.array(sorted(set(labels.tolist())))
+    prototypes = np.stack([z[labels == c].mean(axis=0) for c in classes])
+    return SprodModel(prototypes=prototypes, prototype_labels=classes)
+
+
+def fit_sprod(features: np.ndarray, labels: np.ndarray) -> SprodModel:
+    """Fit full three-stage SPROD.
+
+    Stage 1 builds class prototypes. Stage 2 partitions each class into samples
+    correctly classified by those prototypes and samples misclassified as each
+    other class. Stage 3 reassigns all class samples to the nearest of their
+    class-specific group prototypes and refits those group prototypes once.
+    """
+
+    z = l2_normalize(features)
+    classes = np.array(sorted(set(labels.tolist())))
+
+    stage1 = fit_initial(z, labels)
+    initial_pred = stage1.predict(z)
+
+    stage2_proto: dict[int, list[np.ndarray]] = {}
+    for c in classes:
+        class_z = z[labels == c]
+        class_pred = initial_pred[labels == c]
+        group_protos: list[np.ndarray] = []
+
+        corr = _mean_or_none(class_z[class_pred == c])
+        if corr is not None:
+            group_protos.append(corr)
+        for m in classes:
+            if m == c:
+                continue
+            misc = _mean_or_none(class_z[class_pred == m])
+            if misc is not None:
+                group_protos.append(misc)
+
+        if not group_protos:
+            group_protos.append(class_z.mean(axis=0))
+        stage2_proto[int(c)] = group_protos
+
+    refined_protos: list[np.ndarray] = []
+    refined_labels: list[int] = []
+    for c in classes:
+        class_z = z[labels == c]
+        seeds = np.stack(stage2_proto[int(c)])
+        assign = np.linalg.norm(class_z[:, None, :] - seeds[None, :, :], axis=2).argmin(axis=1)
+        for j in range(len(seeds)):
+            members = class_z[assign == j]
+            proto = members.mean(axis=0) if len(members) else seeds[j]
+            refined_protos.append(proto)
+            refined_labels.append(int(c))
+
+    return SprodModel(prototypes=np.stack(refined_protos), prototype_labels=np.array(refined_labels))

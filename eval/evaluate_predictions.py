@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+from sklearn.metrics import average_precision_score, roc_auc_score
+
+
+def fpr_at_tpr95(is_id: np.ndarray, scores: np.ndarray) -> float:
+    id_scores = scores[is_id == 1]
+    threshold = np.quantile(id_scores, 0.05)
+    return float(np.mean(scores[is_id == 0] >= threshold) * 100.0)
+
+
+def eval_one(path: Path) -> dict[str, float]:
+    rows = list(csv.DictReader(path.open()))
+    is_id = np.array([1 if r["split"] == "id_test" else 0 for r in rows], dtype=np.int64)
+    scores = np.array([float(r["score"]) for r in rows], dtype=np.float64)
+    id_rows = [r for r in rows if r["split"] == "id_test"]
+    id_acc = np.mean([int(r["label"]) == int(r["pred"]) for r in id_rows]) * 100.0
+    return {
+        "auroc": float(roc_auc_score(is_id, scores) * 100.0),
+        "fpr95": fpr_at_tpr95(is_id, scores),
+        "aupr_in": float(average_precision_score(is_id, scores) * 100.0),
+        "id_accuracy": float(id_acc),
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--inputs", nargs="+", type=Path, required=True)
+    parser.add_argument("--methods", nargs="+", required=True)
+    parser.add_argument("--out", type=Path, default=Path("scoring/scores.json"))
+    args = parser.parse_args()
+    if len(args.inputs) != len(args.methods):
+        raise SystemExit("--inputs and --methods must have the same length")
+
+    results = {}
+    for method, path in zip(args.methods, args.inputs):
+        results[method] = eval_one(path)
+
+    scores = {
+        "experiments": {
+            "synthetic_spurious_ood": {
+                "results": results,
+            }
+        }
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(scores, indent=2) + "\n")
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()
