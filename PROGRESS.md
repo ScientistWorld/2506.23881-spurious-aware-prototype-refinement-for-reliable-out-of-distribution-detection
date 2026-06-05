@@ -23,6 +23,8 @@ Packaged job `89762d08-a34` also ran the harder synthetic variant:
 
 This extends the core claim to an additional controlled setting, supporting `core_claim_plus`.
 
+Packaged job `aeb936ff-079` re-ran the integrated two-experiment path and confirmed that `scripts/reproduce.sh` now writes both `synthetic_spurious_ood` and `synthetic_spurious_ood_hard` into `scoring/scores.json`. `python validate.py --compare` passed in the container.
+
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
@@ -31,9 +33,10 @@ This extends the core claim to an additional controlled setting, supporting `cor
 
 ## What Remains
 
-- Re-run the now-standard two-experiment evaluation path after integrating the hard setting into `scoring/scores.json`.
 - A higher-fidelity reproduction would add real Waterbirds feature extraction if the image assets and pretrained backbone can be downloaded within budget.
+- Additional paper-table coverage would require implementing image-feature extraction and more baselines; the current gym already validates the actual SPROD algorithm on two controlled SP-OOD settings.
 
 ## Issues
 
 - Prior scripts contained template tails; `scripts/run.sh` would have failed by calling a nonexistent training file. This has been fixed.
+- The current validated reproduction is feature-level and synthetic rather than the full Waterbirds image benchmark. This is documented as a data/scale replacement, not an algorithm replacement.

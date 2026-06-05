@@ -26,3 +26,8 @@
 - Job `89762d08-a34` ran the harder synthetic setting successfully.
 - SPROD again improved over the baseline: AUROC 92.55 vs 56.85 and FPR@95 36.83 vs 99.17, while maintaining ID accuracy 99.92 vs 63.33.
 - Promoted the hard setting into the standard scoring suite.
+
+### [2026-06-05 09:35] - core_claim_plus
+- Job `aeb936ff-079` verified the integrated two-experiment `scripts/reproduce.sh` path.
+- `scoring/scores.json` now contains both default and hard synthetic SP-OOD experiments, and `python validate.py --compare` passes inside the container.
+- Stopping at `core_claim_plus`: the actual SPROD algorithm is reproduced and validated on two controlled settings; reproducing more paper tables would require adding the full image-feature benchmark.
