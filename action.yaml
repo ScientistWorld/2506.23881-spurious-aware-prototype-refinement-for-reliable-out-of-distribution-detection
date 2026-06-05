@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU smoke job: generate controlled SP-OOD benchmark, run initial prototype baseline and SPROD, evaluate scores, and validate structure. Local run reached method_runs; job will verify before claiming core_claim."
+milestone: core_claim
+notes: "Core claim reached on job 540dac2e-6d5. Next CPU test reruns the validated benchmark and additionally probes the harder synthetic SP-OOD variant written to tmp/hard_scores.json."
