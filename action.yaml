@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Strict CPU validation job after adding sprod_softmax to the schema and removing the trivial scoring-ablation target."
+notes: "Strict CPU validation job 5ce3fb2b-0f1 passed; reproduction remains complete at core_claim_plus."

@@ -27,6 +27,8 @@ Packaged job `aeb936ff-079` re-ran the integrated two-experiment path and confir
 
 Packaged job `dd5e9780-e19` measured a softmax-scored SPROD variant that uses the same refined prototypes as the default method. It initially failed validation because the new method was not listed in `reference.json`; this schema issue has been fixed. Packaged job `134aac2b-9bc` also tested a proposed scoring-ablation synthetic setting, but that setting was trivial because all methods reached AUROC 100.0 and FPR@95 0.0. It was removed from the scored target set rather than overclaiming `secondary_claims`.
 
+Packaged job `5ce3fb2b-0f1` ran the strict CPU validation path after the schema cleanup. `scripts/run.sh` regenerated the default and hard controlled-benchmark outputs, and `python validate.py --compare` passed in the container. Final validated status remains `core_claim_plus`.
+
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
@@ -43,3 +45,4 @@ Packaged job `dd5e9780-e19` measured a softmax-scored SPROD variant that uses th
 
 - Prior scripts contained template tails; `scripts/run.sh` would have failed by calling a nonexistent training file. This has been fixed.
 - The current validated reproduction is feature-level and synthetic rather than the full Waterbirds image benchmark. This is documented as a data/scale replacement, not an algorithm replacement.
+- The softmax-scored variant is available as an auxiliary comparison, but on the hard controlled setting it outperforms the paper's distance-score variant, so the scoring-mechanism secondary claim is deliberately not claimed as reproduced.
