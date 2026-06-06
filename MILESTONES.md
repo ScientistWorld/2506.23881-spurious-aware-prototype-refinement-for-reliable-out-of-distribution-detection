@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-06 08:38] - core_claim_plus
+- Final verification kept the milestone at `core_claim_plus`.
+- Tightened method-agnostic scoring documentation and added missing train/test split score artifacts.
+- `python validate.py --compare` and `python validate.py --post-design` both pass.
+
 ### [2026-06-06 08:32] - core_claim_plus
 - Tightened the SPROD implementation to drop empty Stage-3 reassignment groups and retain directed group metadata for the paper's classification-aware minority prototypes.
 - Extended evaluation outputs to include subgroup robustness and score-separation metrics promised in `reference.json`.

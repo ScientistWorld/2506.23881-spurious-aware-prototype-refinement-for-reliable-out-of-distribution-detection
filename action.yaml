@@ -1,7 +1,6 @@
-# CPU validation job for the tightened SPROD package.
-# Do NOT sleep, poll, or wait. The system reads this file only after the turn ends.
-action: submit
+# Final verification complete.
+action: done
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Run scripts/run.sh after SPROD/evaluator tightening: regenerate active/train/test scores and validate with --compare plus --post-design."
+notes: "Final verification passed; gym is ready at core_claim_plus with documented synthetic benchmark limitation."

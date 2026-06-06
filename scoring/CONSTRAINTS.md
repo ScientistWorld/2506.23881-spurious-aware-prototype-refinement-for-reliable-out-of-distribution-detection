@@ -10,7 +10,7 @@ Evaluation must read prediction artifacts from `outputs/` and must not import fr
 
 ## Method Scope
 
-Methods may change prototype construction, subgroup discovery, distance metrics, or calibration. They may not replace the task with supervised binary ID/OOD classification trained on evaluation OOD labels.
+Methods may change how train embeddings and labels are summarized, compared, or calibrated. They may not replace the task with supervised binary ID/OOD classification trained on evaluation OOD labels.
 
 ## Compliance Checklist
 

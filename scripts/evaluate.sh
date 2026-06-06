@@ -6,35 +6,18 @@ cd /home/user
 inputs=()
 methods=()
 experiments=()
-if [ -f outputs/sprod/predictions.csv ]; then
-  inputs+=(outputs/sprod/predictions.csv)
-  methods+=(sprod)
-  experiments+=(synthetic_spurious_ood)
-fi
-if [ -f outputs/sprod_softmax/predictions.csv ]; then
-  inputs+=(outputs/sprod_softmax/predictions.csv)
-  methods+=(sprod_softmax)
-  experiments+=(synthetic_spurious_ood)
-fi
-if [ -f outputs/initial_prototype/predictions.csv ]; then
-  inputs+=(outputs/initial_prototype/predictions.csv)
-  methods+=(initial_prototype)
-  experiments+=(synthetic_spurious_ood)
-fi
-if [ -f outputs/sprod_hard/predictions.csv ]; then
-  inputs+=(outputs/sprod_hard/predictions.csv)
-  methods+=(sprod)
-  experiments+=(synthetic_spurious_ood_hard)
-fi
-if [ -f outputs/sprod_softmax_hard/predictions.csv ]; then
-  inputs+=(outputs/sprod_softmax_hard/predictions.csv)
-  methods+=(sprod_softmax)
-  experiments+=(synthetic_spurious_ood_hard)
-fi
-if [ -f outputs/initial_prototype_hard/predictions.csv ]; then
-  inputs+=(outputs/initial_prototype_hard/predictions.csv)
-  methods+=(initial_prototype)
-  experiments+=(synthetic_spurious_ood_hard)
+if [ -d outputs ]; then
+  while IFS= read -r prediction_path; do
+    run_name="$(basename "$(dirname "$prediction_path")")"
+    if [[ "$run_name" == *_hard ]]; then
+      methods+=("${run_name%_hard}")
+      experiments+=(synthetic_spurious_ood_hard)
+    else
+      methods+=("$run_name")
+      experiments+=(synthetic_spurious_ood)
+    fi
+    inputs+=("$prediction_path")
+  done < <(find outputs -mindepth 2 -maxdepth 2 -type f -name predictions.csv | sort)
 fi
 
 if [ "${#inputs[@]}" -eq 0 ]; then

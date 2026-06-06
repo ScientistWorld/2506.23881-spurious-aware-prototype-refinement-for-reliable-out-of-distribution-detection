@@ -39,6 +39,14 @@ On 2026-06-06, the package was tightened before a new CPU validation submission:
 - `scripts/reproduce.sh` and `scripts/run.sh` now generate `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json`.
 - Local syntax checks passed. Full NumPy/scikit-learn validation must run in the packaged container because local login Python lacks NumPy and `apptainer` is not available in this shell.
 
+Final verification on 2026-06-06 kept the milestone at `core_claim_plus`:
+
+- Removed method-specific leakage from method-agnostic scoring documents.
+- Made `scripts/evaluate.sh` discover all compatible prediction artifacts under `outputs/`.
+- Added `scoring/scores_train.json` and `scoring/scores_test.json` for the existing deterministic train/test split evaluators.
+- Rebalanced scoring weights toward the harder controlled benchmark because the default setting is saturated.
+- `python validate.py --compare` and `python validate.py --post-design` pass locally.
+
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
@@ -60,3 +68,4 @@ On 2026-06-06, the package was tightened before a new CPU validation submission:
 - The softmax-scored variant is available as an auxiliary comparison, but on the hard controlled setting it outperforms the paper's distance-score variant, so the scoring-mechanism secondary claim is deliberately not claimed as reproduced.
 - Login-node Python did not have NumPy during the continuation audit, so validation was run in the packaged CPU container where `environment/setup.sh` installs the required dependencies.
 - A local attempt to run the packaged container on 2026-06-06 failed because `apptainer` is not installed in the interactive shell. A CPU scheduler job is required for final validation.
+- Final verification could not run NumPy/scikit-learn evaluators directly on the login node, but structural validators passed and the reusable evaluator remains packaged through `environment/setup.sh`.

@@ -6,11 +6,11 @@ The paper studies reliable out-of-distribution detection when in-distribution tr
 
 ## Core Contribution
 
-Future improvements should stay in post-hoc feature-space OOD detection under spurious correlations. The contribution area is how to refine or use class/subgroup structure in pretrained embeddings without supervised OOD labels.
+Future improvements should stay in post-hoc feature-space OOD detection under spurious correlations. The contribution area is how to model class and group structure in pretrained embeddings without supervised OOD labels.
 
 ## Approach Scope
 
-In-bounds changes include improved prototype refinement, subgroup discovery, robust distances, confidence calibration, or alternate scoring rules that still operate on the provided embeddings and train labels.
+In-bounds changes include improved class-conditional representation modeling, robust distances, confidence calibration, or alternate scoring rules that still operate on the provided embeddings and train labels.
 
 ## Out of Bounds
 
