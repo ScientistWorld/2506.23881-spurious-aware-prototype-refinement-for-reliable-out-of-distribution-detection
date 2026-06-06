@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-06 08:32] - core_claim_plus
+- Tightened the SPROD implementation to drop empty Stage-3 reassignment groups and retain directed group metadata for the paper's classification-aware minority prototypes.
+- Extended evaluation outputs to include subgroup robustness and score-separation metrics promised in `reference.json`.
+- Wired `scripts/reproduce.sh` and `scripts/run.sh` to emit active, train-slice, and test-slice score files before validation.
+
 ### [2026-06-05 08:39] - core_claim_plus
 - Audited the inherited workspace and confirmed that `method/` implements SPROD's actual prototype-refinement computation rather than a surrogate.
 - Reviewed the packaged CPU validation job `9c3d68fa-036`; it exited with code 0 and regenerated both scored experiments.

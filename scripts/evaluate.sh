@@ -3,11 +3,6 @@ set -euo pipefail
 
 cd /home/user
 
-rm -rf \
-  outputs/sprod_score_ablation \
-  outputs/sprod_softmax_score_ablation \
-  outputs/initial_prototype_score_ablation
-
 inputs=()
 methods=()
 experiments=()

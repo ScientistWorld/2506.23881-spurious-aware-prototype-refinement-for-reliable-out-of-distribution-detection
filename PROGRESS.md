@@ -31,10 +31,19 @@ Packaged job `5ce3fb2b-0f1` ran the strict CPU validation path after the schema 
 
 Continuation-audit job `9c3d68fa-036` revalidated the inherited workspace in the packaged CPU container. The job exited with code 0, regenerated `scoring/scores.json`, and `python validate.py --compare` passed all scoring and structure checks. The restored milestone remains `core_claim_plus`.
 
+On 2026-06-06, the package was tightened before a new CPU validation submission:
+
+- `method/sprod.py` now drops empty Stage-3 reassignment groups instead of retaining stale seed prototypes, and records directed group metadata for majority/minority prototypes.
+- `method/run_sprod.py` documents the precomputed-feature input contract and can score arbitrary non-train splits via `--eval-splits`.
+- `eval/evaluate_predictions.py` now writes the subgroup robustness and score-separation metrics declared in `scoring/reference.json`.
+- `scripts/reproduce.sh` and `scripts/run.sh` now generate `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json`.
+- Local syntax checks passed. Full NumPy/scikit-learn validation must run in the packaged container because local login Python lacks NumPy and `apptainer` is not available in this shell.
+
 ## Deviations from Paper
 
 - The paper's main reported reference is Waterbirds SP-OOD with pretrained ResNet-50 image features. The image dataset and pretrained feature cache are not present in this workspace.
 - The paper links to `https://github.com/ReihanehZohrabi/SPROD`; it was checked on 2026-06-05 and the default branch only contains a README stating that code will be released soon, so there was no upstream implementation to package.
+- Official repository status was rechecked on 2026-06-06: it still contains only a README stating that code will be released soon and has no releases.
 - The runnable experiment uses synthetic normalized embeddings that preserve the paper's core/spurious/irrelevant feature decomposition. This replaces the dataset and scale, not the algorithm.
 - `scoring/reference.json` contains the paper's Waterbirds table for context and a clearly labeled replacement-benchmark anchor for the runnable synthetic experiment, because the validator requires scored experiments to have reference entries.
 
@@ -50,3 +59,4 @@ Continuation-audit job `9c3d68fa-036` revalidated the inherited workspace in the
 - The current validated reproduction is feature-level and synthetic rather than the full Waterbirds image benchmark. This is documented as a data/scale replacement, not an algorithm replacement.
 - The softmax-scored variant is available as an auxiliary comparison, but on the hard controlled setting it outperforms the paper's distance-score variant, so the scoring-mechanism secondary claim is deliberately not claimed as reproduced.
 - Login-node Python did not have NumPy during the continuation audit, so validation was run in the packaged CPU container where `environment/setup.sh` installs the required dependencies.
+- A local attempt to run the packaged container on 2026-06-06 failed because `apptainer` is not installed in the interactive shell. A CPU scheduler job is required for final validation.

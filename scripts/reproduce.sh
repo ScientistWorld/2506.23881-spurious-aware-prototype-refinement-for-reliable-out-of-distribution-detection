@@ -8,3 +8,5 @@ python data/synthetic_spurious.py --variant hard --output tmp/synthetic_spurious
 scripts/baseline.sh
 scripts/method.sh
 scripts/evaluate.sh
+scripts/evaluate_train.sh
+scripts/evaluate_test.sh

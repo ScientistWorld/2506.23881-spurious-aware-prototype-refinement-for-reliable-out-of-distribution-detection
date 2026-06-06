@@ -23,11 +23,18 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=Path("data/synthetic_spurious_embeddings.csv"))
     parser.add_argument("--out", type=Path, default=Path("outputs/sprod/predictions.csv"))
     parser.add_argument("--score-mode", choices=["distance", "softmax"], default="distance")
+    parser.add_argument(
+        "--eval-splits",
+        nargs="+",
+        default=["id_test", "sp_ood"],
+        help="Non-train splits to score. Inputs are precomputed backbone embeddings.",
+    )
     args = parser.parse_args()
 
     rows, x, y = load_csv(args.data)
     train_mask = np.array([r["split"] == "train" for r in rows])
-    eval_mask = np.array([r["split"] in {"id_test", "sp_ood"} for r in rows])
+    eval_splits = set(args.eval_splits)
+    eval_mask = np.array([r["split"] in eval_splits for r in rows])
 
     model = fit_sprod(x[train_mask], y[train_mask])
     if args.score_mode == "distance":
@@ -55,8 +62,11 @@ def main() -> None:
     meta = {
         "method": "SPROD",
         "score_mode": args.score_mode,
+        "input_contract": "CSV f* columns are precomputed feature-extractor embeddings h_i; SPROD normalizes them internally.",
+        "eval_splits": args.eval_splits,
         "num_prototypes": int(len(model.prototype_labels)),
         "prototype_labels": model.prototype_labels.tolist(),
+        "prototype_groups": model.prototype_groups,
     }
     args.out.with_suffix(".meta.json").write_text(json.dumps(meta, indent=2) + "\n")
 

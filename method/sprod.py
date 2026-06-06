@@ -15,6 +15,7 @@ def l2_normalize(x: np.ndarray) -> np.ndarray:
 class SprodModel:
     prototypes: np.ndarray
     prototype_labels: np.ndarray
+    prototype_groups: list[dict[str, int | str | None]] | None = None
 
     def distances(self, features: np.ndarray) -> np.ndarray:
         z = l2_normalize(features)
@@ -63,7 +64,8 @@ def fit_initial(features: np.ndarray, labels: np.ndarray) -> SprodModel:
     z = l2_normalize(features)
     classes = np.array(sorted(set(labels.tolist())))
     prototypes = np.stack([z[labels == c].mean(axis=0) for c in classes])
-    return SprodModel(prototypes=prototypes, prototype_labels=classes)
+    groups = [{"true_class": int(c), "group_type": "class", "confused_as": None} for c in classes]
+    return SprodModel(prototypes=prototypes, prototype_labels=classes, prototype_groups=groups)
 
 
 def fit_sprod(features: np.ndarray, labels: np.ndarray) -> SprodModel:
@@ -81,36 +83,55 @@ def fit_sprod(features: np.ndarray, labels: np.ndarray) -> SprodModel:
     stage1 = fit_initial(z, labels)
     initial_pred = stage1.predict(z)
 
-    stage2_proto: dict[int, list[np.ndarray]] = {}
+    stage2_proto: dict[int, list[tuple[np.ndarray, dict[str, int | str | None]]]] = {}
     for c in classes:
         class_z = z[labels == c]
         class_pred = initial_pred[labels == c]
-        group_protos: list[np.ndarray] = []
+        group_protos: list[tuple[np.ndarray, dict[str, int | str | None]]] = []
 
         corr = _mean_or_none(class_z[class_pred == c])
         if corr is not None:
-            group_protos.append(corr)
+            group_protos.append(
+                (corr, {"true_class": int(c), "group_type": "majority_seed", "confused_as": int(c)})
+            )
         for m in classes:
             if m == c:
                 continue
             misc = _mean_or_none(class_z[class_pred == m])
             if misc is not None:
-                group_protos.append(misc)
+                group_protos.append(
+                    (misc, {"true_class": int(c), "group_type": "minority_seed", "confused_as": int(m)})
+                )
 
         if not group_protos:
-            group_protos.append(class_z.mean(axis=0))
+            group_protos.append(
+                (
+                    class_z.mean(axis=0),
+                    {"true_class": int(c), "group_type": "fallback_seed", "confused_as": None},
+                )
+            )
         stage2_proto[int(c)] = group_protos
 
     refined_protos: list[np.ndarray] = []
     refined_labels: list[int] = []
+    refined_groups: list[dict[str, int | str | None]] = []
     for c in classes:
         class_z = z[labels == c]
-        seeds = np.stack(stage2_proto[int(c)])
+        seed_records = stage2_proto[int(c)]
+        seeds = np.stack([proto for proto, _ in seed_records])
         assign = np.linalg.norm(class_z[:, None, :] - seeds[None, :, :], axis=2).argmin(axis=1)
-        for j in range(len(seeds)):
+        for j, (_, seed_meta) in enumerate(seed_records):
             members = class_z[assign == j]
-            proto = members.mean(axis=0) if len(members) else seeds[j]
+            if len(members) == 0:
+                continue
+            proto = members.mean(axis=0)
             refined_protos.append(proto)
             refined_labels.append(int(c))
+            group_type = "majority" if seed_meta["group_type"] == "majority_seed" else "minority"
+            refined_groups.append({**seed_meta, "group_type": group_type, "num_members": int(len(members))})
 
-    return SprodModel(prototypes=np.stack(refined_protos), prototype_labels=np.array(refined_labels))
+    return SprodModel(
+        prototypes=np.stack(refined_protos),
+        prototype_labels=np.array(refined_labels),
+        prototype_groups=refined_groups,
+    )

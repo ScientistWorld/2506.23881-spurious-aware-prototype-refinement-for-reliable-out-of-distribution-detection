@@ -28,9 +28,9 @@
         "score_effect_size": {"higher_is_better": true, "coefficient": 0.25, "description": "Standardized separation between ID and SP-OOD score distributions."}
       },
       "results": {
-        "initial_prototype": {"type": "baseline", "auroc": 80.5191, "fpr95": 73.8333, "aupr_in": 84.6898, "id_accuracy": 67.9167},
-        "sprod_softmax": {"type": "proposed", "auroc": 99.9965, "fpr95": 0.0, "aupr_in": 99.9965, "id_accuracy": 100.0},
-        "sprod": {"type": "proposed", "auroc": 100.0, "fpr95": 0.0, "aupr_in": 100.0, "id_accuracy": 100.0}
+        "initial_prototype": {"type": "baseline", "auroc": 80.5191, "fpr95": 73.8333, "aupr_in": 84.6898, "id_accuracy": 67.9167, "worst_group_id_accuracy": 35.0, "id_group_accuracy_gap": 65.0, "score_effect_size": 1.4496},
+        "sprod_softmax": {"type": "proposed", "auroc": 99.9965, "fpr95": 0.0, "aupr_in": 99.9965, "id_accuracy": 100.0, "worst_group_id_accuracy": 100.0, "id_group_accuracy_gap": 0.0, "score_effect_size": 6.2050},
+        "sprod": {"type": "proposed", "auroc": 100.0, "fpr95": 0.0, "aupr_in": 100.0, "id_accuracy": 100.0, "worst_group_id_accuracy": 100.0, "id_group_accuracy_gap": 0.0, "score_effect_size": 6.9328}
       }
     },
     "synthetic_spurious_ood_hard": {
@@ -47,9 +47,9 @@
         "score_effect_size": {"higher_is_better": true, "coefficient": 0.25, "description": "Standardized separation between ID and harder SP-OOD score distributions."}
       },
       "results": {
-        "initial_prototype": {"type": "baseline", "auroc": 56.8544, "fpr95": 99.1667, "aupr_in": 70.6984, "id_accuracy": 63.3333},
-        "sprod": {"type": "proposed", "auroc": 92.5540, "fpr95": 36.8333, "aupr_in": 92.9469, "id_accuracy": 99.9167},
-        "sprod_softmax": {"type": "proposed", "auroc": 97.6697, "fpr95": 12.5, "aupr_in": 97.9762, "id_accuracy": 99.9167}
+        "initial_prototype": {"type": "baseline", "auroc": 56.8544, "fpr95": 99.1667, "aupr_in": 70.6984, "id_accuracy": 63.3333, "worst_group_id_accuracy": 25.6667, "id_group_accuracy_gap": 74.3333, "score_effect_size": 0.4002},
+        "sprod": {"type": "proposed", "auroc": 92.5540, "fpr95": 36.8333, "aupr_in": 92.9469, "id_accuracy": 99.9167, "worst_group_id_accuracy": 99.6667, "id_group_accuracy_gap": 0.3333, "score_effect_size": 2.0780},
+        "sprod_softmax": {"type": "proposed", "auroc": 97.6697, "fpr95": 12.5, "aupr_in": 97.9762, "id_accuracy": 99.9167, "worst_group_id_accuracy": 99.6667, "id_group_accuracy_gap": 0.3333, "score_effect_size": 3.0157}
       }
     }
   }
