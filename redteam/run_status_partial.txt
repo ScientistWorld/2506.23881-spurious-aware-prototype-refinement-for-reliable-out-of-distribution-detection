@@ -1,0 +1,3 @@
+variant_better_mahalanobis rc=0
+summarize rc=0
+restore check rc=0

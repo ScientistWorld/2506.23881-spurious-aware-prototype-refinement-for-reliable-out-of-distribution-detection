@@ -2095,6 +2095,106 @@
         "synthetic_spurious_ood",
         "synthetic_spurious_ood_hard"
       ],
+      "folder": "variant_better_mahalanobis",
+      "hard_auroc": 57.82647462277093,
+      "hard_effect": 0.44334405389381554,
+      "hard_fpr95": 99.25925925925925,
+      "hard_id_acc": 61.85185185185185,
+      "hard_worst": 22.22222222222222,
+      "method": "initial_prototype",
+      "rank_norm": -2.920499999999999,
+      "rank_raw": -137.469245522913,
+      "rank_raw_no_effect_size": -136.64684389004404,
+      "rc": 0,
+      "tag": ""
+    },
+    {
+      "default_auroc": 100.0,
+      "default_effect": 6.904581640632486,
+      "experiments": [
+        "synthetic_spurious_ood",
+        "synthetic_spurious_ood_hard"
+      ],
+      "folder": "variant_better_mahalanobis",
+      "hard_auroc": 92.2548010973937,
+      "hard_effect": 2.0499987314256813,
+      "hard_fpr95": 39.44444444444444,
+      "hard_id_acc": 99.81481481481481,
+      "hard_worst": 99.25925925925925,
+      "method": "sprod",
+      "rank_norm": -0.2918535434931132,
+      "rank_raw": -13.227088061722267,
+      "rank_raw_no_effect_size": -13.088236720842858,
+      "rc": 0,
+      "tag": ""
+    },
+    {
+      "default_auroc": 100.0,
+      "default_effect": 6.377615229789317,
+      "experiments": [
+        "synthetic_spurious_ood",
+        "synthetic_spurious_ood_hard"
+      ],
+      "folder": "variant_better_mahalanobis",
+      "hard_auroc": 92.04732510288066,
+      "hard_effect": 2.020726941778372,
+      "hard_fpr95": 43.148148148148145,
+      "hard_id_acc": 99.62962962962963,
+      "hard_worst": 99.25925925925925,
+      "method": "sprod_maha",
+      "rank_norm": -0.32570495975425634,
+      "rank_raw": -15.001934292084389,
+      "rank_raw_no_effect_size": -14.81851108667758,
+      "rc": 0,
+      "tag": ""
+    },
+    {
+      "default_auroc": 99.90775034293553,
+      "default_effect": 4.689374121599756,
+      "experiments": [
+        "synthetic_spurious_ood",
+        "synthetic_spurious_ood_hard"
+      ],
+      "folder": "variant_better_mahalanobis",
+      "hard_auroc": 95.9753086419753,
+      "hard_effect": 2.598046760650602,
+      "hard_fpr95": 24.62962962962963,
+      "hard_id_acc": 99.62962962962963,
+      "hard_worst": 99.25925925925925,
+      "method": "sprod_maha_margin",
+      "rank_norm": -0.11003256640190898,
+      "rank_raw": -3.7677165949532148,
+      "rank_raw_no_effect_size": -3.557262975187649,
+      "rc": 0,
+      "tag": ""
+    },
+    {
+      "default_auroc": 99.9951989026063,
+      "default_effect": 5.955203218290273,
+      "experiments": [
+        "synthetic_spurious_ood",
+        "synthetic_spurious_ood_hard"
+      ],
+      "folder": "variant_better_mahalanobis",
+      "hard_auroc": 97.03566529492454,
+      "hard_effect": 2.854934040871535,
+      "hard_fpr95": 18.51851851851852,
+      "hard_id_acc": 99.81481481481481,
+      "hard_worst": 99.25925925925925,
+      "method": "sprod_softmax",
+      "rank_norm": -0.013256214384778177,
+      "rank_raw": -0.07314945541545552,
+      "rank_raw_no_effect_size": -0.00194607373978954,
+      "rc": 0,
+      "tag": ""
+    },
+    {
+      "default_auroc": 82.07750342935527,
+      "default_effect": 1.4858835057616686,
+      "experiments": [
+        "synthetic_spurious_ood",
+        "synthetic_spurious_ood_hard"
+      ],
       "folder": "variant_better_more_data",
       "hard_auroc": 57.82647462277093,
       "hard_effect": 0.44334405389381554,

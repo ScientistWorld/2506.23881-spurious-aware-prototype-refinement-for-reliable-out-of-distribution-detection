@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: redteam/run_all.sh runs every check/variant/shortcut (each followed by bash scripts/evaluate_test.sh), summarises, then restores outputs/ tmp/ scoring/. CPU only, a few minutes."
+notes: "Red-team job 2: one extra better-candidate variant (SPROD groups + Mahalanobis) via redteam/run_all.sh variant_better_mahalanobis, then re-summarise and restore outputs/tmp/scoring."

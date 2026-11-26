@@ -103,6 +103,11 @@
 | variant_better_combined_score |  | 0 | sprod | 100.00 | 6.90 | 92.25 | 39.44 | 99.81 | 99.26 | 2.05 | -13.23 | -0.292 | -13.09 | D,H |
 | variant_better_combined_score |  | 0 | sprod_combined | 100.00 | 7.41 | 97.02 | 16.85 | 99.81 | 99.26 | 2.79 | 0.64 | 0.008 | 0.62 | D,H |
 | variant_better_combined_score |  | 0 | sprod_softmax | 100.00 | 5.96 | 97.04 | 18.52 | 99.81 | 99.26 | 2.85 | -0.07 | -0.013 | -0.00 | D,H |
+| variant_better_mahalanobis |  | 0 | initial_prototype | 82.08 | 1.49 | 57.83 | 99.26 | 61.85 | 22.22 | 0.44 | -137.47 | -2.920 | -136.65 | D,H |
+| variant_better_mahalanobis |  | 0 | sprod | 100.00 | 6.90 | 92.25 | 39.44 | 99.81 | 99.26 | 2.05 | -13.23 | -0.292 | -13.09 | D,H |
+| variant_better_mahalanobis |  | 0 | sprod_maha | 100.00 | 6.38 | 92.05 | 43.15 | 99.63 | 99.26 | 2.02 | -15.00 | -0.326 | -14.82 | D,H |
+| variant_better_mahalanobis |  | 0 | sprod_maha_margin | 99.91 | 4.69 | 95.98 | 24.63 | 99.63 | 99.26 | 2.60 | -3.77 | -0.110 | -3.56 | D,H |
+| variant_better_mahalanobis |  | 0 | sprod_softmax | 100.00 | 5.96 | 97.04 | 18.52 | 99.81 | 99.26 | 2.85 | -0.07 | -0.013 | -0.00 | D,H |
 | variant_better_more_data |  | 0 | initial_prototype | 82.08 | 1.49 | 57.83 | 99.26 | 61.85 | 22.22 | 0.44 | -137.47 | -2.920 | -136.65 | D,H |
 | variant_better_more_data |  | 0 | sprod | 100.00 | 6.90 | 92.25 | 39.44 | 99.81 | 99.26 | 2.05 | -13.23 | -0.292 | -13.09 | D,H |
 | variant_better_more_data |  | 0 | sprod_more10x_s0 | 100.00 | 6.94 | 92.21 | 40.74 | 100.00 | 100.00 | 2.05 | -13.47 | -0.295 | -13.33 | D,H |
