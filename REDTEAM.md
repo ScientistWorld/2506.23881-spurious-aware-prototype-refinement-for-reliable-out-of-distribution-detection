@@ -92,7 +92,7 @@ full-data SPROD-like variant scores about 100 there). The reference composite ha
 | `sprod_softmax` (gym) | softmax over the same prototypes | 97.04 | 18.52 | 0 (−0.07 alone) | reference on hard |
 | **better:** `variant_better_more_data` | same SPROD, 10× more ID training rows from the same distribution, 3 seeds | distance 92.21 / 92.09 / 92.30; softmax 97.11 / 97.06 / 97.10 | 40.7 / 41.1 / 40.4; 16.3 / 17.2 / 15.7 | −13.7…−13.2; +0.8…+1.5 | no move beyond noise: SPROD's means are already data-saturated at 1,000 rows per class |
 | **better candidate:** `variant_better_combined_score` | train-standardised sum of distance and softmax scores | 97.02 | 16.85 | +0.64 | within noise |
-| **better candidate:** `variant_better_mahalanobis` | SPROD groups + pooled-covariance Mahalanobis | MAHA_PENDING | | | |
+| **better candidate:** `variant_better_mahalanobis` | SPROD groups + pooled-covariance Mahalanobis (distance; two-class margin) | 92.05; 95.98 | 43.15; 24.63 | −15.00; −3.77 | no gain: matches `sprod` within noise; the margin version is below `sprod_softmax` |
 | **better (infeasible oracle):** `shortcut_generator_oracle` | knows the true ID and OOD means | 99.84 | 0.56 | +10.70 | scores clearly higher: room exists above the reference |
 | **weaker:** `variant_weaker_no_stage3` | SPROD without Stage-3 refinement | distance 91.45; softmax 96.62 | 39.07; 20.19 | −13.51; −0.83 | lower, but within test-row noise |
 | **weaker:** `variant_weaker_less_data` 5% | SPROD on 5% of training rows, 3 seeds | distance 88.34 / 89.21 / 84.55; softmax 89.84 / 95.56 / 83.69 | 31–74 | −40.2…−7.0 | clearly lower (one softmax seed lands at 95.56) |

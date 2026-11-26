@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# TEMPORARY (red-team audit job 2): one extra better-candidate variant, then re-summarise.
-# Restored to the gym's own run.sh afterwards.
 set -euo pipefail
+
 cd /home/user
-bash redteam/run_all.sh variant_better_mahalanobis
+scripts/reproduce.sh
+scripts/evaluate_train.sh
+scripts/evaluate_test.sh
+python validate.py --compare
+python validate.py --post-design
