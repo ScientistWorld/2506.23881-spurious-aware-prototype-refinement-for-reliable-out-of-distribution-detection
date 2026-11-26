@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/eval/train/evaluate.py", line 178, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 161, in main
+    for experiment, method, path in discover_artifacts(args.outputs_root):
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/train/evaluate.py", line 143, in discover_artifacts
+    raise FileNotFoundError(f"no prediction files found under {outputs_root}")
+FileNotFoundError: no prediction files found under outputs
+evaluate_train rc=1

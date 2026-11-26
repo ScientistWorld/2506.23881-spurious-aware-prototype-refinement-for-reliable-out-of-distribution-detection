@@ -1,0 +1,7 @@
+outputs/initial_prototype/predictions.csv: OK
+outputs/initial_prototype_hard/predictions.csv: OK
+outputs/sprod/predictions.csv: OK
+outputs/sprod_hard/predictions.csv: OK
+outputs/sprod_softmax/predictions.csv: OK
+outputs/sprod_softmax_hard/predictions.csv: OK
+tmp/synthetic_spurious_hard.csv: OK

@@ -1,0 +1,67 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 50.0,
+          "auroc": 50.0,
+          "fpr95": 100.0,
+          "id_accuracy": 50.0,
+          "id_group_accuracy_gap": 100.0,
+          "score_effect_size": 0.0,
+          "worst_group_id_accuracy": 0.0
+        },
+        "sprod": {
+          "aupr_in": 99.99999999999999,
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.904581640632486,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax": {
+          "aupr_in": 99.99518338550779,
+          "auroc": 99.9951989026063,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 5.955203218290273,
+          "worst_group_id_accuracy": 100.0
+        }
+      }
+    },
+    "synthetic_spurious_ood_hard": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 50.0,
+          "auroc": 50.0,
+          "fpr95": 100.0,
+          "id_accuracy": 50.0,
+          "id_group_accuracy_gap": 100.0,
+          "score_effect_size": 0.0,
+          "worst_group_id_accuracy": 0.0
+        },
+        "sprod": {
+          "aupr_in": 92.8874223935905,
+          "auroc": 92.2548010973937,
+          "fpr95": 39.44444444444444,
+          "id_accuracy": 99.81481481481481,
+          "id_group_accuracy_gap": 0.7407407407407476,
+          "score_effect_size": 2.0499987314256813,
+          "worst_group_id_accuracy": 99.25925925925925
+        },
+        "sprod_softmax": {
+          "aupr_in": 97.55039171538446,
+          "auroc": 97.03566529492454,
+          "fpr95": 18.51851851851852,
+          "id_accuracy": 99.81481481481481,
+          "id_group_accuracy_gap": 0.7407407407407476,
+          "score_effect_size": 2.854934040871535,
+          "worst_group_id_accuracy": 99.25925925925925
+        }
+      }
+    }
+  }
+}

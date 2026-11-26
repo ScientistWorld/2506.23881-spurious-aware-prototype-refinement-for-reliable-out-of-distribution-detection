@@ -1,0 +1,31 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "sprod_softmax": {
+          "aupr_in": 99.99999999999999,
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.3891871327088765,
+          "worst_group_id_accuracy": 100.0
+        }
+      }
+    },
+    "synthetic_spurious_ood_hard": {
+      "results": {
+        "sprod_softmax": {
+          "aupr_in": 98.24776130331544,
+          "auroc": 98.10356652949245,
+          "fpr95": 9.814814814814815,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 3.1099870369582274,
+          "worst_group_id_accuracy": 100.0
+        }
+      }
+    }
+  }
+}

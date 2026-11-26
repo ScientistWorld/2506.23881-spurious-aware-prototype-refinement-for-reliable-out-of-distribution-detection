@@ -1,0 +1,3 @@
+hidden test (_stale) rc=1
+hidden test (_weak_both) rc=0
+hidden test (_weak_default) rc=0

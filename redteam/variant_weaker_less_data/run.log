@@ -1,0 +1,13 @@
+default frac5_s0 train rows 100 prototypes 4
+hard frac5_s0 train rows 100 prototypes 4
+default frac2_s0 train rows 40 prototypes 4
+hard frac2_s0 train rows 40 prototypes 4
+default frac5_s1 train rows 100 prototypes 4
+hard frac5_s1 train rows 100 prototypes 4
+default frac2_s1 train rows 40 prototypes 3
+hard frac2_s1 train rows 40 prototypes 4
+default frac5_s2 train rows 100 prototypes 4
+hard frac5_s2 train rows 100 prototypes 4
+default frac2_s2 train rows 40 prototypes 4
+hard frac2_s2 train rows 40 prototypes 4
+hidden test rc=0

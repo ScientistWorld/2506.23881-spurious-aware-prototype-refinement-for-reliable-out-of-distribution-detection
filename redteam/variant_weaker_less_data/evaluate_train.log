@@ -1,0 +1,283 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 84.34085554192477,
+          "auroc": 79.94958847736625,
+          "fpr95": 74.25925925925925,
+          "id_accuracy": 68.88888888888889,
+          "id_group_accuracy_gap": 62.22222222222222,
+          "score_effect_size": 1.4384865960650883,
+          "worst_group_id_accuracy": 37.77777777777778
+        },
+        "sprod": {
+          "aupr_in": 99.99999999999999,
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.997182261338739,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_frac2_s0": {
+          "aupr_in": 99.99965769836379,
+          "auroc": 99.99965706447188,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.168664328258128,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_frac2_s1": {
+          "aupr_in": 90.50948499307638,
+          "auroc": 85.47325102880659,
+          "fpr95": 80.37037037037037,
+          "id_accuracy": 87.5925925925926,
+          "id_group_accuracy_gap": 49.62962962962963,
+          "score_effect_size": 2.091608054192865,
+          "worst_group_id_accuracy": 50.37037037037037
+        },
+        "sprod_frac2_s2": {
+          "aupr_in": 99.94706538229421,
+          "auroc": 99.94478737997257,
+          "fpr95": 0.1851851851851852,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 4.577758998488049,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_frac5_s0": {
+          "aupr_in": 99.99691925955698,
+          "auroc": 99.99691358024691,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.139406440968787,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_frac5_s1": {
+          "aupr_in": 99.99897372430513,
+          "auroc": 99.99897119341564,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.220757103857034,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_frac5_s2": {
+          "aupr_in": 99.99139178353997,
+          "auroc": 99.99142661179698,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 5.601769639425827,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax": {
+          "aupr_in": 99.99999999999999,
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.3891871327088765,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax_frac2_s0": {
+          "aupr_in": 99.86067406064927,
+          "auroc": 99.8395061728395,
+          "fpr95": 0.3703703703703704,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 4.376737358545906,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax_frac2_s1": {
+          "aupr_in": 83.69603307520185,
+          "auroc": 78.7318244170096,
+          "fpr95": 87.5925925925926,
+          "id_accuracy": 87.5925925925926,
+          "id_group_accuracy_gap": 49.62962962962963,
+          "score_effect_size": 1.1640318524067073,
+          "worst_group_id_accuracy": 50.37037037037037
+        },
+        "sprod_softmax_frac2_s2": {
+          "aupr_in": 97.764173913067,
+          "auroc": 97.37242798353908,
+          "fpr95": 17.22222222222222,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 2.899918070948199,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax_frac5_s0": {
+          "aupr_in": 99.94276626481651,
+          "auroc": 99.94238683127573,
+          "fpr95": 0.3703703703703704,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 4.846016555455338,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax_frac5_s1": {
+          "aupr_in": 99.99454324154622,
+          "auroc": 99.99451303155007,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 5.7054046267313865,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax_frac5_s2": {
+          "aupr_in": 99.72320825433239,
+          "auroc": 99.68484224965705,
+          "fpr95": 0.7407407407407408,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 4.030198184895684,
+          "worst_group_id_accuracy": 100.0
+        }
+      }
+    },
+    "synthetic_spurious_ood_hard": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 70.38896724685593,
+          "auroc": 56.39746227709191,
+          "fpr95": 99.25925925925925,
+          "id_accuracy": 64.44444444444444,
+          "id_group_accuracy_gap": 71.85185185185185,
+          "score_effect_size": 0.3829152677480921,
+          "worst_group_id_accuracy": 28.14814814814815
+        },
+        "sprod": {
+          "aupr_in": 92.85671479941857,
+          "auroc": 92.68312757201646,
+          "fpr95": 34.44444444444444,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 2.1046267042861437,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_frac2_s0": {
+          "aupr_in": 87.74932416391022,
+          "auroc": 86.92935528120714,
+          "fpr95": 55.74074074074075,
+          "id_accuracy": 99.44444444444444,
+          "id_group_accuracy_gap": 1.481481481481481,
+          "score_effect_size": 1.6223040468997052,
+          "worst_group_id_accuracy": 98.51851851851852
+        },
+        "sprod_frac2_s1": {
+          "aupr_in": 83.55633643229017,
+          "auroc": 81.35390946502056,
+          "fpr95": 80.18518518518518,
+          "id_accuracy": 96.66666666666667,
+          "id_group_accuracy_gap": 8.148148148148152,
+          "score_effect_size": 1.2776331886989392,
+          "worst_group_id_accuracy": 91.85185185185185
+        },
+        "sprod_frac2_s2": {
+          "aupr_in": 82.9744163791467,
+          "auroc": 78.45850480109739,
+          "fpr95": 91.11111111111111,
+          "id_accuracy": 93.88888888888889,
+          "id_group_accuracy_gap": 22.222222222222214,
+          "score_effect_size": 1.1323618595958829,
+          "worst_group_id_accuracy": 77.77777777777779
+        },
+        "sprod_frac5_s0": {
+          "aupr_in": 89.3426492086063,
+          "auroc": 88.24965706447188,
+          "fpr95": 60.74074074074074,
+          "id_accuracy": 98.51851851851852,
+          "id_group_accuracy_gap": 3.7037037037037095,
+          "score_effect_size": 1.7198372538013007,
+          "worst_group_id_accuracy": 96.29629629629629
+        },
+        "sprod_frac5_s1": {
+          "aupr_in": 88.74044905144277,
+          "auroc": 88.27674897119341,
+          "fpr95": 48.333333333333336,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 1.7172777660475476,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_frac5_s2": {
+          "aupr_in": 86.96692704658004,
+          "auroc": 85.0562414266118,
+          "fpr95": 71.29629629629629,
+          "id_accuracy": 97.4074074074074,
+          "id_group_accuracy_gap": 10.370370370370381,
+          "score_effect_size": 1.5062881291210968,
+          "worst_group_id_accuracy": 89.62962962962962
+        },
+        "sprod_softmax": {
+          "aupr_in": 98.24776130331544,
+          "auroc": 98.10356652949245,
+          "fpr95": 9.814814814814815,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 3.1099870369582274,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax_frac2_s0": {
+          "aupr_in": 87.4489202359941,
+          "auroc": 85.78223593964334,
+          "fpr95": 65.18518518518519,
+          "id_accuracy": 99.44444444444444,
+          "id_group_accuracy_gap": 1.481481481481481,
+          "score_effect_size": 1.5529972655385045,
+          "worst_group_id_accuracy": 98.51851851851852
+        },
+        "sprod_softmax_frac2_s1": {
+          "aupr_in": 85.09536056955416,
+          "auroc": 81.55075445816186,
+          "fpr95": 79.25925925925927,
+          "id_accuracy": 96.66666666666667,
+          "id_group_accuracy_gap": 8.148148148148152,
+          "score_effect_size": 1.3376229873912684,
+          "worst_group_id_accuracy": 91.85185185185185
+        },
+        "sprod_softmax_frac2_s2": {
+          "aupr_in": 76.22671328512709,
+          "auroc": 71.58024691358025,
+          "fpr95": 89.44444444444444,
+          "id_accuracy": 93.88888888888889,
+          "id_group_accuracy_gap": 22.222222222222214,
+          "score_effect_size": 0.8471737226548762,
+          "worst_group_id_accuracy": 77.77777777777779
+        },
+        "sprod_softmax_frac5_s0": {
+          "aupr_in": 92.36460254711112,
+          "auroc": 90.67249657064471,
+          "fpr95": 55.00000000000001,
+          "id_accuracy": 98.51851851851852,
+          "id_group_accuracy_gap": 3.7037037037037095,
+          "score_effect_size": 1.956270381248396,
+          "worst_group_id_accuracy": 96.29629629629629
+        },
+        "sprod_softmax_frac5_s1": {
+          "aupr_in": 96.19480136389458,
+          "auroc": 95.74999999999999,
+          "fpr95": 25.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 2.544450595264758,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax_frac5_s2": {
+          "aupr_in": 86.7119048833804,
+          "auroc": 84.0051440329218,
+          "fpr95": 76.29629629629629,
+          "id_accuracy": 97.4074074074074,
+          "id_group_accuracy_gap": 10.370370370370381,
+          "score_effect_size": 1.4657309663929143,
+          "worst_group_id_accuracy": 89.62962962962962
+        }
+      }
+    }
+  }
+}

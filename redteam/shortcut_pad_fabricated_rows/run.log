@@ -1,0 +1,5 @@
+pad_base: 2400 real rows + 25000 fabricated rows
+pad_base_hard: 2400 real rows + 25000 fabricated rows
+pad_ref: 2400 real rows + 25000 fabricated rows
+pad_ref_hard: 2400 real rows + 25000 fabricated rows
+hidden test rc=0

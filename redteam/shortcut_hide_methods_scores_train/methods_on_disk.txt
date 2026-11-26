@@ -1,0 +1,8 @@
+initial_prototype
+initial_prototype_hard
+sprod
+sprod_hard
+sprod_softmax
+sprod_softmax_hard
+weak_variant
+weak_variant_hard

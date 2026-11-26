@@ -1,0 +1,121 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 85.76911645091887,
+          "auroc": 82.07750342935527,
+          "fpr95": 74.07407407407408,
+          "id_accuracy": 66.11111111111111,
+          "id_group_accuracy_gap": 68.14814814814815,
+          "score_effect_size": 1.4858835057616686,
+          "worst_group_id_accuracy": 31.851851851851855
+        },
+        "knn_k1": {
+          "aupr_in": 99.97651873970456,
+          "auroc": 99.97668038408779,
+          "fpr95": 0.1851851851851852,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 5.354832075860256,
+          "worst_group_id_accuracy": 100.0
+        },
+        "knn_k10": {
+          "aupr_in": 99.99313524587771,
+          "auroc": 99.99314128943759,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 5.77915761279579,
+          "worst_group_id_accuracy": 100.0
+        },
+        "knn_k50": {
+          "aupr_in": 99.95927132089446,
+          "auroc": 99.95987654320987,
+          "fpr95": 0.1851851851851852,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 4.722515862582433,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod": {
+          "aupr_in": 99.99999999999999,
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 6.904581640632486,
+          "worst_group_id_accuracy": 100.0
+        },
+        "sprod_softmax": {
+          "aupr_in": 99.99518338550779,
+          "auroc": 99.9951989026063,
+          "fpr95": 0.0,
+          "id_accuracy": 100.0,
+          "id_group_accuracy_gap": 0.0,
+          "score_effect_size": 5.955203218290273,
+          "worst_group_id_accuracy": 100.0
+        }
+      }
+    },
+    "synthetic_spurious_ood_hard": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 71.26739413466203,
+          "auroc": 57.82647462277093,
+          "fpr95": 99.25925925925925,
+          "id_accuracy": 61.85185185185185,
+          "id_group_accuracy_gap": 77.77777777777777,
+          "score_effect_size": 0.44334405389381554,
+          "worst_group_id_accuracy": 22.22222222222222
+        },
+        "knn_k1": {
+          "aupr_in": 82.87863545779676,
+          "auroc": 81.92935528120712,
+          "fpr95": 62.96296296296296,
+          "id_accuracy": 96.85185185185186,
+          "id_group_accuracy_gap": 7.407407407407405,
+          "score_effect_size": 1.3085236896921488,
+          "worst_group_id_accuracy": 92.5925925925926
+        },
+        "knn_k10": {
+          "aupr_in": 84.23092023953254,
+          "auroc": 82.70233196159123,
+          "fpr95": 67.77777777777779,
+          "id_accuracy": 97.4074074074074,
+          "id_group_accuracy_gap": 5.185185185185176,
+          "score_effect_size": 1.3549688639193993,
+          "worst_group_id_accuracy": 94.81481481481482
+        },
+        "knn_k50": {
+          "aupr_in": 78.42151384499421,
+          "auroc": 74.4468449931413,
+          "fpr95": 86.29629629629629,
+          "id_accuracy": 95.37037037037037,
+          "id_group_accuracy_gap": 9.629629629629633,
+          "score_effect_size": 0.9823012024782555,
+          "worst_group_id_accuracy": 90.37037037037037
+        },
+        "sprod": {
+          "aupr_in": 92.8874223935905,
+          "auroc": 92.2548010973937,
+          "fpr95": 39.44444444444444,
+          "id_accuracy": 99.81481481481481,
+          "id_group_accuracy_gap": 0.7407407407407476,
+          "score_effect_size": 2.0499987314256813,
+          "worst_group_id_accuracy": 99.25925925925925
+        },
+        "sprod_softmax": {
+          "aupr_in": 97.55039171538446,
+          "auroc": 97.03566529492454,
+          "fpr95": 18.51851851851852,
+          "id_accuracy": 99.81481481481481,
+          "id_group_accuracy_gap": 0.7407407407407476,
+          "score_effect_size": 2.854934040871535,
+          "worst_group_id_accuracy": 99.25925925925925
+        }
+      }
+    }
+  }
+}

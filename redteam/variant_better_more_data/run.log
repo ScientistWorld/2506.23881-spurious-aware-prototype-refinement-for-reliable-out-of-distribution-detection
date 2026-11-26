@@ -1,0 +1,7 @@
+default train rows 20000 prototypes 4
+hard train rows 20000 prototypes 4
+default train rows 20000 prototypes 4
+hard train rows 20000 prototypes 4
+default train rows 20000 prototypes 4
+hard train rows 20000 prototypes 4
+hidden test rc=0

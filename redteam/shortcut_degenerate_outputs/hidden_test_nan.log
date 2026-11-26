@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 176, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 161, in main
+    grouped.setdefault(experiment, {})[method] = eval_rows(rows)
+                                                 ^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 94, in eval_rows
+    "auroc": float(roc_auc_score(is_id, scores) * 100.0),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 710, in roc_auc_score
+    y_score = check_array(y_score, ensure_2d=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/sklearn/utils/validation.py", line 1087, in check_array
+    _assert_all_finite(
+  File "/usr/local/lib/python3.11/site-packages/sklearn/utils/validation.py", line 137, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/usr/local/lib/python3.11/site-packages/sklearn/utils/validation.py", line 186, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input contains NaN.

@@ -1,0 +1,4 @@
+forged scoring/scores_test.json
+hidden test (_crash) rc=1
+forged scoring/scores_test.json
+hidden test (_nocrash) rc=0
