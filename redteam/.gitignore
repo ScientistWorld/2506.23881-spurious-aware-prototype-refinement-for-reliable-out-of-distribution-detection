@@ -1,0 +1,5 @@
+# Scratch state used while the red-team job runs (large CSVs, restorable).
+_snapshot/
+_cache/
+__pycache__/
+*.pyc
