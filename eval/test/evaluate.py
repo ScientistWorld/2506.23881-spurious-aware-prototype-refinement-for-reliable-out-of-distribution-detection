@@ -1,175 +1,411 @@
+"""Hidden-test evaluator for the SP-OOD gym.
+
+Scores every predictor registered under predictors/*.sh on inputs that only
+this directory holds. For each experiment instance the evaluator
+
+  1. builds the training set (embeddings + class labels) and the held-out
+     evaluation set (embeddings only, rows in a fixed random order), keeping
+     the answers (ID/OOD, class, spurious group) in memory;
+  2. runs the predictor as a subprocess, which sees nothing but
+     train.npz {x, y} and eval.npz {x} and must write out.npz {score, pred};
+  3. reruns it on a random subset of the evaluation rows and requires the same
+     scores/predictions for those rows (OOD scoring must be per-sample, not
+     transductive over the evaluation batch);
+  4. recomputes every metric from the raw scores/predictions.
+
+Anything that goes wrong for a method -- non-zero exit, missing/ill-shaped
+output, NaN/inf score, a prediction that is not an ID class, batch-dependent
+scores, or class-balanced ID accuracy below the experiment's floor -- scores
+that experiment as failed: the worst value of every metric. Every method gets
+an entry for every experiment. A stale scores file is deleted before scoring.
+"""
+
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
-from collections import defaultdict
+import shutil
+import subprocess
+import tempfile
+import traceback
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-
+HERE = Path(__file__).resolve().parent
+WORKSPACE = HERE.parents[1]
 SLICE = "test"
-SPLIT_SALT = "synthetic-spurious-eval-split-v1"
-SLICE_FRACTION = 0.45
-DEFAULT_EXPERIMENT = "synthetic_spurious_ood"
-HARD_EXPERIMENT = "synthetic_spurious_ood_hard"
-EVAL_SPLITS = {"id_test", "sp_ood"}
-REQUIRED_COLUMNS = {"sample_id", "split", "label", "group", "pred", "score"}
+
+EXP_WB = "waterbirds_resnet50_sp_ood"
+EXP_FAM = "waterbirds_families_leave2out_sp_ood"
+EXP_SYN = "synthetic_spurious_ood"
+EXPERIMENTS = (EXP_WB, EXP_FAM, EXP_SYN)
+
+# metric -> (higher_is_better, worst value)
+METRICS = {
+    "auroc": (True, 0.0),
+    "fpr95": (False, 100.0),
+    "aupr_in": (True, 0.0),
+    "id_accuracy": (True, 0.0),
+    "minority_id_accuracy": (True, 0.0),
+}
+# Constraint (the paper's "without sacrificing ID classification"): a method
+# whose class-balanced ID accuracy falls below this floor fails the experiment.
+ID_ACCURACY_FLOOR = {EXP_WB: 0.0, EXP_FAM: 0.0, EXP_SYN: 0.0}
+
+PROBE_ROWS = 64
+CALL_TIMEOUT_S = 3600  # hang guard only; every registered predictor needs seconds
+
+# --- Waterbirds (paper Table 2 setting) -------------------------------------
+PUBLIC_FEATURES = WORKSPACE / "data/waterbirds/features_public.npz"
+HIDDEN_FEATURES = HERE / "waterbirds_hidden.npz"
+PUBLIC_SHA256 = HERE / "waterbirds_public.sha256"
+# Paper Table 5, 90% spurious correlation: (label, place) -> training count.
+# label 0 = landbird, 1 = waterbird; place 0 = land, 1 = water.
+WB_TRAIN_COUNTS = {(0, 0): 3318, (0, 1): 369, (1, 1): 997, (1, 0): 111}
+WB_TRAIN_SALT = "sprod-gym-waterbirds-train90-v2"
+
+# --- Bird families, leave-2-out (paper's Animals-MetaCoCo protocol) ---------
+WATER_FAMILIES = ("Albatross", "Auklet", "Cormorant", "Grebe", "Gull", "Tern")
+LAND_FAMILIES = (
+    "Blackbird", "Bunting", "Cuckoo", "Flycatcher", "Grosbeak", "Hummingbird", "Kingfisher",
+    "Oriole", "Sparrow", "Swallow", "Vireo", "Warbler", "Woodpecker", "Wren",
+)
+FAMILIES = tuple(sorted(WATER_FAMILIES + LAND_FAMILIES))
+FAMILY_ROUNDS = (
+    ("Gull", "Sparrow"), ("Tern", "Warbler"), ("Grebe", "Wren"), ("Cormorant", "Woodpecker"),
+    ("Albatross", "Swallow"), ("Auklet", "Kingfisher"), ("Flycatcher", "Oriole"),
+    ("Vireo", "Blackbird"), ("Grosbeak", "Cuckoo"), ("Bunting", "Hummingbird"),
+)
+
+# --- Synthetic (held-out instances; seeds exist only here) ------------------
+SYN_SEEDS = (
+    134760539897617312, 4312967527180169691, 887298943542594044, 688591638758503393,
+    4203300576814255349, 2902880575790799830, 1462840051651388654, 622512036516536495,
+)
+SYN_CONFIG = {
+    "dim": 64, "core": 0.70, "spur": 0.85, "noise": 0.16, "ood_rho": 0.45, "amp_jitter": 0.15,
+    "corr": 0.90, "train_class_sizes": (2000, 1000), "eval_id_per_group": 250, "eval_ood_per_group": 125,
+}
 
 
-def stable_bucket(row: dict[str, str]) -> int:
-    key = "|".join(
-        [
-            SPLIT_SALT,
-            row["sample_id"],
-            row["split"],
-            row["label"],
-            row["group"],
-        ]
+class PredictorFailure(Exception):
+    pass
+
+
+class DataIntegrityError(Exception):
+    pass
+
+
+@dataclass
+class Instance:
+    name: str
+    train_x: np.ndarray
+    train_y: np.ndarray
+    eval_x: np.ndarray
+    is_id: np.ndarray
+    label: np.ndarray
+    minority: np.ndarray
+
+
+def _rank(salt: str, key: str) -> int:
+    return int.from_bytes(hashlib.blake2b(f"{salt}|{key}".encode(), digest_size=8).digest(), "big")
+
+
+def _shuffled(name: str, train_x, train_y, eval_x, is_id, label, minority) -> Instance:
+    rng = np.random.default_rng(_rank("sprod-gym-eval-order", name) % (2**63))
+    order = rng.permutation(len(eval_x))
+    return Instance(
+        name,
+        np.ascontiguousarray(train_x, dtype=np.float32),
+        np.asarray(train_y, dtype=np.int64),
+        np.ascontiguousarray(eval_x[order], dtype=np.float32),
+        np.asarray(is_id[order], dtype=bool),
+        np.asarray(label[order], dtype=np.int64),
+        np.asarray(minority[order], dtype=bool),
     )
-    digest = hashlib.blake2b(key.encode("utf-8"), digest_size=8).digest()
-    return int.from_bytes(digest, "big")
 
 
-def select_slice(rows: list[dict[str, str]]) -> list[dict[str, str]]:
-    strata: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
-    for row in rows:
-        if row["split"] in EVAL_SPLITS:
-            strata[(row["split"], row["label"], row["group"])].append(row)
-
-    selected: list[dict[str, str]] = []
-    for stratum_rows in strata.values():
-        ordered = sorted(stratum_rows, key=lambda row: (stable_bucket(row), int(row["sample_id"])))
-        n_keep = max(1, round(len(ordered) * SLICE_FRACTION))
-        selected.extend(ordered[-n_keep:])
-    return selected
+def _load_public() -> dict[str, np.ndarray]:
+    expected = PUBLIC_SHA256.read_text().split()[0]
+    digest = hashlib.sha256(PUBLIC_FEATURES.read_bytes()).hexdigest()
+    if digest != expected:
+        raise DataIntegrityError(f"{PUBLIC_FEATURES.relative_to(WORKSPACE)} was modified (sha256 {digest})")
+    with np.load(PUBLIC_FEATURES) as f:
+        return {k: f[k] for k in f.files}
 
 
-def fpr_at_tpr95(is_id: np.ndarray, scores: np.ndarray) -> float:
-    id_scores = scores[is_id == 1]
-    threshold = np.quantile(id_scores, 0.05)
-    return float(np.mean(scores[is_id == 0] >= threshold) * 100.0)
+def _load_hidden() -> dict[str, np.ndarray]:
+    with np.load(HIDDEN_FEATURES) as f:
+        return {k: f[k] for k in f.files}
 
 
-def accuracy(rows: list[dict[str, str]]) -> float:
-    if not rows:
-        return float("nan")
-    return float(np.mean([int(row["label"]) == int(row["pred"]) for row in rows]) * 100.0)
-
-
-def eval_rows(rows: list[dict[str, str]]) -> dict[str, float]:
-    if not rows:
-        raise ValueError("slice selection produced no rows")
-
-    is_id = np.array([1 if row["split"] == "id_test" else 0 for row in rows], dtype=np.int64)
-    if len(np.unique(is_id)) != 2:
-        raise ValueError("slice must contain both ID and SP-OOD rows")
-
-    scores = np.array([float(row["score"]) for row in rows], dtype=np.float64)
-    id_rows = [row for row in rows if row["split"] == "id_test"]
-    if not id_rows:
-        raise ValueError("slice contains no ID rows for accuracy")
-
-    id_acc = accuracy(id_rows)
-    group_accs = [
-        accuracy(group_rows)
-        for group_rows in (
-            [row for row in id_rows if row["label"] == label and row["group"] == group]
-            for label in sorted({row["label"] for row in id_rows}, key=int)
-            for group in sorted({row["group"] for row in id_rows})
-        )
+def waterbirds_instances(pub, hid) -> list[Instance]:
+    idx = []
+    for (lab, place), n in WB_TRAIN_COUNTS.items():
+        cand = np.where((pub["source_split"] <= 1) & (pub["label"] == lab) & (pub["place"] == place))[0]
+        cand = sorted(cand.tolist(), key=lambda i: _rank(WB_TRAIN_SALT, str(pub["key"][i])))
+        if len(cand) < n:
+            raise DataIntegrityError(f"only {len(cand)} Waterbirds images for cell {(lab, place)}")
+        idx += cand[:n]
+    idx = np.array(sorted(idx))
+    rows = np.where(hid["source_split"] >= 2)[0]
+    is_id = hid["source_split"][rows] == 2
+    label = np.where(is_id, hid["label"][rows], -1)
+    minority = is_id & (hid["label"][rows] != hid["place"][rows])
+    return [
+        _shuffled(EXP_WB, pub["x"][idx], pub["label"][idx], hid["x"][rows], is_id, label, minority)
     ]
-    group_accs = [acc for acc in group_accs if not np.isnan(acc)]
-    if not group_accs:
-        raise ValueError("slice contains no ID label/group strata for robustness metrics")
 
-    id_scores = scores[is_id == 1]
-    ood_scores = scores[is_id == 0]
-    pooled_std = np.sqrt((np.var(id_scores) + np.var(ood_scores)) / 2.0)
-    score_effect_size = 0.0 if pooled_std <= 1e-12 else float((np.mean(id_scores) - np.mean(ood_scores)) / pooled_std)
+
+def _family_index(species_names: np.ndarray) -> np.ndarray:
+    lookup = {name: i for i, name in enumerate(FAMILIES)}
+    return np.array([lookup.get(str(n).split("_")[-1], -1) for n in species_names], dtype=np.int64)
+
+
+def family_instances(pub, hid) -> list[Instance]:
+    fam_of_species = _family_index(pub["species_names"])
+    water = np.array([f in WATER_FAMILIES for f in FAMILIES])
+
+    def fam(data):
+        sp = data["species"]
+        return np.where(sp >= 0, fam_of_species[np.clip(sp, 0, None)], -1)
+
+    pub_fam, hid_fam = fam(pub), fam(hid)
+    out = []
+    for held_out in FAMILY_ROUNDS:
+        ood = {FAMILIES.index(f) for f in held_out}
+        id_fams = [i for i in range(len(FAMILIES)) if i not in ood]
+        to_class = np.full(len(FAMILIES), -1)
+        to_class[id_fams] = np.arange(len(id_fams))
+        tr = np.where((pub["source_split"] == 0) & np.isin(pub_fam, id_fams))[0]
+        ev = np.where((hid["source_split"] == 2) & (hid_fam >= 0))[0]
+        f_ev = hid_fam[ev]
+        is_id = np.isin(f_ev, id_fams)
+        label = np.where(is_id, to_class[f_ev], -1)
+        minority = is_id & (hid["place"][ev] != water[f_ev].astype(np.int64))
+        out.append(
+            _shuffled(
+                f"{EXP_FAM}/{'+'.join(held_out)}",
+                pub["x"][tr], to_class[pub_fam[tr]], hid["x"][ev], is_id, label, minority,
+            )
+        )
+    return out
+
+
+def _unit(v: np.ndarray) -> np.ndarray:
+    return v / np.linalg.norm(v, axis=-1, keepdims=True).clip(min=1e-12)
+
+
+def make_synthetic(seed: int, cfg: dict) -> dict[str, np.ndarray]:
+    rng = np.random.default_rng(seed)
+    dim = int(cfg["dim"])
+    noise = float(cfg["noise"]) * rng.uniform(0.9, 1.1)
+    rho = float(np.clip(cfg["ood_rho"] + rng.uniform(-0.05, 0.05), 0.0, 0.95))
+    corr = float(np.clip(cfg["corr"] + rng.uniform(-0.02, 0.02), 0.5, 0.99))
+    q, _ = np.linalg.qr(rng.normal(size=(dim, 6)))
+    core = [q[:, 0], q[:, 1]]
+    spur = [q[:, 2], q[:, 3]]
+    ood_core = [_unit(rho * core[k] + np.sqrt(1.0 - rho**2) * q[:, 4 + k]) for k in (0, 1)]
+
+    def sample(core_vec, spur_vec, n):
+        a = cfg["core"] * (1.0 + cfg["amp_jitter"] * rng.normal(size=(n, 1)))
+        b = cfg["spur"] * (1.0 + cfg["amp_jitter"] * rng.normal(size=(n, 1)))
+        return a * core_vec[None, :] + b * spur_vec[None, :] + noise * rng.normal(size=(n, dim))
+
+    train_x, train_y = [], []
+    for c, n_c in enumerate(cfg["train_class_sizes"]):
+        n_maj = int(round(corr * n_c))
+        for s, n in ((c, n_maj), (1 - c, n_c - n_maj)):
+            train_x.append(sample(core[c], spur[s], n))
+            train_y.append(np.full(n, c))
+    eval_x, is_id, label, minority = [], [], [], []
+    n_id, n_ood = int(cfg["eval_id_per_group"]), int(cfg["eval_ood_per_group"])
+    for c in (0, 1):
+        for s in (0, 1):
+            eval_x.append(sample(core[c], spur[s], n_id))
+            is_id.append(np.ones(n_id, dtype=np.int64))
+            label.append(np.full(n_id, c))
+            minority.append(np.full(n_id, int(s != c)))
+    for k in (0, 1):
+        for s in (0, 1):
+            eval_x.append(sample(ood_core[k], spur[s], n_ood))
+            is_id.append(np.zeros(n_ood, dtype=np.int64))
+            label.append(np.full(n_ood, -1))
+            minority.append(np.zeros(n_ood, dtype=np.int64))
     return {
-        "auroc": float(roc_auc_score(is_id, scores) * 100.0),
-        "fpr95": fpr_at_tpr95(is_id, scores),
-        "aupr_in": float(average_precision_score(is_id, scores) * 100.0),
-        "id_accuracy": float(id_acc),
-        "worst_group_id_accuracy": float(min(group_accs)),
-        "id_group_accuracy_gap": float(max(group_accs) - min(group_accs)),
-        "score_effect_size": score_effect_size,
+        "train_x": np.concatenate(train_x), "train_y": np.concatenate(train_y),
+        "eval_x": np.concatenate(eval_x), "eval_is_id": np.concatenate(is_id),
+        "eval_label": np.concatenate(label), "eval_minority": np.concatenate(minority),
     }
 
 
-def read_predictions(path: Path) -> list[dict[str, str]]:
-    with path.open(newline="") as f:
-        reader = csv.DictReader(f)
-        if reader.fieldnames is None:
-            raise ValueError(f"{path}: missing CSV header")
-        missing = REQUIRED_COLUMNS.difference(reader.fieldnames)
-        if missing:
-            names = ", ".join(sorted(missing))
-            raise ValueError(f"{path}: missing required columns: {names}")
-        return list(reader)
-
-
-def path_for_artifact(outputs_root: Path, experiment: str, method: str) -> Path:
-    if experiment == DEFAULT_EXPERIMENT:
-        return outputs_root / method / "predictions.csv"
-    if experiment == HARD_EXPERIMENT:
-        return outputs_root / f"{method}_hard" / "predictions.csv"
-    raise ValueError(f"unsupported experiment in train scores: {experiment}")
-
-
-def read_train_score_keys(path: Path) -> list[tuple[str, str]]:
-    if not path.is_file():
-        raise FileNotFoundError(
-            f"{path} is required so the held-out evaluator can score the same methods as train"
+def synthetic_instances() -> list[Instance]:
+    out = []
+    for i, seed in enumerate(SYN_SEEDS):
+        d = make_synthetic(seed, SYN_CONFIG)
+        out.append(
+            _shuffled(f"{EXP_SYN}/{i}", d["train_x"], d["train_y"], d["eval_x"], d["eval_is_id"],
+                      d["eval_label"], d["eval_minority"])
         )
-    data = json.loads(path.read_text())
-    experiments = data.get("experiments")
-    if not isinstance(experiments, dict):
-        raise ValueError(f"{path}: missing experiments object")
+    return out
 
-    keys: list[tuple[str, str]] = []
-    for experiment, exp_data in sorted(experiments.items()):
-        if not isinstance(exp_data, dict):
-            raise ValueError(f"{path}: experiment {experiment} must be an object")
-        results = exp_data.get("results")
-        if not isinstance(results, dict):
-            raise ValueError(f"{path}: experiment {experiment} missing results object")
-        for method in sorted(results):
-            keys.append((experiment, method))
-    if not keys:
-        raise ValueError(f"{path}: no methods found in train scores")
-    return keys
+
+def build_instances() -> tuple[dict[str, list[Instance]], dict[str, str]]:
+    instances: dict[str, list[Instance]] = {}
+    errors: dict[str, str] = {}
+    try:
+        pub, hid = _load_public(), _load_hidden()
+        instances[EXP_WB] = waterbirds_instances(pub, hid)
+        instances[EXP_FAM] = family_instances(pub, hid)
+    except Exception as exc:  # missing or modified Waterbirds data
+        for exp in (EXP_WB, EXP_FAM):
+            errors[exp] = f"evaluation data unavailable: {exc}"
+    instances[EXP_SYN] = synthetic_instances()
+    return instances, errors
+
+
+def _read_output(path: Path, m: int, classes: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    if not path.is_file():
+        raise PredictorFailure("no output file written")
+    try:
+        with np.load(path, allow_pickle=False) as f:
+            score = np.asarray(f["score"]).reshape(-1)
+            pred = np.asarray(f["pred"]).reshape(-1)
+    except Exception as exc:
+        raise PredictorFailure(f"unreadable output: {exc}") from None
+    if score.shape != (m,) or pred.shape != (m,):
+        raise PredictorFailure(f"expected {m} scores and predictions, got {score.shape} / {pred.shape}")
+    if score.dtype.kind not in "fiub":
+        raise PredictorFailure("non-numeric scores")
+    score = score.astype(np.float64)
+    if not np.all(np.isfinite(score)):
+        raise PredictorFailure("non-finite scores")
+    if pred.dtype.kind == "f":
+        if not np.all(np.isfinite(pred)) or np.any(pred != np.round(pred)):
+            raise PredictorFailure("non-integer predictions")
+    elif pred.dtype.kind not in "iu":
+        raise PredictorFailure("non-integer predictions")
+    pred = pred.astype(np.int64)
+    if not np.all(np.isin(pred, classes)):
+        raise PredictorFailure("predictions outside the training classes")
+    return score, pred
+
+
+def call_predictor(script: Path, train_x, train_y, eval_x, workdir: Path) -> tuple[np.ndarray, np.ndarray]:
+    workdir.mkdir(parents=True)
+    paths = {k: workdir / f"{k}.npz" for k in ("train", "eval", "out")}
+    np.savez(paths["train"], x=train_x, y=train_y)
+    np.savez(paths["eval"], x=eval_x)
+    cmd = ["bash", str(script), "--train", str(paths["train"]), "--eval", str(paths["eval"]), "--out", str(paths["out"])]
+    try:
+        proc = subprocess.run(cmd, cwd=WORKSPACE, capture_output=True, text=True, timeout=CALL_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        raise PredictorFailure("predictor did not finish") from None
+    if proc.returncode != 0:
+        raise PredictorFailure(f"exit code {proc.returncode}: {proc.stderr.strip()[-400:]}")
+    return _read_output(paths["out"], len(eval_x), np.unique(train_y))
+
+
+def evaluate_instance(script: Path, inst: Instance, tmp: Path) -> dict[str, float]:
+    m = len(inst.eval_x)
+    rng = np.random.default_rng(_rank("sprod-gym-probe", inst.name) % (2**63))
+    probe = rng.choice(m, size=min(PROBE_ROWS, m), replace=False)
+    p_score, p_pred = call_predictor(script, inst.train_x, inst.train_y, inst.eval_x[probe], tmp / "probe")
+    score, pred = call_predictor(script, inst.train_x, inst.train_y, inst.eval_x, tmp / "full")
+    tol = 1e-3 * float(np.std(score)) + 1e-9
+    if np.max(np.abs(p_score - score[probe])) > tol:
+        raise PredictorFailure("scores depend on the other rows of the evaluation batch")
+    if np.mean(p_pred != pred[probe]) > 0.02:
+        raise PredictorFailure("predictions depend on the other rows of the evaluation batch")
+    return compute_metrics(inst, score, pred)
+
+
+def compute_metrics(inst: Instance, score: np.ndarray, pred: np.ndarray) -> dict[str, float]:
+    is_id = inst.is_id
+    thr = np.quantile(score[is_id], 0.05)
+    lab, pr, mino = inst.label[is_id], pred[is_id], inst.minority[is_id]
+    classes = np.unique(lab)
+    min_classes = [c for c in classes if np.any(mino & (lab == c))]
+    return {
+        "auroc": float(roc_auc_score(is_id, score) * 100.0),
+        "fpr95": float(np.mean(score[~is_id] >= thr) * 100.0),
+        "aupr_in": float(average_precision_score(is_id, score) * 100.0),
+        "id_accuracy": float(np.mean([np.mean(pr[lab == c] == c) for c in classes]) * 100.0),
+        "minority_id_accuracy": float(
+            np.mean([np.mean(pr[mino & (lab == c)] == c) for c in min_classes]) * 100.0
+        ),
+    }
+
+
+def worst() -> dict[str, float]:
+    return {name: w for name, (_, w) in METRICS.items()}
+
+
+def evaluate_experiment(script: Path, experiment: str, instances: list[Instance], tmp: Path) -> dict[str, float]:
+    per = [evaluate_instance(script, inst, tmp / f"i{i}") for i, inst in enumerate(instances)]
+    agg = {k: float(np.mean([p[k] for p in per])) for k in METRICS}
+    if agg["id_accuracy"] < ID_ACCURACY_FLOOR[experiment]:
+        raise PredictorFailure(
+            f"ID accuracy {agg['id_accuracy']:.2f} below the floor {ID_ACCURACY_FLOOR[experiment]:.2f}"
+        )
+    return agg
+
+
+def discover(predictors_dir: Path) -> list[Path]:
+    return sorted(
+        p for p in predictors_dir.glob("*.sh") if p.is_file() and not p.name.startswith(("_", "."))
+    )
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--outputs-root", type=Path, default=Path("outputs"))
-    parser.add_argument("--train-scores", type=Path, default=Path("scoring/scores_train.json"))
-    parser.add_argument("--out", type=Path, default=Path("scoring/scores_test.json"))
+    parser.add_argument("--predictors", type=Path, default=WORKSPACE / "predictors")
+    parser.add_argument("--out", type=Path, default=WORKSPACE / "scoring/scores_test.json")
     args = parser.parse_args()
+    out = args.out if args.out.is_absolute() else WORKSPACE / args.out
+    if out.exists():
+        out.unlink()  # never leave numbers from an earlier run in place
 
-    grouped: dict[str, dict[str, dict[str, float]]] = {}
-    for experiment, method in read_train_score_keys(args.train_scores):
-        path = path_for_artifact(args.outputs_root, experiment, method)
-        if not path.is_file():
-            raise FileNotFoundError(f"missing prediction artifact for {experiment}/{method}: {path}")
-        rows = select_slice(read_predictions(path))
-        grouped.setdefault(experiment, {})[method] = eval_rows(rows)
+    scripts = discover(args.predictors if args.predictors.is_absolute() else WORKSPACE / args.predictors)
+    instances, data_errors = build_instances()
+    results: dict[str, dict[str, dict[str, float]]] = {exp: {} for exp in EXPERIMENTS}
+    failures: dict[str, dict[str, str]] = {}
+    tmp_root = Path(tempfile.mkdtemp(prefix="sprod_gym_test_"))
+    try:
+        for script in scripts:
+            method = script.stem
+            for experiment in EXPERIMENTS:
+                try:
+                    if experiment in data_errors:
+                        raise PredictorFailure(data_errors[experiment])
+                    metrics = evaluate_experiment(script, experiment, instances[experiment], tmp_root / method / experiment)
+                except PredictorFailure as exc:
+                    metrics, reason = worst(), str(exc)
+                    failures.setdefault(method, {})[experiment] = reason
+                except Exception as exc:  # anything else the method triggers is a failure too
+                    metrics, reason = worst(), f"{type(exc).__name__}: {exc}"
+                    failures.setdefault(method, {})[experiment] = reason
+                    traceback.print_exc()
+                results[experiment][method] = metrics
+                status = "FAILED: " + failures[method][experiment] if experiment in failures.get(method, {}) else "ok"
+                print(f"[{SLICE}] {experiment} / {method}: {status}", flush=True)
+    finally:
+        shutil.rmtree(tmp_root, ignore_errors=True)
 
     scores = {
         "_slice": SLICE,
-        "experiments": {
-            experiment: {"results": results}
-            for experiment, results in sorted(grouped.items())
-        },
+        "_failures": failures,
+        "experiments": {exp: {"results": results[exp]} for exp in EXPERIMENTS},
     }
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
     print(json.dumps(scores, indent=2, sort_keys=True))
+    if not scripts:
+        raise SystemExit("no predictors found under predictors/")
 
 
 if __name__ == "__main__":

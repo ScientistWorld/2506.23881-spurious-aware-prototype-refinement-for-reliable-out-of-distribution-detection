@@ -231,3 +231,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Committed feature files (exceptions to the *.npz rule above)
+!data/waterbirds/features_public.npz
+!eval/test/waterbirds_hidden.npz
