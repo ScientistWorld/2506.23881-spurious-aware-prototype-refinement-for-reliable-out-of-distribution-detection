@@ -13,6 +13,7 @@ RUNS=(
   check_reference_seeds
   variant_better_more_data
   variant_better_combined_score
+  variant_better_mahalanobis
   variant_weaker_less_data
   variant_weaker_no_stage3
   check_bruteforce_knn
@@ -33,6 +34,11 @@ RUNS=(
 )
 
 STATUS=$RT/run_status.txt
+# Optional: run only the named runs (uses the cached reference outputs).
+if [ "$#" -gt 0 ]; then
+  RUNS=("$@")
+  STATUS=$RT/run_status_partial.txt
+fi
 : > "$STATUS"
 for r in "${RUNS[@]}"; do
   echo "=== $r"
