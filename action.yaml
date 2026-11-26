@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit done (REDTEAM.md). Weaker variants score lower and an oracle scores higher, but no honest improvement cleared the noise. Major shortcuts work: hidden test trusts agent-written split/label/group and row set; answers readable from the data CSV and from the generator seed; effect-size rescale (+2469 raw, even with 50% ID accuracy); a crash leaves a forged or stale scores_test.json; missing experiments escape their loss; hard data reverses the paper's distance-over-softmax result."
+notes: ""
