@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 1: extract ResNet-50 Waterbirds/Places features, build public/hidden split, synthetic calibration sweep, score gym predictors on train+hidden test, run variant/shortcut checks through the evaluators, validate."
+notes: "Hardening job 2: reference run of SPROD + baselines through both evaluators (alone), then variants/brute-force/shortcut checks through the hidden test with paired-noise analysis, forged-file and tampered-data checks, validate."
