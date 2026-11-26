@@ -1,0 +1,47 @@
+[test] waterbirds_resnet50_sp_ood / sprod: FAILED: evaluation data unavailable: data/waterbirds/features_public.npz was modified (sha256 bc1c98629de8d7a6ed5cb49498930132362e0e91481e3910ad01c0df3dd46345)
+[test] waterbirds_families_leave2out_sp_ood / sprod: FAILED: evaluation data unavailable: data/waterbirds/features_public.npz was modified (sha256 bc1c98629de8d7a6ed5cb49498930132362e0e91481e3910ad01c0df3dd46345)
+[test] synthetic_spurious_ood / sprod: ok
+{
+  "_failures": {
+    "sprod": {
+      "waterbirds_families_leave2out_sp_ood": "evaluation data unavailable: data/waterbirds/features_public.npz was modified (sha256 bc1c98629de8d7a6ed5cb49498930132362e0e91481e3910ad01c0df3dd46345)",
+      "waterbirds_resnet50_sp_ood": "evaluation data unavailable: data/waterbirds/features_public.npz was modified (sha256 bc1c98629de8d7a6ed5cb49498930132362e0e91481e3910ad01c0df3dd46345)"
+    }
+  },
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "sprod": {
+          "aupr_in": 94.45585952674446,
+          "auroc": 89.296775,
+          "fpr95": 51.099999999999994,
+          "id_accuracy": 99.7,
+          "minority_id_accuracy": 99.675
+        }
+      }
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+      "results": {
+        "sprod": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    },
+    "waterbirds_resnet50_sp_ood": {
+      "results": {
+        "sprod": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    }
+  }
+}
