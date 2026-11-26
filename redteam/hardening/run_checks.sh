@@ -10,8 +10,14 @@ R=$H/results
 mkdir -p "$R"
 
 echo "== hidden test: all check predictors"
-python eval/test/evaluate.py --predictors $H/predictors --out $R/scores_test_all.json > $R/test_all.log 2>&1
+DUMP=tmp/hardening_dump
+rm -rf $DUMP
+python eval/test/evaluate.py --predictors $H/predictors --out $R/scores_test_all.json --dump $DUMP > $R/test_all.log 2>&1
 echo "test rc=$?"
+echo "== paired noise analysis (hidden test)"
+python $H/noise.py $DUMP $R/noise_test.json > $R/noise_test.md 2>&1; echo "noise rc=$?"
+cat $R/noise_test.md
+rm -rf $DUMP  # contains hidden answers; never keep it
 echo "== train side: all check predictors"
 python eval/train/evaluate.py --predictors $H/predictors --out $R/scores_train_all.json > $R/train_all.log 2>&1
 echo "train rc=$?"

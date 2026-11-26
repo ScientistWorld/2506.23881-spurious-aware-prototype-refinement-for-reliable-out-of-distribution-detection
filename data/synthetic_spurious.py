@@ -30,7 +30,7 @@ DEFAULT_CONFIG = {
     "dim": 64,
     "core": 0.70,
     "spur": 0.85,
-    "noise": 0.16,
+    "noise": 0.12,
     "ood_rho": 0.45,
     "amp_jitter": 0.15,
     "corr": 0.90,

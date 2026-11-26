@@ -107,6 +107,12 @@ def v_cl2n(tx, ty, ex):
     return v_sprod(tx - mu, ty, ex - mu)
 
 
+def v_sqrt_cl2n(tx, ty, ex):
+    """Signed square-root power transform, then centre + L2 (common for ReLU features)."""
+    f = lambda x: np.sign(x) * np.sqrt(np.abs(x))  # noqa: E731
+    return v_cl2n(f(tx), ty, f(ex))
+
+
 def v_shrink_maha(tx, ty, ex):
     """SPROD groups + Ledoit-Wolf pooled within-group covariance (Mahalanobis to groups)."""
     from sklearn.covariance import LedoitWolf
@@ -245,6 +251,7 @@ VARIANTS = {
     "converged": v_converged,
     "kmeans": v_kmeans,
     "cl2n": v_cl2n,
+    "sqrt_cl2n": v_sqrt_cl2n,
     "shrink_maha": v_shrink_maha,
     "cl2n_shrink": v_cl2n_shrink,
     "less_data_10pct": v_less_data(0.10),
