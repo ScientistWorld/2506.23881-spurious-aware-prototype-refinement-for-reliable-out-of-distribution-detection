@@ -15,8 +15,9 @@ Separate held-out Waterbirds images (ID) from bird-free Places backgrounds.
 ## Primary: waterbirds_families_leave2out_sp_ood
 
 Separate ID bird families from two held-out families, mean over 40 pairs.
-- `auroc`, `fpr95`, `aupr_in`: see `scoring/reference.json`
-  (results.sprod / results.initial_prototype).
+- `auroc` (higher is better): 64.03 [62.21]
+- `fpr95` (lower is better): 91.87 [92.44]
+- `aupr_in` (higher is better): 93.38 [93.09]
 
 ## Primary: synthetic_spurious_ood
 
@@ -27,7 +28,7 @@ Separate ID samples from unseen-core SP-OOD samples, mean over 8 instances.
 
 Keep ID classification: class-balanced `id_accuracy` may not fall more than 5
 points below the evaluator's nearest-class-mean classifier on the same
-instances (floors on the hidden test: Waterbirds 71.67, families ~54.4,
+instances (floors on the hidden test: Waterbirds 71.67, families 54.34,
 synthetic 61.69). Below the floor the experiment is scored as failed (worst
 value of every metric). `minority_id_accuracy` is reported, not ranked.
 

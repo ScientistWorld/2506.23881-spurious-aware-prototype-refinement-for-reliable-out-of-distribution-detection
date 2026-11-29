@@ -1,5 +1,7 @@
 # Progress
 
+> Current state (2026-11-29): see HARDENING.md for the hardened gym (real Waterbirds features, leave-2-out families, synthetic model; hidden test via predictors/*.sh). The notes below describe earlier iterations.
+
 ## What Works
 
 - Implemented SPROD's three-stage prototype refinement in `method/sprod.py`.

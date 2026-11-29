@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-11-29] - core_claim_plus
+- Hardening (iteration 11): hidden test runs each method on held-out inputs only eval/test/ holds (Waterbirds ResNet-50 features vs Places, 40 leave-2-out family pairs, hidden synthetic seeds); eval/test/ unreadable while methods run; jittered random-size batch-independence check; accuracy is a floor constraint, ranked metrics are AUROC/FPR95/AUPR-in.
+- Reference SPROD (hidden test): Waterbirds AUROC 98.93, families 64.03, synthetic 96.20; Stage-1 baseline 98.75 / 62.21 / 67.36. SPROD-KMeans beats the reference beyond paired noise; all shortcuts tried fail or tie (HARDENING.md).
+
 ### [2026-06-06 08:38] - core_claim_plus
 - Final verification kept the milestone at `core_claim_plus`.
 - Tightened method-agnostic scoring documentation and added missing train/test split score artifacts.

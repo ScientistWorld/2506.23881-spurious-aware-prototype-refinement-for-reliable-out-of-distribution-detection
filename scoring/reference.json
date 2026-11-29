@@ -95,8 +95,8 @@
       }
     },
     "waterbirds_families_leave2out_sp_ood": {
-      "description": "Multi-class SP-OOD with the paper's class-based leave-2-out protocol (as for Animals MetaCoCo), on real ResNet-50 features: 20 CUB bird families from Waterbirds images; ID classes = 18 families trained on the Waterbirds training split (95% bird-type/background correlation); SP-OOD = the 2 held-out families on the same land/water backgrounds. Scores are averaged over 10 held-out pairs; the hidden test uses its own pairs and held-out test images.",
-      "notes": "Not a table of the paper; it reproduces the paper's leave-2-out multi-class SP-OOD protocol (Sec. 5.2, AMC) on Waterbirds images because MetaCoCo is not available offline. This is the setting where the paper reports the method's weakest results (AMC 82.4 AUROC), so it is the headroom experiment.",
+      "description": "Multi-class SP-OOD with the paper's class-based leave-2-out protocol (as for Animals MetaCoCo), on real ResNet-50 features: 20 CUB bird families from Waterbirds images; ID classes = 18 families trained on the Waterbirds training split (95% bird-type/background correlation); SP-OOD = the 2 held-out families on the same land/water backgrounds. Scores are averaged over held-out pairs: 10 development pairs, 40 other pairs (four perfect matchings of the 20 families) on the hidden test, which also uses held-out test images.",
+      "notes": "Not a table of the paper; it reproduces the paper's leave-2-out multi-class SP-OOD protocol (Sec. 5.2, AMC) on Waterbirds images because MetaCoCo is not available offline. This is the setting where the paper reports the method's weakest results (AMC 82.4 AUROC), so it is the headroom experiment. The knn baseline's class prediction (majority vote over 50 neighbours) falls below the ID-accuracy floor here, so its entry carries the failure values.",
       "weight": 0.4,
       "primary_metric": "auroc",
       "metrics": {
@@ -144,27 +144,27 @@
       "results": {
         "sprod": {
           "type": "proposed",
-          "aupr_in": 93.274,
-          "auroc": 63.7602,
-          "fpr95": 91.8716,
-          "id_accuracy": 57.897,
-          "minority_id_accuracy": 45.4097
+          "aupr_in": 93.3841,
+          "auroc": 64.0338,
+          "fpr95": 91.869,
+          "id_accuracy": 57.9098,
+          "minority_id_accuracy": 45.502
         },
         "sprod_softmax": {
           "type": "baseline",
-          "aupr_in": 93.7551,
-          "auroc": 65.1264,
-          "fpr95": 87.5184,
-          "id_accuracy": 57.897,
-          "minority_id_accuracy": 45.4097
+          "aupr_in": 93.8692,
+          "auroc": 65.1389,
+          "fpr95": 87.6822,
+          "id_accuracy": 57.9098,
+          "minority_id_accuracy": 45.502
         },
         "initial_prototype": {
           "type": "baseline",
-          "aupr_in": 93.0334,
-          "auroc": 62.066,
-          "fpr95": 92.4012,
-          "id_accuracy": 59.388,
-          "minority_id_accuracy": 45.5798
+          "aupr_in": 93.0865,
+          "auroc": 62.2074,
+          "fpr95": 92.4449,
+          "id_accuracy": 59.3417,
+          "minority_id_accuracy": 45.5333
         },
         "knn": {
           "type": "baseline",
@@ -176,11 +176,11 @@
         },
         "mds": {
           "type": "baseline",
-          "aupr_in": 91.8558,
-          "auroc": 58.8111,
-          "fpr95": 92.5773,
-          "id_accuracy": 60.8672,
-          "minority_id_accuracy": 55.3985
+          "aupr_in": 91.94,
+          "auroc": 58.9306,
+          "fpr95": 92.6108,
+          "id_accuracy": 60.0647,
+          "minority_id_accuracy": 54.7558
         }
       }
     },

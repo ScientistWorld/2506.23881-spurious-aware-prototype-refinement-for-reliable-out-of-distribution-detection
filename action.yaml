@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 2 (resumable): hidden test enlarged to 40 family pairs -> reference hidden-test run alone, then all 26 check predictors again with dumps for paired noise under the final coefficients (accuracy unranked), fixed read-the-answers shortcut through the previous evaluator, validate."
+notes: "Hardened: hidden test runs predictors on held-out inputs with eval/test unreadable during runs; jittered random-size batch check; accuracy is a floor constraint (unranked); 40 family pairs; SPROD-KMeans beats the reference beyond paired noise, all shortcuts fail or tie; HARDENING.md has before/after scores."
