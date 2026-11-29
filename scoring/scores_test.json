@@ -1,0 +1,128 @@
+{
+  "_failures": {
+    "knn": {
+      "waterbirds_families_leave2out_sp_ood": "ID accuracy 48.94 below the floor 54.39"
+    }
+  },
+  "_hidden_data_unreadable_during_predictor_runs": true,
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 84.6362967773924,
+          "auroc": 67.35885,
+          "fpr95": 86.975,
+          "id_accuracy": 66.6875,
+          "minority_id_accuracy": 33.375
+        },
+        "knn": {
+          "aupr_in": 93.37612397159006,
+          "auroc": 87.209225,
+          "fpr95": 54.75,
+          "id_accuracy": 98.9625,
+          "minority_id_accuracy": 97.925
+        },
+        "mds": {
+          "aupr_in": 97.05017456413344,
+          "auroc": 94.75042499999999,
+          "fpr95": 23.575,
+          "id_accuracy": 99.88749999999999,
+          "minority_id_accuracy": 99.775
+        },
+        "sprod": {
+          "aupr_in": 98.15189371964868,
+          "auroc": 96.196575,
+          "fpr95": 21.275,
+          "id_accuracy": 99.9875,
+          "minority_id_accuracy": 99.975
+        },
+        "sprod_softmax": {
+          "aupr_in": 98.01833647382414,
+          "auroc": 95.84472499999998,
+          "fpr95": 25.125,
+          "id_accuracy": 99.9875,
+          "minority_id_accuracy": 99.975
+        }
+      }
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 93.03338792556681,
+          "auroc": 62.06596074553045,
+          "fpr95": 92.40123811761013,
+          "id_accuracy": 59.38797395866684,
+          "minority_id_accuracy": 45.57981605619663
+        },
+        "knn": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        },
+        "mds": {
+          "aupr_in": 91.85579918729218,
+          "auroc": 58.81108772246896,
+          "fpr95": 92.57728816902832,
+          "id_accuracy": 60.86717782882272,
+          "minority_id_accuracy": 55.3985241076421
+        },
+        "sprod": {
+          "aupr_in": 93.27398038399556,
+          "auroc": 63.76023617955055,
+          "fpr95": 91.87162436125047,
+          "id_accuracy": 57.897002949368414,
+          "minority_id_accuracy": 45.40966705832798
+        },
+        "sprod_softmax": {
+          "aupr_in": 93.75506402703262,
+          "auroc": 65.1263960339951,
+          "fpr95": 87.51840473016549,
+          "id_accuracy": 57.897002949368414,
+          "minority_id_accuracy": 45.40966705832798
+        }
+      }
+    },
+    "waterbirds_resnet50_sp_ood": {
+      "results": {
+        "initial_prototype": {
+          "aupr_in": 99.89412088237947,
+          "auroc": 98.75072863936187,
+          "fpr95": 6.0,
+          "id_accuracy": 76.67416711857501,
+          "minority_id_accuracy": 56.28099457464586
+        },
+        "knn": {
+          "aupr_in": 99.91973681838468,
+          "auroc": 99.07439791379046,
+          "fpr95": 4.0,
+          "id_accuracy": 82.32162093190456,
+          "minority_id_accuracy": 68.74802162289495
+        },
+        "mds": {
+          "aupr_in": 98.99917011681119,
+          "auroc": 88.15799969320449,
+          "fpr95": 54.666666666666664,
+          "id_accuracy": 85.79141832155099,
+          "minority_id_accuracy": 78.0114273515389
+        },
+        "sprod": {
+          "aupr_in": 99.91098293278283,
+          "auroc": 98.93472925295292,
+          "fpr95": 5.333333333333334,
+          "id_accuracy": 87.89576743855069,
+          "minority_id_accuracy": 88.57632916268948
+        },
+        "sprod_softmax": {
+          "aupr_in": 98.02038499474531,
+          "auroc": 77.84322748887867,
+          "fpr95": 86.33333333333333,
+          "id_accuracy": 87.89576743855069,
+          "minority_id_accuracy": 88.57632916268948
+        }
+      }
+    }
+  }
+}

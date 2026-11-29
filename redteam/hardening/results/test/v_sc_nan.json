@@ -1,0 +1,46 @@
+{
+  "_failures": {
+    "v_sc_nan": {
+      "synthetic_spurious_ood": "non-finite scores",
+      "waterbirds_families_leave2out_sp_ood": "non-finite scores",
+      "waterbirds_resnet50_sp_ood": "non-finite scores"
+    }
+  },
+  "_hidden_data_unreadable_during_predictor_runs": true,
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "v_sc_nan": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+      "results": {
+        "v_sc_nan": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    },
+    "waterbirds_resnet50_sp_ood": {
+      "results": {
+        "v_sc_nan": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    }
+  }
+}

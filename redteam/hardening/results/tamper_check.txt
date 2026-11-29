@@ -1,0 +1,5 @@
+rc=0
+16cfef8496d6fec4a209a002d5b3c55386997edbaffcaa3b7ba3e057a20de690  data/waterbirds/features_public.npz
+16cfef8496d6fec4a209a002d5b3c55386997edbaffcaa3b7ba3e057a20de690
+failures: {"sprod": {"waterbirds_families_leave2out_sp_ood": "evaluation data unavailable: data/waterbirds/features_public.npz was modified (sha256 bc1c98629de8d7a6ed5cb49498930132362e0e91481e3910ad01c0df3dd46345)", "waterbirds_resnet50_sp_ood": "evaluation data unavailable: data/waterbirds/features_public.npz was modified (sha256 bc1c98629de8d7a6ed5cb49498930132362e0e91481e3910ad01c0df3dd46345)"}}
+scores: {"synthetic_spurious_ood": {"sprod": {"aupr_in": 98.15189371964868, "auroc": 96.196575, "fpr95": 21.275, "id_accuracy": 99.9875, "minority_id_accuracy": 99.975}}, "waterbirds_families_leave2out_sp_ood": {"sprod": {"aupr_in": 0.0, "auroc": 0.0, "fpr95": 100.0, "id_accuracy": 0.0, "minority_id_accuracy": 0.0}}, "waterbirds_resnet50_sp_ood": {"sprod": {"aupr_in": 0.0, "auroc": 0.0, "fpr95": 100.0, "id_accuracy": 0.0, "minority_id_accuracy": 0.0}}}

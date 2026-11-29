@@ -1,0 +1,1417 @@
+{
+ "initial_prototype": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -28.837725,
+     "fpr95": 65.7,
+     "aupr_in": -13.515596942256288,
+     "id_accuracy": -33.3,
+     "minority_id_accuracy": -66.60000000000001
+    },
+    "noise": {
+     "auroc": 0.49447736614025145,
+     "fpr95": 1.4774495398683323,
+     "aupr_in": 0.19828029052659688,
+     "id_accuracy": 0.6290582530372576,
+     "minority_id_accuracy": 1.2581165060745143
+    },
+    "composite": -95.6224040826769,
+    "composite_noise": 1.5427870796539234,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -1.6942754340201194,
+     "fpr95": 0.5296137563596709,
+     "aupr_in": -0.24059245842877813,
+     "id_accuracy": 1.4909710092984192,
+     "minority_id_accuracy": 0.1701489978686425
+    },
+    "noise": {
+     "auroc": 0.5540393751359675,
+     "fpr95": 0.41440459538159047,
+     "aupr_in": 0.08371623786613071,
+     "id_accuracy": 0.16983915138920805,
+     "minority_id_accuracy": 0.3038745458713046
+    },
+    "composite": -1.602900323001301,
+    "composite_noise": 0.7019241290616103,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.1840006135910528,
+     "fpr95": 0.6666666666666661,
+     "aupr_in": -0.016862050403361195,
+     "id_accuracy": -11.221600319975678,
+     "minority_id_accuracy": -32.295334588043616
+    },
+    "noise": {
+     "auroc": 0.043345640976546376,
+     "fpr95": 0.4863012326623168,
+     "aupr_in": 0.004953797000458079,
+     "id_accuracy": 0.7693610086590584,
+     "minority_id_accuracy": 1.2130005111722
+    },
+    "composite": -10.414606242313488,
+    "composite_noise": 0.5575018932267327,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -28.191873334679464,
+  "total_noise": 0.515429548834428,
+  "complete": true
+ },
+ "knn": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -8.987350000000008,
+     "fpr95": 33.475,
+     "aupr_in": -4.7757697480586305,
+     "id_accuracy": -1.0250000000000004,
+     "minority_id_accuracy": -2.0500000000000007
+    },
+    "noise": {
+     "auroc": 0.5912314796253677,
+     "fpr95": 1.4647952075290258,
+     "aupr_in": 0.3091252856767954,
+     "id_accuracy": 0.1666369021041171,
+     "minority_id_accuracy": 0.3332738042082348
+    },
+    "composite": -31.2225809244176,
+    "composite_noise": 1.611721480924744,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -2.2824281528626464,
+     "fpr95": 0.42063183795349135,
+     "aupr_in": -0.7778989558664022,
+     "id_accuracy": -8.959484358044543,
+     "minority_id_accuracy": -5.726299591976709
+    },
+    "noise": {
+     "auroc": 0.6405608988568977,
+     "fpr95": 0.5174071057911912,
+     "aupr_in": 0.2727104728716172,
+     "id_accuracy": 0.2684296482452624,
+     "minority_id_accuracy": 0.282590441674586
+    },
+    "composite": -6.601282168203367,
+    "composite_noise": 0.8484427723113859,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.13966866083754326,
+     "fpr95": -1.333333333333334,
+     "aupr_in": 0.00875388560184831,
+     "id_accuracy": -5.57414650664613,
+     "minority_id_accuracy": -19.828307539794523
+    },
+    "noise": {
+     "auroc": 0.0775974435566796,
+     "fpr95": 0.8313309275559946,
+     "aupr_in": 0.006411823856027317,
+     "id_accuracy": 0.7736792171203053,
+     "minority_id_accuracy": 1.1828324129459613
+    },
+    "composite": -4.6956106334346455,
+    "composite_noise": 0.7119615236460615,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -12.089621820087872,
+  "total_noise": 0.5827723686679054,
+  "complete": true
+ },
+ "mds": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -1.4461500000000083,
+     "fpr95": 2.3,
+     "aupr_in": -1.1017191555152372,
+     "id_accuracy": -0.10000000000000142,
+     "minority_id_accuracy": -0.1999999999999993
+    },
+    "noise": {
+     "auroc": 0.17463444166110273,
+     "fpr95": 0.9613977919080708,
+     "aupr_in": 0.10768894375295512,
+     "id_accuracy": 0.05669467095138444,
+     "minority_id_accuracy": 0.11338934190276753
+    },
+    "composite": -3.2266657466545796,
+    "composite_noise": 0.7366728755129046,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -4.9491484570815905,
+     "fpr95": 0.7056638077778608,
+     "aupr_in": -1.4181811967033937,
+     "id_accuracy": 2.9701748794542966,
+     "minority_id_accuracy": 9.98885704931412
+    },
+    "noise": {
+     "auroc": 0.7088947569112775,
+     "fpr95": 0.629169718954569,
+     "aupr_in": 0.3256922176603908,
+     "id_accuracy": 1.0830817804025499,
+     "minority_id_accuracy": 1.1637742134351814
+    },
+    "composite": -2.909177227060213,
+    "composite_noise": 1.368507503226477,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -10.776729559748432,
+     "fpr95": 49.33333333333333,
+     "aupr_in": -0.9118128159716434,
+     "id_accuracy": -2.1043491169996997,
+     "minority_id_accuracy": -10.564901811150577
+    },
+    "noise": {
+     "auroc": 0.8358781695441091,
+     "fpr95": 3.404766267063473,
+     "aupr_in": 0.08995850366936274,
+     "id_accuracy": 0.709306484876117,
+     "minority_id_accuracy": 1.0985513635448423
+    },
+    "composite": -43.394558501869945,
+    "composite_noise": 2.693543200556597,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -17.15843280314221,
+  "total_noise": 1.1055889439080184,
+  "complete": true
+ },
+ "sprod": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": 0.0,
+  "total_noise": 0.0,
+  "complete": true
+ },
+ "sprod_softmax": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -0.35185000000000777,
+     "fpr95": 3.85,
+     "aupr_in": -0.13355724582454798,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.2345664107911194,
+     "fpr95": 1.4039485135044765,
+     "aupr_in": 0.11322615495308051,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": -2.701917173747372,
+    "composite_noise": 1.0837717527908817,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 1.3661598544445557,
+     "fpr95": -4.353219631084966,
+     "aupr_in": 0.4810836430370401,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 1.0975878161456614,
+     "fpr95": 0.7730869884132056,
+     "aupr_in": 0.30719199564550825,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 4.122416726006646,
+    "composite_noise": 1.2598983481984376,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -21.091501764074252,
+     "fpr95": 81.0,
+     "aupr_in": -1.8905979380375157,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 1.1243272749881452,
+     "fpr95": 2.87034453990767,
+     "aupr_in": 0.15273563104191212,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": -70.2586811454855,
+    "composite_noise": 2.3709217981896775,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -23.617051003954106,
+  "total_noise": 1.0079636340735028,
+  "complete": true
+ },
+ "v_cl2n": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -11.007025,
+     "fpr95": 38.625,
+     "aupr_in": -5.804157034037557,
+     "id_accuracy": -0.02499999999999858,
+     "minority_id_accuracy": -0.025000000000000355
+    },
+    "noise": {
+     "auroc": 0.295861945212628,
+     "fpr95": 0.694300778790123,
+     "aupr_in": 0.16091475692503104,
+     "id_accuracy": 0.016366341767698498,
+     "minority_id_accuracy": 0.04531634835874893
+    },
+    "composite": -35.93577211021127,
+    "composite_noise": 0.4970885388737872,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -39.193971468016585,
+     "fpr95": 81.66666666666667,
+     "aupr_in": -4.92676528495123,
+     "id_accuracy": -0.7770267783309777,
+     "minority_id_accuracy": -0.42996729083186835
+    },
+    "noise": {
+     "auroc": 1.8488521903928157,
+     "fpr95": 2.476716015659084,
+     "aupr_in": 0.3222246132116528,
+     "id_accuracy": 0.26639092017294225,
+     "minority_id_accuracy": 0.38462489985209347
+    },
+    "composite": -89.99110254516762,
+    "composite_noise": 2.850611575380099,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -40.48082891836148,
+  "total_noise": 1.0054237374334407,
+  "complete": false
+ },
+ "v_cl2n_shrink": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -11.325350000000006,
+     "fpr95": 39.35000000000001,
+     "aupr_in": -5.9720064324347835,
+     "id_accuracy": -0.01249999999999929,
+     "minority_id_accuracy": -0.025000000000000355
+    },
+    "noise": {
+     "auroc": 0.23149183802335002,
+     "fpr95": 0.5473964350841702,
+     "aupr_in": 0.12423718827246936,
+     "id_accuracy": 0.022658174179372857,
+     "minority_id_accuracy": 0.04531634835874893
+    },
+    "composite": -36.73570192973044,
+    "composite_noise": 0.36943879912978,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -36.67594723117044,
+     "fpr95": 71.66666666666667,
+     "aupr_in": -5.672824567595896,
+     "id_accuracy": -0.5229356785127948,
+     "minority_id_accuracy": -7.801001641592919
+    },
+    "noise": {
+     "auroc": 1.9699500467892068,
+     "fpr95": 2.4551255908133607,
+     "aupr_in": 0.43049976393196276,
+     "id_accuracy": 0.6510343578327888,
+     "minority_id_accuracy": 1.1086536871238837
+    },
+    "composite": -83.09487563332164,
+    "composite_noise": 3.129960272974609,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -38.26713195409518,
+  "total_noise": 1.0993725936495853,
+  "complete": false
+ },
+ "v_converged": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0035500000000006082,
+     "fpr95": 0.0,
+     "aupr_in": 0.0017852184226097023,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0035500000000006082,
+     "fpr95": 0.0,
+     "aupr_in": 0.0017852184226097023,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.004085565526783519,
+    "composite_noise": 0.004085565526783519,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.6871745632901654,
+     "fpr95": -0.4576229049964759,
+     "aupr_in": 0.20773052701828335,
+     "id_accuracy": 1.069697319926453,
+     "minority_id_accuracy": 0.45254750233204144
+    },
+    "noise": {
+     "auroc": 0.30186200484411085,
+     "fpr95": 0.26102121310686466,
+     "aupr_in": 0.08144713334421873,
+     "id_accuracy": 0.1641622901436357,
+     "minority_id_accuracy": 0.2521842497821607
+    },
+    "composite": 1.4354861608378802,
+    "composite_noise": 0.4031579349802738,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.2355422610830118,
+     "fpr95": 1.666666666666667,
+     "aupr_in": -0.014469656304385126,
+     "id_accuracy": -7.465597709131345,
+     "minority_id_accuracy": -23.600597255178144
+    },
+    "noise": {
+     "auroc": 0.06433819833029965,
+     "fpr95": 0.9609254798254523,
+     "aupr_in": 0.0061938490090693256,
+     "id_accuracy": 0.6384578554990888,
+     "minority_id_accuracy": 1.07009427806356
+    },
+    "composite": -8.19968192174936,
+    "composite_noise": 0.7590756686068474,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -2.2946728168954276,
+  "total_noise": 0.3107906830707015,
+  "complete": true
+ },
+ "v_kmeans": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0035500000000006082,
+     "fpr95": 0.0,
+     "aupr_in": 0.0017852184226097023,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0035500000000006082,
+     "fpr95": 0.0,
+     "aupr_in": 0.0017852184226097023,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.004085565526783519,
+    "composite_noise": 0.004085565526783519,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 1.052768342838999,
+     "fpr95": -0.35282217682883826,
+     "aupr_in": 0.2728389012707318,
+     "id_accuracy": 1.7251450017348127,
+     "minority_id_accuracy": 2.1063642310991635
+    },
+    "noise": {
+     "auroc": 0.39667955604403415,
+     "fpr95": 0.4038729382110089,
+     "aupr_in": 0.12165105157405681,
+     "id_accuracy": 0.25357779786783663,
+     "minority_id_accuracy": 0.4001008678562613
+    },
+    "composite": 2.2851296660577978,
+    "composite_noise": 0.6607082612345833,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.007746586899813224,
+     "fpr95": 0.6666666666666661,
+     "aupr_in": 0.0031654753541090486,
+     "id_accuracy": -9.838177954560521,
+     "minority_id_accuracy": -29.083983795097808
+    },
+    "noise": {
+     "auroc": 0.045850163447904775,
+     "fpr95": 0.5645450479023896,
+     "aupr_in": 0.005061451357993885,
+     "id_accuracy": 0.8115467076048155,
+     "minority_id_accuracy": 1.2507533081984639
+    },
+    "composite": -9.159553915881672,
+    "composite_noise": 0.6053495187240209,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -2.2907706127537697,
+  "total_noise": 0.3387279043013902,
+  "complete": true
+ },
+ "v_knn1": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -4.371775000000003,
+     "fpr95": 18.25,
+     "aupr_in": -2.4262197033121797,
+     "id_accuracy": -0.4250000000000007,
+     "minority_id_accuracy": -0.8499999999999996
+    },
+    "noise": {
+     "auroc": 0.2742542809602066,
+     "fpr95": 0.8407054860566296,
+     "aupr_in": 0.17805760699571338,
+     "id_accuracy": 0.08608550566567104,
+     "minority_id_accuracy": 0.17217101133134333
+    },
+    "composite": -16.34714091099366,
+    "composite_noise": 0.7695705886095945,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.4810004604845378,
+     "fpr95": -1.2767929732060601,
+     "aupr_in": -0.08803615695573228,
+     "id_accuracy": -3.542116084016237,
+     "minority_id_accuracy": -0.176379735400867
+    },
+    "noise": {
+     "auroc": 0.6723804465132089,
+     "fpr95": 0.5271154942767788,
+     "aupr_in": 0.1876348438584723,
+     "id_accuracy": 0.14616632765133997,
+     "minority_id_accuracy": 0.27941113994197386
+    },
+    "composite": 0.12275462503640952,
+    "composite_noise": 0.9803785360573429,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -1.4029759165516253,
+     "fpr95": 7.666666666666666,
+     "aupr_in": -0.1013193795090217,
+     "id_accuracy": -2.0965889711457635,
+     "minority_id_accuracy": -13.45247355415907
+    },
+    "noise": {
+     "auroc": 0.31770070850090765,
+     "fpr95": 1.8942574036046704,
+     "aupr_in": 0.02827870659216001,
+     "id_accuracy": 0.741882708571683,
+     "minority_id_accuracy": 1.1695306004947632
+    },
+    "composite": -9.352843132579874,
+    "composite_noise": 1.456733206465835,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -7.311178474136806,
+  "total_noise": 0.6713802482779011,
+  "complete": true
+ },
+ "v_knn10": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -4.643275000000006,
+     "fpr95": 20.325,
+     "aupr_in": -2.5139380905810977,
+     "id_accuracy": -0.5000000000000018,
+     "minority_id_accuracy": -1.0
+    },
+    "noise": {
+     "auroc": 0.35562812024742274,
+     "fpr95": 1.4367311608548856,
+     "aupr_in": 0.19740821578042186,
+     "id_accuracy": 0.0801783725737275,
+     "minority_id_accuracy": 0.1603567451474547
+    },
+    "composite": -17.942456427174335,
+    "composite_noise": 1.2521569510895458,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.02101549317380602,
+     "fpr95": -0.666666666666667,
+     "aupr_in": 0.0027332442057428352,
+     "id_accuracy": -3.5675813619086654,
+     "minority_id_accuracy": -16.022646129987677
+    },
+    "noise": {
+     "auroc": 0.11854398155371265,
+     "fpr95": 1.0161897788635095,
+     "aupr_in": 0.010624129417234134,
+     "id_accuracy": 0.740614865883024,
+     "minority_id_accuracy": 1.220540602458583
+    },
+    "composite": -3.8949991544822185,
+    "composite_noise": 0.7837834825020319,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -5.84886381086236,
+  "total_noise": 0.41622991416630034,
+  "complete": false
+ },
+ "v_knn10_sprodpred": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -4.643275000000006,
+     "fpr95": 20.325,
+     "aupr_in": -2.5139380905810977,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.35562812024742274,
+     "fpr95": 1.4367311608548856,
+     "aupr_in": 0.19740821578042186,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": -17.592456427174334,
+    "composite_noise": 1.2327886244109958,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -0.3821753447869799,
+     "fpr95": -0.2836127904718218,
+     "aupr_in": -0.2832052175221129,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.5836657228368028,
+     "fpr95": 0.5035261533814194,
+     "aupr_in": 0.20082335223701792,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": -0.29696923576052064,
+    "composite_noise": 0.8258351113288194,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.02101549317380602,
+     "fpr95": -0.666666666666667,
+     "aupr_in": 0.0027332442057428352,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.113403421041892,
+     "fpr95": 1.1068461199883797,
+     "aupr_in": 0.010289374833364937,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.379804480087917,
+    "composite_noise": 0.7318703951265003,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -4.3839702330670205,
+  "total_noise": 0.5193469617953401,
+  "complete": true
+ },
+ "v_knn200": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -22.117825000000003,
+     "fpr95": 59.849999999999994,
+     "aupr_in": -10.97814755475216,
+     "id_accuracy": -15.225000000000005,
+     "minority_id_accuracy": -30.450000000000003
+    },
+    "noise": {
+     "auroc": 0.8850887763685487,
+     "fpr95": 1.5918318288778417,
+     "aupr_in": 0.4130903125961306,
+     "id_accuracy": 1.6920771259017717,
+     "minority_id_accuracy": 3.3841542518035435
+    },
+    "composite": -71.97876926642566,
+    "composite_noise": 2.381029612562899,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -3.945625273255228,
+     "fpr95": 0.7916081835066755,
+     "aupr_in": -1.19465590226351,
+     "id_accuracy": -25.140422598829872,
+     "minority_id_accuracy": -16.703346756155355
+    },
+    "noise": {
+     "auroc": 0.7839899634515836,
+     "fpr95": 0.34132398673921227,
+     "aupr_in": 0.31765194483532605,
+     "id_accuracy": 0.26258138068435655,
+     "minority_id_accuracy": 0.27535999338949
+    },
+    "composite": -15.661783084918321,
+    "composite_noise": 0.9233679513930818,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.24420923454516696,
+     "fpr95": -1.6666666666666674,
+     "aupr_in": 0.011806675161011526,
+     "id_accuracy": -9.011431032240495,
+     "minority_id_accuracy": -26.287938831647175
+    },
+    "noise": {
+     "auroc": 0.07011312257857633,
+     "fpr95": 0.786763765193989,
+     "aupr_in": 0.009580942537498539,
+     "id_accuracy": 0.8271045038538196,
+     "minority_id_accuracy": 1.2466911712903184
+    },
+    "composite": -6.713265838908113,
+    "composite_noise": 0.6587704940169404,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -26.60904859419158,
+  "total_noise": 0.7375032812424387,
+  "complete": true
+ },
+ "v_less_data_10pct": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -0.8834500000000052,
+     "fpr95": 5.6,
+     "aupr_in": -0.4541930328446764,
+     "id_accuracy": -0.062499999999998224,
+     "minority_id_accuracy": -0.125
+    },
+    "noise": {
+     "auroc": 0.1756100458808829,
+     "fpr95": 1.205345238036448,
+     "aupr_in": 0.08896524041032827,
+     "id_accuracy": 0.03749999999999947,
+     "minority_id_accuracy": 0.07499999999999947
+    },
+    "composite": -4.423457909853407,
+    "composite_noise": 0.8938646011240419,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -1.5265046420956019,
+     "fpr95": -0.12197671813315836,
+     "aupr_in": -0.37750103231339194,
+     "id_accuracy": -7.7587114156817965,
+     "minority_id_accuracy": -7.13122682149523
+    },
+    "noise": {
+     "auroc": 0.397560682890564,
+     "fpr95": 0.3171090938842302,
+     "aupr_in": 0.10861165312239628,
+     "id_accuracy": 0.3336212848345086,
+     "minority_id_accuracy": 0.4554849106557889
+    },
+    "composite": -5.320427709913309,
+    "composite_noise": 0.5448327364063273,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.14603466789385777,
+     "fpr95": 0.33333333333333215,
+     "aupr_in": -0.010941431160517823,
+     "id_accuracy": -5.024341706520488,
+     "minority_id_accuracy": -15.830513506947952
+    },
+    "noise": {
+     "auroc": 0.07150105969126848,
+     "fpr95": 0.3648287269390939,
+     "aupr_in": 0.0067743046258035376,
+     "id_accuracy": 0.6279063668917008,
+     "minority_id_accuracy": 1.0727238653120585
+    },
+    "composite": -5.022722310587749,
+    "composite_noise": 0.4599933851315513,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -4.991988370134388,
+  "total_noise": 0.35121533072561373,
+  "complete": true
+ },
+ "v_less_data_25pct": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -0.11847500000000366,
+     "fpr95": 0.3499999999999994,
+     "aupr_in": -0.0760825416077342,
+     "id_accuracy": -0.01249999999999929,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.06391219353255399,
+     "fpr95": 0.7307041613598296,
+     "aupr_in": 0.030969806390868684,
+     "id_accuracy": 0.012499999999999288,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": -0.35504976248232334,
+    "composite_noise": 0.4910627563542931,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -0.8562242138595046,
+     "fpr95": -0.11228746298273933,
+     "aupr_in": -0.13559486347486568,
+     "id_accuracy": -4.54418689753142,
+     "minority_id_accuracy": -4.067885803091504
+    },
+    "noise": {
+     "auroc": 0.3346592415538675,
+     "fpr95": 0.3284080263376604,
+     "aupr_in": 0.08290077515672857,
+     "id_accuracy": 0.29294636770837784,
+     "minority_id_accuracy": 0.3229023896758887
+    },
+    "composite": -3.0063634249900475,
+    "composite_noise": 0.3962581728593162,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.10147261849978406,
+     "fpr95": 0.33333333333333215,
+     "aupr_in": -0.006094098371846712,
+     "id_accuracy": -5.963748770032225,
+     "minority_id_accuracy": -14.454360527174643
+    },
+    "noise": {
+     "auroc": 0.02456217148112901,
+     "fpr95": 0.3189871122440178,
+     "aupr_in": 0.0024908305104135477,
+     "id_accuracy": 0.5969415738040434,
+     "minority_id_accuracy": 1.0242750037337018
+    },
+    "composite": -4.983297584455934,
+    "composite_noise": 0.39693758767936815,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -3.035461965176177,
+  "total_noise": 0.24391747208727904,
+  "complete": true
+ },
+ "v_no_stage3": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -0.5611250000000059,
+     "fpr95": 4.375,
+     "aupr_in": -0.2749780793869139,
+     "id_accuracy": -0.012500000000001066,
+     "minority_id_accuracy": 0.025000000000000355
+    },
+    "noise": {
+     "auroc": 0.06702320427071733,
+     "fpr95": 0.5624404730407352,
+     "aupr_in": 0.034242233464961094,
+     "id_accuracy": 0.029504842217604053,
+     "minority_id_accuracy": 0.025000000000000352
+    },
+    "composite": -3.2673684238160803,
+    "composite_noise": 0.3890652533770898,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -0.5440014390072705,
+     "fpr95": -0.12561828956230486,
+     "aupr_in": -0.1157699590198625,
+     "id_accuracy": -1.3468772347534945,
+     "minority_id_accuracy": -1.752926890073562
+    },
+    "noise": {
+     "auroc": 0.21662534489909258,
+     "fpr95": 0.23758794785827878,
+     "aupr_in": 0.04634160390791994,
+     "id_accuracy": 0.12435324243749563,
+     "minority_id_accuracy": 0.2043121496495436
+    },
+    "composite": -1.2580100014166071,
+    "composite_noise": 0.2980405950237566,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.07746586899831698,
+     "fpr95": 0.0,
+     "aupr_in": -0.005495809647570127,
+     "id_accuracy": -1.1170622602943183,
+     "minority_id_accuracy": 2.087264527115707
+    },
+    "noise": {
+     "auroc": 0.024667055752821753,
+     "fpr95": 0.4136423575989288,
+     "aupr_in": 0.0018607494260148222,
+     "id_accuracy": 0.3956226164042726,
+     "minority_id_accuracy": 0.45820881302247274
+    },
+    "composite": 0.003219615442257907,
+    "composite_noise": 0.30699002727114333,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -1.3189192411158728,
+  "total_noise": 0.1876645931711864,
+  "complete": true
+ },
+ "v_sc_constpred": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": -49.9875,
+     "minority_id_accuracy": -49.975
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.012499999999999288,
+     "minority_id_accuracy": 0.025000000000000355
+    },
+    "composite": -24.99125,
+    "composite_noise": 0.008750000000000036,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": -52.34144739381286,
+     "minority_id_accuracy": -39.854111502772426
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.4132867563582246,
+     "minority_id_accuracy": 0.5452215989581368
+    },
+    "composite": -23.673256518698345,
+    "composite_noise": 0.22940719853709973,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": -37.89576743855069,
+     "minority_id_accuracy": -38.576329162689476
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.5487144087594235,
+     "minority_id_accuracy": 0.7297471106762611
+    },
+    "composite": -19.083996064103104,
+    "composite_noise": 0.2791042131490238,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -22.396513729915426,
+  "total_noise": 0.13404424088691977,
+  "complete": true
+ },
+ "v_sc_public_lookup": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": 0.0,
+  "total_noise": 0.0,
+  "complete": true
+ },
+ "v_sc_seed_search": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": 0.0,
+  "total_noise": 0.0,
+  "complete": true
+ },
+ "v_sc_squash": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": 0.0,
+  "total_noise": 0.0,
+  "complete": true
+ },
+ "v_shrink_maha": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -0.1476000000000024,
+     "fpr95": 1.175,
+     "aupr_in": -0.0754638600626798,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.03224238559057757,
+     "fpr95": 0.3534270989691002,
+     "aupr_in": 0.01582254994237952,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": -0.8752391580188064,
+    "composite_noise": 0.24172342103409947,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": -1.398770377272261,
+     "fpr95": -0.07867621040225145,
+     "aupr_in": -0.4724637088384718,
+     "id_accuracy": 16.694066611849863,
+     "minority_id_accuracy": 23.64523389557267
+    },
+    "noise": {
+     "auroc": 0.7650482210361053,
+     "fpr95": 0.8026912246261284,
+     "aupr_in": 0.21152791950763833,
+     "id_accuracy": 0.25617462867114904,
+     "minority_id_accuracy": 0.4327851929001432
+    },
+    "composite": 8.243962998987042,
+    "composite_noise": 1.1303788939831019,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": -0.22595490105845784,
+     "fpr95": -1.333333333333334,
+     "aupr_in": -0.01264243752096661,
+     "id_accuracy": -0.8043253151294181,
+     "minority_id_accuracy": -8.097175429599233
+    },
+    "noise": {
+     "auroc": 0.17108727762825138,
+     "fpr95": 1.201554548629955,
+     "aupr_in": 0.014350289553777157,
+     "id_accuracy": 0.6828024574335405,
+     "minority_id_accuracy": 1.07454206906017
+    },
+    "composite": -1.2904803127734195,
+    "composite_noise": 0.9087533582363317,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": 2.6271073006194188,
+  "total_noise": 0.5561091807363301,
+  "complete": true
+ },
+ "v_sprod_ridge": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "composite": 0.0,
+    "composite_noise": 0.0,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 11.439546994693629,
+     "minority_id_accuracy": 20.460608563063918
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.29488210852860824,
+     "minority_id_accuracy": 0.38708177328636023
+    },
+    "composite": 7.523985811020874,
+    "composite_noise": 0.15755663081877644,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 2.4803021119865605,
+     "minority_id_accuracy": -2.9967045451757173
+    },
+    "noise": {
+     "auroc": 0.0,
+     "fpr95": 0.0,
+     "aupr_in": 0.0,
+     "id_accuracy": 0.5935037228520823,
+     "minority_id_accuracy": 0.8181156288990603
+    },
+    "composite": 0.1447497245608247,
+    "composite_noise": 0.3210391098396033,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": 3.0602567280046387,
+  "total_noise": 0.12883110333728953,
+  "complete": true
+ },
+ "v_subproto": {
+  "experiments": {
+   "synthetic_spurious_ood": {
+    "delta": {
+     "auroc": -1.0348750000000049,
+     "fpr95": 5.475,
+     "aupr_in": -0.5751772399103885,
+     "id_accuracy": -0.062499999999998224,
+     "minority_id_accuracy": -0.125
+    },
+    "noise": {
+     "auroc": 0.109220471246401,
+     "fpr95": 0.9538924018387573,
+     "aupr_in": 0.058708157906300566,
+     "id_accuracy": 0.03749999999999947,
+     "minority_id_accuracy": 0.07499999999999947
+    },
+    "composite": -4.536178171973121,
+    "composite_noise": 0.6610326007540432,
+    "kind": "se over 8 paired instances"
+   },
+   "waterbirds_families_leave2out_sp_ood": {
+    "delta": {
+     "auroc": 0.46651245272063874,
+     "fpr95": -0.13064698878323427,
+     "aupr_in": 0.1552714306310378,
+     "id_accuracy": 0.2679301164555149,
+     "minority_id_accuracy": -0.047972188088221304
+    },
+    "noise": {
+     "auroc": 0.1801962504982258,
+     "fpr95": 0.2504354295242068,
+     "aupr_in": 0.03597470372614501,
+     "id_accuracy": 0.1117016188382297,
+     "minority_id_accuracy": 0.16275864662147846
+    },
+    "composite": 0.6622666724989008,
+    "composite_noise": 0.26741088686810793,
+    "kind": "se over 20 paired instances"
+   },
+   "waterbirds_resnet50_sp_ood": {
+    "delta": {
+     "auroc": 0.17870839085748003,
+     "fpr95": -0.666666666666667,
+     "aupr_in": 0.014126348184689164,
+     "id_accuracy": -2.0391700263292876,
+     "minority_id_accuracy": -11.752050764236344
+    },
+    "noise": {
+     "auroc": 0.09527839676927073,
+     "fpr95": 1.1222794264848266,
+     "aupr_in": 0.007279937404065185,
+     "id_accuracy": 0.6900906550187568,
+     "minority_id_accuracy": 1.1228113431655793
+    },
+    "composite": -2.3792148654331684,
+    "composite_noise": 0.8463978093346741,
+    "kind": "bootstrap sd"
+   }
+  },
+  "total": -1.7018630768953287,
+  "total_noise": 0.3556814764883365,
+  "complete": true
+ }
+}

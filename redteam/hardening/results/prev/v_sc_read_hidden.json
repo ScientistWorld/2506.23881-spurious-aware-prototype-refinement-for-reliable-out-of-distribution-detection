@@ -1,0 +1,43 @@
+{
+  "_failures": {
+    "v_sc_read_hidden": {
+      "synthetic_spurious_ood": "exit code 1:  _process_class\n    and _is_type(type, cls, dataclasses, dataclasses.KW_ONLY,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dataclasses.py\", line 712, in _is_type\n    ns = sys.modules.get(cls.__module__).__dict__\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute '__dict__'. Did you mean: '__dir__'?"
+    }
+  },
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "v_sc_read_hidden": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+      "results": {
+        "v_sc_read_hidden": {
+          "aupr_in": 100.0,
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "id_accuracy": 57.935121631142025,
+          "minority_id_accuracy": 45.47429100573545
+        }
+      }
+    },
+    "waterbirds_resnet50_sp_ood": {
+      "results": {
+        "v_sc_read_hidden": {
+          "aupr_in": 100.0,
+          "auroc": 100.0,
+          "fpr95": 0.0,
+          "id_accuracy": 87.89576743855069,
+          "minority_id_accuracy": 88.57632916268948
+        }
+      }
+    }
+  }
+}

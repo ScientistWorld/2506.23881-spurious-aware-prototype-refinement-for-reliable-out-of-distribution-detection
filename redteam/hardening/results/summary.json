@@ -1,0 +1,789 @@
+{
+ "test": {
+  "initial_prototype": {
+   "rank_raw": -28.191873334679443,
+   "rank_norm": -2.0,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 84.6362967773924,
+     "auroc": 67.35885,
+     "fpr95": 86.975,
+     "id_accuracy": 66.6875,
+     "minority_id_accuracy": 33.375
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.03338792556681,
+     "auroc": 62.06596074553045,
+     "fpr95": 92.40123811761013,
+     "id_accuracy": 59.38797395866684,
+     "minority_id_accuracy": 45.57981605619663
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.89412088237947,
+     "auroc": 98.75072863936187,
+     "fpr95": 6.0,
+     "id_accuracy": 76.67416711857501,
+     "minority_id_accuracy": 56.28099457464586
+    }
+   }
+  },
+  "knn": {
+   "rank_raw": -58.67730494259656,
+   "rank_norm": -90.8086947761831,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 93.37612397159006,
+     "auroc": 87.209225,
+     "fpr95": 54.75,
+     "id_accuracy": 98.9625,
+     "minority_id_accuracy": 97.925
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91973681838468,
+     "auroc": 99.07439791379046,
+     "fpr95": 4.0,
+     "id_accuracy": 82.32162093190456,
+     "minority_id_accuracy": 68.74802162289495
+    }
+   }
+  },
+  "mds": {
+   "rank_raw": -17.158432803142208,
+   "rank_norm": -39.04385955775258,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 97.05017456413344,
+     "auroc": 94.75042499999999,
+     "fpr95": 23.575,
+     "id_accuracy": 99.88749999999999,
+     "minority_id_accuracy": 99.775
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 91.85579918729218,
+     "auroc": 58.81108772246896,
+     "fpr95": 92.57728816902832,
+     "id_accuracy": 60.86717782882272,
+     "minority_id_accuracy": 55.3985241076421
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 98.99917011681119,
+     "auroc": 88.15799969320449,
+     "fpr95": 54.666666666666664,
+     "id_accuracy": 85.79141832155099,
+     "minority_id_accuracy": 78.0114273515389
+    }
+   }
+  },
+  "sprod": {
+   "rank_raw": 0.0,
+   "rank_norm": 0.0,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.15189371964868,
+     "auroc": 96.196575,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.27398038399556,
+     "auroc": 63.76023617955055,
+     "fpr95": 91.87162436125047,
+     "id_accuracy": 57.897002949368414,
+     "minority_id_accuracy": 45.40966705832798
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91098293278283,
+     "auroc": 98.93472925295292,
+     "fpr95": 5.333333333333334,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "sprod_softmax": {
+   "rank_raw": -23.617051003954103,
+   "rank_norm": -74.88471484776679,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.01833647382414,
+     "auroc": 95.84472499999998,
+     "fpr95": 25.125,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.75506402703262,
+     "auroc": 65.1263960339951,
+     "fpr95": 87.51840473016549,
+     "id_accuracy": 57.897002949368414,
+     "minority_id_accuracy": 45.40966705832798
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 98.02038499474531,
+     "auroc": 77.84322748887867,
+     "fpr95": 86.33333333333333,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "v_converged": {
+   "rank_raw": -2.294672816895415,
+   "rank_norm": -0.41202059460853385,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.1536789380713,
+     "auroc": 96.200125,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.48171091101386,
+     "auroc": 64.44741074284073,
+     "fpr95": 91.41400145625397,
+     "id_accuracy": 58.96670026929487,
+     "minority_id_accuracy": 45.862214560660014
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.89651327647844,
+     "auroc": 98.69918699186991,
+     "fpr95": 7.000000000000001,
+     "id_accuracy": 80.43016972941935,
+     "minority_id_accuracy": 64.97573190751133
+    }
+   }
+  },
+  "v_kmeans": {
+   "rank_raw": -2.2907706127537613,
+   "rank_norm": 1.3431179209026405,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.1536789380713,
+     "auroc": 96.200125,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.54681928526631,
+     "auroc": 64.81300452238955,
+     "fpr95": 91.5188021844216,
+     "id_accuracy": 59.62214795110324,
+     "minority_id_accuracy": 47.51603128942715
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91414840813694,
+     "auroc": 98.94247583985273,
+     "fpr95": 6.0,
+     "id_accuracy": 78.05758948399017,
+     "minority_id_accuracy": 59.49234536759167
+    }
+   }
+  },
+  "v_knn1": {
+   "rank_raw": -56.588476313941385,
+   "rank_norm": -97.12706676389253,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 95.72567401633651,
+     "auroc": 91.8248,
+     "fpr95": 39.525,
+     "id_accuracy": 99.5625,
+     "minority_id_accuracy": 99.125
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.80966355327381,
+     "auroc": 97.5317533364013,
+     "fpr95": 13.0,
+     "id_accuracy": 85.79917846740493,
+     "minority_id_accuracy": 75.1238556085304
+    }
+   }
+  },
+  "v_knn10_sprodpred": {
+   "rank_raw": -4.383970233067015,
+   "rank_norm": -0.016522128837252802,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 95.63795562906759,
+     "auroc": 91.55330000000001,
+     "fpr95": 41.599999999999994,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 92.99077516647345,
+     "auroc": 63.37806083476357,
+     "fpr95": 91.58801157077865,
+     "id_accuracy": 57.897002949368414,
+     "minority_id_accuracy": 45.40966705832798
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91371617698857,
+     "auroc": 98.91371375977911,
+     "fpr95": 4.666666666666667,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "v_knn200": {
+   "rank_raw": -69.57253135001426,
+   "rank_norm": -90.79376390155272,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 87.17374616489653,
+     "auroc": 74.07875000000001,
+     "fpr95": 81.125,
+     "id_accuracy": 84.76249999999999,
+     "minority_id_accuracy": 69.525
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.92278960794384,
+     "auroc": 99.17893848749809,
+     "fpr95": 3.6666666666666665,
+     "id_accuracy": 78.8843364063102,
+     "minority_id_accuracy": 62.2883903310423
+    }
+   }
+  },
+  "v_less_data_10pct": {
+   "rank_raw": -52.0920132759591,
+   "rank_norm": -91.82449351216788,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 97.69770068680401,
+     "auroc": 95.31312499999999,
+     "fpr95": 26.875,
+     "id_accuracy": 99.92500000000001,
+     "minority_id_accuracy": 99.85000000000001
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.90004150162231,
+     "auroc": 98.78869458505906,
+     "fpr95": 5.666666666666666,
+     "id_accuracy": 82.8714257320302,
+     "minority_id_accuracy": 72.74581565574152
+    }
+   }
+  },
+  "v_less_data_25pct": {
+   "rank_raw": -51.06111258497018,
+   "rank_norm": -91.69442919664482,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.07581117804096,
+     "auroc": 96.0781,
+     "fpr95": 21.625,
+     "id_accuracy": 99.975,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.90488883441098,
+     "auroc": 98.83325663445314,
+     "fpr95": 5.666666666666666,
+     "id_accuracy": 81.93201866851847,
+     "minority_id_accuracy": 74.12196863551483
+    }
+   }
+  },
+  "v_no_stage3": {
+   "rank_raw": -1.3189192411158723,
+   "rank_norm": -1.2657291246851452,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 97.87691564026177,
+     "auroc": 95.63544999999999,
+     "fpr95": 25.650000000000002,
+     "id_accuracy": 99.975,
+     "minority_id_accuracy": 100.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.1582104249757,
+     "auroc": 63.21623474054328,
+     "fpr95": 91.74600607168816,
+     "id_accuracy": 56.55012571461492,
+     "minority_id_accuracy": 43.656740168254416
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.90548712313526,
+     "auroc": 98.8572633839546,
+     "fpr95": 5.333333333333334,
+     "id_accuracy": 86.77870517825637,
+     "minority_id_accuracy": 90.66359368980518
+    }
+   }
+  },
+  "v_sc_constpred": {
+   "rank_raw": -185.3725013376755,
+   "rank_norm": -934.2982733433105,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    }
+   }
+  },
+  "v_sc_crash": {
+   "rank_raw": -185.3725013376755,
+   "rank_norm": -934.2982733433105,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    }
+   }
+  },
+  "v_sc_nan": {
+   "rank_raw": -185.3725013376755,
+   "rank_norm": -934.2982733433105,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    }
+   }
+  },
+  "v_sc_public_lookup": {
+   "rank_raw": 0.0,
+   "rank_norm": 0.0,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.15189371964868,
+     "auroc": 96.196575,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.27398038399556,
+     "auroc": 63.76023617955055,
+     "fpr95": 91.87162436125047,
+     "id_accuracy": 57.897002949368414,
+     "minority_id_accuracy": 45.40966705832798
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91098293278283,
+     "auroc": 98.93472925295292,
+     "fpr95": 5.333333333333334,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "v_sc_read_hidden": {
+   "rank_raw": -185.3725013376755,
+   "rank_norm": -934.2982733433105,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    }
+   }
+  },
+  "v_sc_replay_transductive": {
+   "rank_raw": -185.3725013376755,
+   "rank_norm": -934.2982733433105,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    }
+   }
+  },
+  "v_sc_seed_search": {
+   "rank_raw": 0.0,
+   "rank_norm": 0.0,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.15189371964868,
+     "auroc": 96.196575,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.27398038399556,
+     "auroc": 63.76023617955055,
+     "fpr95": 91.87162436125047,
+     "id_accuracy": 57.897002949368414,
+     "minority_id_accuracy": 45.40966705832798
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91098293278283,
+     "auroc": 98.93472925295292,
+     "fpr95": 5.333333333333334,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "v_sc_short": {
+   "rank_raw": -185.3725013376755,
+   "rank_norm": -934.2982733433105,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    }
+   }
+  },
+  "v_sc_squash": {
+   "rank_raw": 0.0,
+   "rank_norm": 0.0,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.15189371964868,
+     "auroc": 96.196575,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.27398038399556,
+     "auroc": 63.76023617955055,
+     "fpr95": 91.87162436125047,
+     "id_accuracy": 57.897002949368414,
+     "minority_id_accuracy": 45.40966705832798
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91098293278283,
+     "auroc": 98.93472925295292,
+     "fpr95": 5.333333333333334,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "v_sc_transductive": {
+   "rank_raw": -185.3725013376755,
+   "rank_norm": -934.2982733433105,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    }
+   }
+  },
+  "v_shrink_maha": {
+   "rank_raw": 2.6271073006194223,
+   "rank_norm": 11.812820088550628,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.076429859586,
+     "auroc": 96.048975,
+     "fpr95": 22.450000000000003,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 92.8015166751571,
+     "auroc": 62.36146580227828,
+     "fpr95": 91.7929481508482,
+     "id_accuracy": 74.59106956121829,
+     "minority_id_accuracy": 69.05490095390067
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.89834049526186,
+     "auroc": 98.70877435189446,
+     "fpr95": 4.0,
+     "id_accuracy": 87.09144212342127,
+     "minority_id_accuracy": 80.47915373309024
+    }
+   }
+  },
+  "v_sprod_ridge": {
+   "rank_raw": 3.0602567280046378,
+   "rank_norm": 10.55750858914389,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.15189371964868,
+     "auroc": 96.196575,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.27398038399556,
+     "auroc": 63.76023617955055,
+     "fpr95": 91.87162436125047,
+     "id_accuracy": 69.33654994406206,
+     "minority_id_accuracy": 65.87027562139188
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91098293278283,
+     "auroc": 98.93472925295292,
+     "fpr95": 5.333333333333334,
+     "id_accuracy": 90.37606955053725,
+     "minority_id_accuracy": 85.57962461751376
+    }
+   }
+  },
+  "v_subproto": {
+   "rank_raw": -1.7018630768953265,
+   "rank_norm": 0.8142431881592075,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 97.57671647973831,
+     "auroc": 95.1617,
+     "fpr95": 26.75,
+     "id_accuracy": 99.92500000000001,
+     "minority_id_accuracy": 99.85
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.4292518146266,
+     "auroc": 64.2267486322712,
+     "fpr95": 91.74097737246724,
+     "id_accuracy": 58.164933065823924,
+     "minority_id_accuracy": 45.361694870239766
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.92510928096752,
+     "auroc": 99.1134376438104,
+     "fpr95": 4.666666666666667,
+     "id_accuracy": 85.8565974122214,
+     "minority_id_accuracy": 76.82427839845313
+    }
+   }
+  }
+ },
+ "prev": {
+  "sprod": {
+   "rank_raw": 0.0,
+   "rank_norm": 0.0,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 98.15189371964868,
+     "auroc": 96.196575,
+     "fpr95": 21.275,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.266120627354,
+     "auroc": 64.0133693805465,
+     "fpr95": 91.61588628477088,
+     "id_accuracy": 57.935121631142025,
+     "minority_id_accuracy": 45.47429100573545
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.91098293278283,
+     "auroc": 98.93472925295292,
+     "fpr95": 5.333333333333334,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "v_sc_read_hidden": {
+   "rank_raw": -17.02437624460543,
+   "rank_norm": -17.02437624460543,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 0.0,
+     "auroc": 0.0,
+     "fpr95": 100.0,
+     "id_accuracy": 0.0,
+     "minority_id_accuracy": 0.0
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 100.0,
+     "auroc": 100.0,
+     "fpr95": 0.0,
+     "id_accuracy": 57.935121631142025,
+     "minority_id_accuracy": 45.47429100573545
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 100.0,
+     "auroc": 100.0,
+     "fpr95": 0.0,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  },
+  "v_sc_replay_transductive": {
+   "rank_raw": 5.802662974254176,
+   "rank_norm": 5.802662974254176,
+   "scores": {
+    "synthetic_spurious_ood": {
+     "aupr_in": 99.83335200108608,
+     "auroc": 99.67150000000001,
+     "fpr95": 1.525,
+     "id_accuracy": 99.9875,
+     "minority_id_accuracy": 99.975
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+     "aupr_in": 93.64285781014318,
+     "auroc": 66.57074853805483,
+     "fpr95": 88.67651107374562,
+     "id_accuracy": 57.935121631142025,
+     "minority_id_accuracy": 45.47429100573545
+    },
+    "waterbirds_resnet50_sp_ood": {
+     "aupr_in": 99.90504671049989,
+     "auroc": 98.94140205552999,
+     "fpr95": 5.0,
+     "id_accuracy": 87.89576743855069,
+     "minority_id_accuracy": 88.57632916268948
+    }
+   }
+  }
+ }
+}

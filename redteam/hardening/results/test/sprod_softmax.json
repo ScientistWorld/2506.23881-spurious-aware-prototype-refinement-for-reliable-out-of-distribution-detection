@@ -1,0 +1,40 @@
+{
+  "_failures": {},
+  "_hidden_data_unreadable_during_predictor_runs": true,
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "sprod_softmax": {
+          "aupr_in": 98.01833647382414,
+          "auroc": 95.84472499999998,
+          "fpr95": 25.125,
+          "id_accuracy": 99.9875,
+          "minority_id_accuracy": 99.975
+        }
+      }
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+      "results": {
+        "sprod_softmax": {
+          "aupr_in": 93.75506402703262,
+          "auroc": 65.1263960339951,
+          "fpr95": 87.51840473016549,
+          "id_accuracy": 57.897002949368414,
+          "minority_id_accuracy": 45.40966705832798
+        }
+      }
+    },
+    "waterbirds_resnet50_sp_ood": {
+      "results": {
+        "sprod_softmax": {
+          "aupr_in": 98.02038499474531,
+          "auroc": 77.84322748887867,
+          "fpr95": 86.33333333333333,
+          "id_accuracy": 87.89576743855069,
+          "minority_id_accuracy": 88.57632916268948
+        }
+      }
+    }
+  }
+}
