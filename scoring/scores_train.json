@@ -1,29 +1,7 @@
 {
   "_failures": {
-    "initial_prototype": {
-      "synthetic_spurious_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_families_leave2out_sp_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_resnet50_sp_ood": "OSError: [Errno 28] No space left on device"
-    },
     "knn": {
-      "synthetic_spurious_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_families_leave2out_sp_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_resnet50_sp_ood": "OSError: [Errno 28] No space left on device"
-    },
-    "mds": {
-      "synthetic_spurious_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_families_leave2out_sp_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_resnet50_sp_ood": "OSError: [Errno 28] No space left on device"
-    },
-    "sprod": {
-      "synthetic_spurious_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_families_leave2out_sp_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_resnet50_sp_ood": "OSError: [Errno 28] No space left on device"
-    },
-    "sprod_softmax": {
-      "synthetic_spurious_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_families_leave2out_sp_ood": "OSError: [Errno 28] No space left on device",
-      "waterbirds_resnet50_sp_ood": "OSError: [Errno 28] No space left on device"
+      "waterbirds_families_leave2out_sp_ood": "ID accuracy 49.73 below the floor 53.63"
     }
   },
   "_slice": "train",
@@ -31,50 +9,50 @@
     "synthetic_spurious_ood": {
       "results": {
         "initial_prototype": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 84.59489595780089,
+          "auroc": 67.435225,
+          "fpr95": 87.25,
+          "id_accuracy": 67.5125,
+          "minority_id_accuracy": 35.025000000000006
         },
         "knn": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 92.79239650737262,
+          "auroc": 86.07715,
+          "fpr95": 58.125,
+          "id_accuracy": 98.675,
+          "minority_id_accuracy": 97.35
         },
         "mds": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 96.78322362545201,
+          "auroc": 94.17205000000001,
+          "fpr95": 26.825,
+          "id_accuracy": 99.8875,
+          "minority_id_accuracy": 99.8
         },
         "sprod": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 97.69458045480447,
+          "auroc": 95.27890000000001,
+          "fpr95": 26.95,
+          "id_accuracy": 99.9625,
+          "minority_id_accuracy": 99.95
         },
         "sprod_softmax": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 97.5230653332629,
+          "auroc": 94.927475,
+          "fpr95": 28.924999999999997,
+          "id_accuracy": 99.9625,
+          "minority_id_accuracy": 99.95
         }
       }
     },
     "waterbirds_families_leave2out_sp_ood": {
       "results": {
         "initial_prototype": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 92.93705503520252,
+          "auroc": 63.14127943187913,
+          "fpr95": 92.69642288516765,
+          "id_accuracy": 58.63064023730118,
+          "minority_id_accuracy": 45.27436411749995
         },
         "knn": {
           "aupr_in": 0.0,
@@ -84,64 +62,64 @@
           "minority_id_accuracy": 0.0
         },
         "mds": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 91.75975312092453,
+          "auroc": 59.51962937158744,
+          "fpr95": 92.02579498046344,
+          "id_accuracy": 60.27647319111712,
+          "minority_id_accuracy": 56.48503426901277
         },
         "sprod": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 93.0822131630679,
+          "auroc": 64.82902405090147,
+          "fpr95": 91.96784404211434,
+          "id_accuracy": 57.90622885342996,
+          "minority_id_accuracy": 44.95388569050822
         },
         "sprod_softmax": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 93.40325382412303,
+          "auroc": 66.16882269995511,
+          "fpr95": 87.29807298453143,
+          "id_accuracy": 57.90622885342996,
+          "minority_id_accuracy": 44.95388569050822
         }
       }
     },
     "waterbirds_resnet50_sp_ood": {
       "results": {
         "initial_prototype": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 99.94703552920122,
+          "auroc": 99.24171270718232,
+          "fpr95": 3.0,
+          "id_accuracy": 77.00797872340426,
+          "minority_id_accuracy": 56.95478723404255
         },
         "knn": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 99.95805590678282,
+          "auroc": 99.38674033149172,
+          "fpr95": 1.0,
+          "id_accuracy": 81.58909574468085,
+          "minority_id_accuracy": 66.9281914893617
         },
         "mds": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 99.17971938099753,
+          "auroc": 89.30801104972377,
+          "fpr95": 56.99999999999999,
+          "id_accuracy": 86.64007092198581,
+          "minority_id_accuracy": 78.18262411347517
         },
         "sprod": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 99.95135721225365,
+          "auroc": 99.29627071823205,
+          "fpr95": 2.0,
+          "id_accuracy": 87.77482269503547,
+          "minority_id_accuracy": 89.55008865248226
         },
         "sprod_softmax": {
-          "aupr_in": 0.0,
-          "auroc": 0.0,
-          "fpr95": 100.0,
-          "id_accuracy": 0.0,
-          "minority_id_accuracy": 0.0
+          "aupr_in": 98.26814610912612,
+          "auroc": 79.12361878453038,
+          "fpr95": 80.0,
+          "id_accuracy": 87.77482269503547,
+          "minority_id_accuracy": 89.55008865248226
         }
       }
     }

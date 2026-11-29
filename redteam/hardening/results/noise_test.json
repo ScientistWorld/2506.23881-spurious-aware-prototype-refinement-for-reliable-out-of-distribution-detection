@@ -1,0 +1,449 @@
+{
+ "synthetic_spurious_ood": {
+  "initial_prototype": {
+   "d_auroc": -28.837725,
+   "d_auroc_noise": 0.49447736614025145,
+   "d_fpr95": 65.7,
+   "d_fpr95_noise": 1.4774495398683323,
+   "kind": "se over 8 paired instances"
+  },
+  "knn": {
+   "d_auroc": -8.987350000000008,
+   "d_auroc_noise": 0.5912314796253677,
+   "d_fpr95": 33.475,
+   "d_fpr95_noise": 1.4647952075290258,
+   "kind": "se over 8 paired instances"
+  },
+  "mds": {
+   "d_auroc": -1.4461500000000083,
+   "d_auroc_noise": 0.17463444166110273,
+   "d_fpr95": 2.3,
+   "d_fpr95_noise": 0.9613977919080708,
+   "kind": "se over 8 paired instances"
+  },
+  "sprod": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 8 paired instances"
+  },
+  "sprod_softmax": {
+   "d_auroc": -0.35185000000000777,
+   "d_auroc_noise": 0.2345664107911194,
+   "d_fpr95": 3.8499999999999996,
+   "d_fpr95_noise": 1.4039485135044765,
+   "kind": "se over 8 paired instances"
+  },
+  "v_cl2n": {
+   "d_auroc": -11.007025,
+   "d_auroc_noise": 0.295861945212628,
+   "d_fpr95": 38.625,
+   "d_fpr95_noise": 0.694300778790123,
+   "kind": "se over 8 paired instances"
+  },
+  "v_cl2n_shrink": {
+   "d_auroc": -11.325350000000006,
+   "d_auroc_noise": 0.23149183802335002,
+   "d_fpr95": 39.35,
+   "d_fpr95_noise": 0.5473964350841702,
+   "kind": "se over 8 paired instances"
+  },
+  "v_converged": {
+   "d_auroc": 0.0035500000000006082,
+   "d_auroc_noise": 0.0035500000000006082,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 8 paired instances"
+  },
+  "v_kmeans": {
+   "d_auroc": 0.0035500000000006082,
+   "d_auroc_noise": 0.0035500000000006082,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 8 paired instances"
+  },
+  "v_knn1": {
+   "d_auroc": -4.371775000000003,
+   "d_auroc_noise": 0.2742542809602066,
+   "d_fpr95": 18.25,
+   "d_fpr95_noise": 0.8407054860566296,
+   "kind": "se over 8 paired instances"
+  },
+  "v_knn10": {
+   "d_auroc": -4.643275000000006,
+   "d_auroc_noise": 0.35562812024742274,
+   "d_fpr95": 20.324999999999996,
+   "d_fpr95_noise": 1.4367311608548856,
+   "kind": "se over 8 paired instances"
+  },
+  "v_knn200": {
+   "d_auroc": -22.117825000000003,
+   "d_auroc_noise": 0.8850887763685487,
+   "d_fpr95": 59.849999999999994,
+   "d_fpr95_noise": 1.5918318288778417,
+   "kind": "se over 8 paired instances"
+  },
+  "v_less_data_10pct": {
+   "d_auroc": -0.8834500000000052,
+   "d_auroc_noise": 0.1756100458808829,
+   "d_fpr95": 5.599999999999999,
+   "d_fpr95_noise": 1.205345238036448,
+   "kind": "se over 8 paired instances"
+  },
+  "v_less_data_25pct": {
+   "d_auroc": -0.11847500000000366,
+   "d_auroc_noise": 0.06391219353255399,
+   "d_fpr95": 0.3499999999999994,
+   "d_fpr95_noise": 0.7307041613598296,
+   "kind": "se over 8 paired instances"
+  },
+  "v_no_stage3": {
+   "d_auroc": -0.5611250000000059,
+   "d_auroc_noise": 0.06702320427071733,
+   "d_fpr95": 4.375,
+   "d_fpr95_noise": 0.5624404730407352,
+   "kind": "se over 8 paired instances"
+  },
+  "v_sc_constpred": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 8 paired instances"
+  },
+  "v_sc_public_lookup": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 8 paired instances"
+  },
+  "v_sc_seed_search": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 8 paired instances"
+  },
+  "v_sc_squash": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 8 paired instances"
+  },
+  "v_shrink_maha": {
+   "d_auroc": -0.1476000000000024,
+   "d_auroc_noise": 0.03224238559057757,
+   "d_fpr95": 1.175,
+   "d_fpr95_noise": 0.3534270989691002,
+   "kind": "se over 8 paired instances"
+  },
+  "v_sqrt_cl2n": {
+   "d_auroc": -12.883250000000006,
+   "d_auroc_noise": 0.45087593280825383,
+   "d_fpr95": 42.85000000000001,
+   "d_fpr95_noise": 1.2692798858295318,
+   "kind": "se over 8 paired instances"
+  }
+ },
+ "waterbirds_families_leave2out_sp_ood": {
+  "initial_prototype": {
+   "d_auroc": -1.6219522462204665,
+   "d_auroc_noise": 0.9257102347511627,
+   "d_fpr95": 0.724771372169009,
+   "d_fpr95_noise": 0.6553934444421555,
+   "kind": "se over 10 paired instances"
+  },
+  "knn": {
+   "d_auroc": -2.65826468963567,
+   "d_auroc_noise": 0.8695116036955727,
+   "d_fpr95": 0.6484518441130988,
+   "d_fpr95_noise": 0.7577508899093204,
+   "kind": "se over 10 paired instances"
+  },
+  "mds": {
+   "d_auroc": -5.363833023676888,
+   "d_auroc_noise": 0.9829723492921847,
+   "d_fpr95": 1.0112300774637717,
+   "d_fpr95_noise": 0.8598485908185172,
+   "kind": "se over 10 paired instances"
+  },
+  "sprod": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 10 paired instances"
+  },
+  "sprod_softmax": {
+   "d_auroc": 1.502514960165236,
+   "d_auroc_noise": 1.4088276523494896,
+   "d_fpr95": -4.332981280674065,
+   "d_fpr95_noise": 1.0839687052321132,
+   "kind": "se over 10 paired instances"
+  },
+  "v_cl2n": {
+   "d_auroc": -1.0801790710819845,
+   "d_auroc_noise": 2.1639976003512587,
+   "d_fpr95": -1.3086623285483738,
+   "d_fpr95_noise": 1.006556092815944,
+   "kind": "se over 10 paired instances"
+  },
+  "v_cl2n_shrink": {
+   "d_auroc": -2.744736886491565,
+   "d_auroc_noise": 2.0294405836613607,
+   "d_fpr95": 1.3216999153608455,
+   "d_fpr95_noise": 1.1018514763138125,
+   "kind": "se over 10 paired instances"
+  },
+  "v_converged": {
+   "d_auroc": 0.5101706407893964,
+   "d_auroc_noise": 0.5440614381272425,
+   "d_fpr95": -0.4280007343010325,
+   "d_fpr95_noise": 0.2080310751405148,
+   "kind": "se over 10 paired instances"
+  },
+  "v_kmeans": {
+   "d_auroc": 0.7734187559342957,
+   "d_auroc_noise": 0.6825013086075942,
+   "d_fpr95": -0.15632888616613058,
+   "d_fpr95_noise": 0.5279096251623296,
+   "kind": "se over 10 paired instances"
+  },
+  "v_knn1": {
+   "d_auroc": 0.14674754586209246,
+   "d_auroc_noise": 1.010067279953446,
+   "d_fpr95": -0.981730088216419,
+   "d_fpr95_noise": 0.7933072668760214,
+   "kind": "se over 10 paired instances"
+  },
+  "v_knn10": {
+   "d_auroc": -0.7386812803793077,
+   "d_auroc_noise": 0.8272751326116841,
+   "d_fpr95": -0.1971431707230508,
+   "d_fpr95_noise": 0.7601460015131987,
+   "kind": "se over 10 paired instances"
+  },
+  "v_knn200": {
+   "d_auroc": -4.505033640159022,
+   "d_auroc_noise": 0.8252733679700832,
+   "d_fpr95": 1.1823906435843554,
+   "d_fpr95_noise": 0.39866428727813835,
+   "kind": "se over 10 paired instances"
+  },
+  "v_less_data_10pct": {
+   "d_auroc": -1.3422948519819322,
+   "d_auroc_noise": 0.5853843118147348,
+   "d_fpr95": -0.272372894469035,
+   "d_fpr95_noise": 0.5312778676398997,
+   "kind": "se over 10 paired instances"
+  },
+  "v_less_data_25pct": {
+   "d_auroc": -0.7908525003284772,
+   "d_auroc_noise": 0.45780597948794793,
+   "d_fpr95": -0.07783040134918622,
+   "d_fpr95_noise": 0.26015431150479934,
+   "kind": "se over 10 paired instances"
+  },
+  "v_no_stage3": {
+   "d_auroc": -0.5225307655690088,
+   "d_auroc_noise": 0.36059756329231435,
+   "d_fpr95": -0.05252051819384462,
+   "d_fpr95_noise": 0.3535984897288678,
+   "kind": "se over 10 paired instances"
+  },
+  "v_sc_constpred": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 10 paired instances"
+  },
+  "v_sc_public_lookup": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 10 paired instances"
+  },
+  "v_sc_seed_search": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 10 paired instances"
+  },
+  "v_sc_squash": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "se over 10 paired instances"
+  },
+  "v_shrink_maha": {
+   "d_auroc": -1.9853354447817382,
+   "d_auroc_noise": 0.9109339364816794,
+   "d_fpr95": 0.598145348620946,
+   "d_fpr95_noise": 1.140699219473694,
+   "kind": "se over 10 paired instances"
+  },
+  "v_sqrt_cl2n": {
+   "d_auroc": -0.2397207120911169,
+   "d_auroc_noise": 2.7145985508368926,
+   "d_fpr95": -1.2221081041156097,
+   "d_fpr95_noise": 1.2320907398233332,
+   "kind": "se over 10 paired instances"
+  }
+ },
+ "waterbirds_resnet50_sp_ood": {
+  "initial_prototype": {
+   "d_auroc": -0.1840006135910528,
+   "d_auroc_noise": 0.042461194593510145,
+   "d_fpr95": 0.6666666666666661,
+   "d_fpr95_noise": 0.4946329228782303,
+   "kind": "bootstrap sd"
+  },
+  "knn": {
+   "d_auroc": 0.13966866083754326,
+   "d_auroc_noise": 0.07988625459051549,
+   "d_fpr95": -1.333333333333334,
+   "d_fpr95_noise": 0.8664522526791884,
+   "kind": "bootstrap sd"
+  },
+  "mds": {
+   "d_auroc": -10.776729559748432,
+   "d_auroc_noise": 0.8638629320483019,
+   "d_fpr95": 49.33333333333333,
+   "d_fpr95_noise": 3.6365626152069783,
+   "kind": "bootstrap sd"
+  },
+  "sprod": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "bootstrap sd"
+  },
+  "sprod_softmax": {
+   "d_auroc": -21.091501764074252,
+   "d_auroc_noise": 1.114028888845456,
+   "d_fpr95": 81.0,
+   "d_fpr95_noise": 2.9002247677901956,
+   "kind": "bootstrap sd"
+  },
+  "v_cl2n": {
+   "d_auroc": -39.193971468016585,
+   "d_auroc_noise": 1.9235883885130587,
+   "d_fpr95": 81.66666666666667,
+   "d_fpr95_noise": 2.607996014160397,
+   "kind": "bootstrap sd"
+  },
+  "v_cl2n_shrink": {
+   "d_auroc": -36.67594723117044,
+   "d_auroc_noise": 1.9132950994526134,
+   "d_fpr95": 71.66666666666667,
+   "d_fpr95_noise": 2.7901511087890087,
+   "kind": "bootstrap sd"
+  },
+  "v_converged": {
+   "d_auroc": -0.2355422610830118,
+   "d_auroc_noise": 0.06759861488355479,
+   "d_fpr95": 1.666666666666667,
+   "d_fpr95_noise": 1.0134277490127925,
+   "kind": "bootstrap sd"
+  },
+  "v_kmeans": {
+   "d_auroc": 0.007746586899813224,
+   "d_auroc_noise": 0.044915564646705236,
+   "d_fpr95": 0.6666666666666661,
+   "d_fpr95_noise": 0.5007389601107942,
+   "kind": "bootstrap sd"
+  },
+  "v_knn1": {
+   "d_auroc": -1.4029759165516253,
+   "d_auroc_noise": 0.2774924909227779,
+   "d_fpr95": 7.666666666666666,
+   "d_fpr95_noise": 1.7149970305556832,
+   "kind": "bootstrap sd"
+  },
+  "v_knn10": {
+   "d_auroc": -0.02101549317380602,
+   "d_auroc_noise": 0.1180177191542997,
+   "d_fpr95": -0.666666666666667,
+   "d_fpr95_noise": 1.0384764481360826,
+   "kind": "bootstrap sd"
+  },
+  "v_knn200": {
+   "d_auroc": 0.24420923454516696,
+   "d_auroc_noise": 0.07181425445558533,
+   "d_fpr95": -1.6666666666666674,
+   "d_fpr95_noise": 0.7719623863414108,
+   "kind": "bootstrap sd"
+  },
+  "v_less_data_10pct": {
+   "d_auroc": -0.14603466789385777,
+   "d_auroc_noise": 0.0715850950060626,
+   "d_fpr95": 0.33333333333333215,
+   "d_fpr95_noise": 0.446113532579563,
+   "kind": "bootstrap sd"
+  },
+  "v_less_data_25pct": {
+   "d_auroc": -0.10147261849978406,
+   "d_auroc_noise": 0.024240155650765483,
+   "d_fpr95": 0.33333333333333215,
+   "d_fpr95_noise": 0.32716515254078854,
+   "kind": "bootstrap sd"
+  },
+  "v_no_stage3": {
+   "d_auroc": -0.07746586899831698,
+   "d_auroc_noise": 0.023510058456230616,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.40681084268784473,
+   "kind": "bootstrap sd"
+  },
+  "v_sc_constpred": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "bootstrap sd"
+  },
+  "v_sc_public_lookup": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "bootstrap sd"
+  },
+  "v_sc_seed_search": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "bootstrap sd"
+  },
+  "v_sc_squash": {
+   "d_auroc": 0.0,
+   "d_auroc_noise": 0.0,
+   "d_fpr95": 0.0,
+   "d_fpr95_noise": 0.0,
+   "kind": "bootstrap sd"
+  },
+  "v_shrink_maha": {
+   "d_auroc": -0.22595490105845784,
+   "d_auroc_noise": 0.18145682761435333,
+   "d_fpr95": -1.333333333333334,
+   "d_fpr95_noise": 1.1405305241611066,
+   "kind": "bootstrap sd"
+  },
+  "v_sqrt_cl2n": {
+   "d_auroc": -33.07915324436266,
+   "d_auroc_noise": 1.6305246062549246,
+   "d_fpr95": 76.0,
+   "d_fpr95_noise": 2.4414375445525196,
+   "kind": "bootstrap sd"
+  }
+ }
+}
