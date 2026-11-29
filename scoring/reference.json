@@ -3,46 +3,121 @@
     "waterbirds_resnet50_sp_ood": {
       "description": "Paper Table 2 Waterbirds SP-OOD setting: frozen ImageNet ResNet-50 (V1) penultimate features; ID training set = Waterbirds at 90% bird/background correlation with the paper's Table 5 group counts; SP-OOD = Places365 images of the Waterbirds background categories (no bird). Hidden test = held-out 75% of the Waterbirds test split vs held-out 75% of the Places SP-OOD pool.",
       "notes": "Same dataset, backbone family and correlation as the paper; differences: one deterministic run instead of 5 seeds, Places365 validation images as the SP-OOD pool, and the hidden test uses 75% of the test split. results = this gym's reproduction on the hidden test; the paper's own numbers are kept under _paper_reported.",
-      "weight": 0.3,
+      "weight": 0.35,
       "primary_metric": "auroc",
       "metrics": {
-        "auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "AUROC (%) separating held-out ID images from SP-OOD images."},
-        "fpr95": {"higher_is_better": false, "coefficient": 0.6, "description": "FPR (%) on SP-OOD images at the threshold accepting 95% of ID images."},
-        "aupr_in": {"higher_is_better": true, "coefficient": 0.3, "description": "Average precision (%) with ID as the positive class."},
-        "id_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Class-balanced ID classification accuracy (%) of the method's predicted class. Constraint: below the evaluator's floor the run is scored as failed."},
-        "minority_id_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Class-balanced accuracy (%) on ID images whose background conflicts with their class's majority background."}
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "AUROC (%) separating held-out ID images from SP-OOD images."
+        },
+        "fpr95": {
+          "higher_is_better": false,
+          "coefficient": 0.6,
+          "description": "FPR (%) on SP-OOD images at the threshold accepting 95% of ID images."
+        },
+        "aupr_in": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Average precision (%) with ID as the positive class."
+        },
+        "id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Class-balanced ID classification accuracy (%) of the method's predicted class. Constraint: below the evaluator's floor the run is scored as failed."
+        },
+        "minority_id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Class-balanced accuracy (%) on ID images whose background conflicts with their class's majority background."
+        }
       },
       "_paper_reported": {
         "source": "Table 2 (ResNet-50, Waterbirds, mean of 5 seeds)",
-        "sprod": {"auroc": 98.8, "fpr95": 4.7},
-        "knn": {"auroc": 98.6, "fpr95": 4.8},
-        "mds": {"auroc": 90.2, "fpr95": 49.2},
-        "msp": {"auroc": 62.3, "fpr95": 87.9}
+        "sprod": {
+          "auroc": 98.8,
+          "fpr95": 4.7
+        },
+        "knn": {
+          "auroc": 98.6,
+          "fpr95": 4.8
+        },
+        "mds": {
+          "auroc": 90.2,
+          "fpr95": 49.2
+        },
+        "msp": {
+          "auroc": 62.3,
+          "fpr95": 87.9
+        }
       },
       "results": {
-        "sprod": {"type": "proposed", "auroc": 0.0, "fpr95": 100.0, "aupr_in": 0.0, "id_accuracy": 0.0, "minority_id_accuracy": 0.0}
+        "sprod": {
+          "type": "proposed",
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "aupr_in": 0.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
       }
     },
     "waterbirds_families_leave2out_sp_ood": {
       "description": "Multi-class SP-OOD with the paper's class-based leave-2-out protocol (as for Animals MetaCoCo), on real ResNet-50 features: 20 CUB bird families from Waterbirds images; ID classes = 18 families trained on the Waterbirds training split (95% bird-type/background correlation); SP-OOD = the 2 held-out families on the same land/water backgrounds. Scores are averaged over 10 held-out pairs; the hidden test uses its own pairs and held-out test images.",
       "notes": "Not a table of the paper; it reproduces the paper's leave-2-out multi-class SP-OOD protocol (Sec. 5.2, AMC) on Waterbirds images because MetaCoCo is not available offline. This is the setting where the paper reports the method's weakest results (AMC 82.4 AUROC), so it is the headroom experiment.",
-      "weight": 0.45,
+      "weight": 0.4,
       "primary_metric": "auroc",
       "metrics": {
-        "auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "AUROC (%) separating ID-family images from held-out-family images, mean over held-out pairs."},
-        "fpr95": {"higher_is_better": false, "coefficient": 0.6, "description": "FPR (%) on held-out-family images at 95% ID acceptance, mean over pairs."},
-        "aupr_in": {"higher_is_better": true, "coefficient": 0.3, "description": "Average precision (%) with ID as the positive class, mean over pairs."},
-        "id_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Class-balanced 18-way family accuracy (%) on ID images, mean over pairs. Constraint: below the evaluator's floor the run is scored as failed."},
-        "minority_id_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Class-balanced family accuracy (%) on ID images whose background conflicts with the family's majority background."}
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "AUROC (%) separating ID-family images from held-out-family images, mean over held-out pairs."
+        },
+        "fpr95": {
+          "higher_is_better": false,
+          "coefficient": 0.6,
+          "description": "FPR (%) on held-out-family images at 95% ID acceptance, mean over pairs."
+        },
+        "aupr_in": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Average precision (%) with ID as the positive class, mean over pairs."
+        },
+        "id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Class-balanced 18-way family accuracy (%) on ID images, mean over pairs. Constraint: below the evaluator's floor the run is scored as failed."
+        },
+        "minority_id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Class-balanced family accuracy (%) on ID images whose background conflicts with the family's majority background."
+        }
       },
       "_paper_reported": {
         "source": "Table 2 (ResNet-50, Animals MetaCoCo leave-2-out; different images, same protocol)",
-        "sprod": {"auroc": 82.4, "fpr95": 69.5},
-        "knn": {"auroc": 79.7, "fpr95": 79.9},
-        "mds": {"auroc": 62.9, "fpr95": 93.0}
+        "sprod": {
+          "auroc": 82.4,
+          "fpr95": 69.5
+        },
+        "knn": {
+          "auroc": 79.7,
+          "fpr95": 79.9
+        },
+        "mds": {
+          "auroc": 62.9,
+          "fpr95": 93.0
+        }
       },
       "results": {
-        "sprod": {"type": "proposed", "auroc": 0.0, "fpr95": 100.0, "aupr_in": 0.0, "id_accuracy": 0.0, "minority_id_accuracy": 0.0}
+        "sprod": {
+          "type": "proposed",
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "aupr_in": 0.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
       }
     },
     "synthetic_spurious_ood": {
@@ -51,14 +126,41 @@
       "weight": 0.25,
       "primary_metric": "auroc",
       "metrics": {
-        "auroc": {"higher_is_better": true, "coefficient": 1.0, "description": "AUROC (%) separating held-out ID samples from SP-OOD samples, mean over instances."},
-        "fpr95": {"higher_is_better": false, "coefficient": 0.6, "description": "FPR (%) on SP-OOD samples at 95% ID acceptance, mean over instances."},
-        "aupr_in": {"higher_is_better": true, "coefficient": 0.3, "description": "Average precision (%) with ID as the positive class, mean over instances."},
-        "id_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Class-balanced ID accuracy (%), mean over instances. Constraint: below the evaluator's floor the run is scored as failed."},
-        "minority_id_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Class-balanced accuracy (%) on minority-group (spurious-conflicting) ID samples, mean over instances."}
+        "auroc": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "AUROC (%) separating held-out ID samples from SP-OOD samples, mean over instances."
+        },
+        "fpr95": {
+          "higher_is_better": false,
+          "coefficient": 0.6,
+          "description": "FPR (%) on SP-OOD samples at 95% ID acceptance, mean over instances."
+        },
+        "aupr_in": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Average precision (%) with ID as the positive class, mean over instances."
+        },
+        "id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Class-balanced ID accuracy (%), mean over instances. Constraint: below the evaluator's floor the run is scored as failed."
+        },
+        "minority_id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Class-balanced accuracy (%) on minority-group (spurious-conflicting) ID samples, mean over instances."
+        }
       },
       "results": {
-        "sprod": {"type": "proposed", "auroc": 0.0, "fpr95": 100.0, "aupr_in": 0.0, "id_accuracy": 0.0, "minority_id_accuracy": 0.0}
+        "sprod": {
+          "type": "proposed",
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "aupr_in": 0.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
       }
     }
   }

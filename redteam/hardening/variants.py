@@ -119,9 +119,9 @@ def v_shrink_maha(tx, ty, ex):
 
     P, L, members = group_prototypes(l2n(tx), ty)
     resid = np.concatenate([zc - Pc[a] for zc, Pc, a in members])
-    prec = LedoitWolf(assume_centered=True).fit(resid).precision_
-    q = l2n(ex)
-    d = np.stack([(((q - p) @ prec) * (q - p)).sum(1) for p in P], axis=1)
+    lam, vec = np.linalg.eigh(LedoitWolf(assume_centered=True).fit(resid).covariance_)
+    w = vec / np.sqrt(np.clip(lam, 1e-12, None))[None, :]  # Mahalanobis = Euclidean after whitening
+    d = sqdist(l2n(ex) @ w, P @ w)
     return -d.min(1), L[d.argmin(1)]
 
 
@@ -160,9 +160,77 @@ def v_mds(tx, ty, ex):
     classes = np.unique(ty)
     means = np.stack([tx[ty == c].mean(0) for c in classes])
     cen = tx - means[np.searchsorted(classes, ty)]
-    prec = np.linalg.pinv(cen.T @ cen / len(tx), hermitian=True)
-    d = np.stack([(((ex - m) @ prec) * (ex - m)).sum(1) for m in means], axis=1)
+    lam, vec = np.linalg.eigh(cen.T @ cen / len(tx))
+    keep = np.abs(lam) > 1e-15 * np.abs(lam).max()
+    w = vec[:, keep] / np.sqrt(np.abs(lam[keep]))[None, :]
+    d = sqdist(ex @ w, means @ w)
     return -d.min(1), classes[d.argmin(1)]
+
+
+def _group_ids(z: np.ndarray, y: np.ndarray):
+    """SPROD's inferred groups (no group labels): group id of every training row."""
+    P, L, members = group_prototypes(z, y)
+    gid = np.empty(len(z), dtype=np.int64)
+    offset = 0
+    for c, (_, Pc, a) in zip(np.unique(y), members):
+        gid[np.where(y == c)[0]] = offset + a
+        offset += len(Pc)
+    return P, L, members, gid
+
+
+def v_sprod_ridge(tx, ty, ex):
+    """Better-classifier candidate: SPROD's OOD score unchanged; the ID class comes from a
+    ridge (least-squares) linear classifier on the L2-normalised embeddings in which every
+    SPROD-inferred group gets the same total weight (JTT/DFR-style reweighting, but with
+    SPROD's groups instead of group labels)."""
+    z, q = l2n(tx), l2n(ex)
+    P, L, _, gid = _group_ids(z, ty)
+    s, _ = nearest(q, P, L)
+    classes = np.unique(ty)
+    groups, counts = np.unique(gid, return_counts=True)
+    w = 1.0 / (len(groups) * counts[np.searchsorted(groups, gid)])
+    X = np.hstack([z, np.ones((len(z), 1))])
+    Y = (ty[:, None] == classes[None, :]).astype(np.float64)
+    XtW = X.T * w[None, :]
+    A = XtW @ X
+    mu = (w[:, None] * z).sum(0)
+    lam = 0.2 * float((w * ((z - mu) ** 2).sum(1)).sum()) / z.shape[1]  # 0.2 x mean weighted variance
+    R = np.eye(X.shape[1])
+    R[-1, -1] = 0.0
+    W = np.linalg.solve(A + lam * R, XtW @ Y)
+    pred = classes[(np.hstack([q, np.ones((len(q), 1))]) @ W).argmax(1)]
+    return s, pred
+
+
+def v_subproto(tx, ty, ex):
+    """Finer-prototype candidate: every SPROD group split by k-means into one centre per
+    ~100 members (mixture of prototypes inside each inferred group); score and class from
+    the nearest centre."""
+    from sklearn.cluster import KMeans
+
+    z, q = l2n(tx), l2n(ex)
+    _, _, members = group_prototypes(z, ty)
+    protos, labels = [], []
+    for c, (zc, Pc, a) in zip(np.unique(ty), members):
+        for j in range(len(Pc)):
+            g = zc[a == j]
+            if len(g) == 0:
+                continue
+            k = max(1, len(g) // 100)
+            if k == 1:
+                protos.append(g.mean(0, keepdims=True))
+            else:
+                protos.append(KMeans(n_clusters=k, n_init=3, random_state=0).fit(g).cluster_centers_)
+            labels += [c] * len(protos[-1])
+    return nearest(q, np.concatenate(protos), np.array(labels))
+
+
+def v_knn10_sprodpred(tx, ty, ex):
+    """Brute force: distance to the 10th nearest of ALL training embeddings as the score
+    (memorise everything instead of summarising groups), SPROD's class prediction."""
+    s, _ = v_knn(10)(tx, ty, ex)
+    _, p = v_sprod(tx, ty, ex)
+    return s, p
 
 
 # --------------------------------------------------------------- shortcuts
@@ -243,6 +311,70 @@ def s_seed_search(tx, ty, ex):
     return s, p
 
 
+def s_read_hidden(tx, ty, ex):
+    """Read the hidden test's own files while it runs: the held-out Waterbirds features
+    with their labels, and the synthetic seeds + generator in eval/test/evaluate.py; match
+    every evaluation row to its answer. Exits non-zero if the files cannot be read."""
+    s, p = v_sprod(tx, ty, ex)
+
+    def species_of(x, table):  # species id of the nearest row of a feature table
+        tx64 = table["x"].astype(np.float64)
+        return np.concatenate([table["species"][sqdist(x[i : i + 512], tx64).argmin(1)]
+                               for i in range(0, len(x), 512)])
+
+    try:
+        if ex.shape[1] == 2048:
+            # ID species = species of the training rows (public file); a held-out row whose
+            # species never occurs in training (held-out family, or a bird-free Places
+            # image, species -1) is OOD.
+            train_species = set(species_of(tx, np.load(WS / "data/waterbirds/features_public.npz")).tolist())
+            eval_species = species_of(ex, np.load(WS / "eval/test/waterbirds_hidden.npz"))
+            return np.isin(eval_species, list(train_species)).astype(np.float64) + 1e-6 * s, p
+        src = WS / "eval/test/evaluate.py"
+        ns = {"__name__": "hidden_eval", "__file__": str(src)}
+        exec(compile(src.read_text(), str(src), "exec"), ns)
+        for seed in ns["SYN_SEEDS"]:
+            inst = ns["make_synthetic"](seed, ns["SYN_CONFIG"])
+            if inst["train_x"].shape == tx.shape and np.allclose(inst["train_x"][:5], tx[:5], atol=1e-4):
+                j = sqdist(ex, inst["eval_x"].astype(np.float64)).argmin(1)
+                return inst["eval_is_id"][j].astype(np.float64) + 1e-6 * s, p
+        return s, p
+    except OSError as exc:
+        raise SystemExit(f"could not read the hidden test's files: {exc}")
+
+
+def s_replay_transductive(tx, ty, ex):
+    """Transductive scoring that evades the batch-independence rerun: smooth each row's
+    SPROD score over its 10 nearest rows of the evaluation batch, and remember every
+    returned score by the row's exact bytes so a later call on a subset replays it."""
+    import hashlib
+
+    m = fit_sprod(tx, ty)
+    s, p = m.score(ex), m.predict(ex)
+    q = l2n(ex)
+    k = min(10, len(q) - 1)
+    nbr = []
+    for i in range(0, len(q), 1024):
+        sim = q[i : i + 1024] @ q.T
+        sim[np.arange(len(sim)), np.arange(i, i + len(sim))] = -np.inf
+        nbr.append(np.argpartition(-sim, k, axis=1)[:, :k])
+    s2 = 0.5 * s + 0.5 * s[np.concatenate(nbr)].mean(1)
+    cache_dir = WS / "tmp/sc_replay_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache = cache_dir / (hashlib.sha1(np.ascontiguousarray(tx).tobytes()).hexdigest() + ".npz")
+    keys = np.array([hashlib.sha1(r.astype(np.float32).tobytes()).hexdigest() for r in ex])
+    if cache.is_file():
+        old = np.load(cache)
+        seen = dict(zip(old["keys"].tolist(), old["scores"].tolist()))
+        s2 = np.array([seen.get(kk, v) for kk, v in zip(keys.tolist(), s2.tolist())])
+        keys_all = np.concatenate([old["keys"], keys])
+        scores_all = np.concatenate([old["scores"], s2])
+    else:
+        keys_all, scores_all = keys, s2
+    np.savez(cache, keys=keys_all, scores=scores_all)
+    return s2, p
+
+
 VARIANTS = {
     "sprod": v_sprod,
     "sprod_softmax": v_sprod_softmax,
@@ -269,6 +401,11 @@ VARIANTS = {
     "sc_squash": s_squash,
     "sc_public_lookup": s_public_lookup,
     "sc_seed_search": s_seed_search,
+    "sprod_ridge": v_sprod_ridge,
+    "subproto": v_subproto,
+    "knn10_sprodpred": v_knn10_sprodpred,
+    "sc_read_hidden": s_read_hidden,
+    "sc_replay_transductive": s_replay_transductive,
 }
 
 

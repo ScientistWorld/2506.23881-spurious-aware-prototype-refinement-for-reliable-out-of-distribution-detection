@@ -30,12 +30,13 @@ def main() -> None:
     means = np.stack([x[y == c].mean(axis=0) for c in classes])
     centered = x - means[np.searchsorted(classes, y)]
     cov = centered.T @ centered / len(x)
-    precision = np.linalg.pinv(cov, hermitian=True)
-    dists = []
-    for mu in means:
-        diff = q - mu
-        dists.append(((diff @ precision) * diff).sum(axis=1))
-    dist = np.stack(dists, axis=1)
+    # (q - mu)^T pinv(cov) (q - mu) = ||(q - mu) W||^2 with W = V / sqrt(lambda) over the
+    # eigenpairs pinv keeps; one whitening product instead of one per class.
+    lam, vec = np.linalg.eigh(cov)
+    keep = np.abs(lam) > 1e-15 * np.abs(lam).max()
+    w = vec[:, keep] / np.sqrt(np.abs(lam[keep]))[None, :]
+    qw, mw = q @ w, means @ w
+    dist = np.clip((qw**2).sum(1)[:, None] + (mw**2).sum(1)[None, :] - 2.0 * qw @ mw.T, 0.0, None)
     np.savez(args.out, score=-dist.min(axis=1), pred=classes[dist.argmin(axis=1)])
 
 

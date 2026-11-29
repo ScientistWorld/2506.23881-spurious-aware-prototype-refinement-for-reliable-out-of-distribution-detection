@@ -11,6 +11,17 @@ def l2_normalize(x: np.ndarray) -> np.ndarray:
     return x / np.linalg.norm(x, axis=1, keepdims=True).clip(min=1e-12)
 
 
+def pairwise_distances(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """Euclidean distances between the rows of a (n, d) and b (k, d).
+
+    Computed as sqrt(|a|^2 + |b|^2 - 2 a.b) with matrix products, which is
+    the same quantity as ||a_i - b_j|| without materialising an (n, k, d) array
+    (2048-d backbone features x hundreds of prototypes would need gigabytes).
+    """
+    d2 = (a * a).sum(axis=1)[:, None] + (b * b).sum(axis=1)[None, :] - 2.0 * (a @ b.T)
+    return np.sqrt(np.clip(d2, 0.0, None))
+
+
 @dataclass
 class SprodModel:
     prototypes: np.ndarray
@@ -19,10 +30,11 @@ class SprodModel:
 
     def distances(self, features: np.ndarray) -> np.ndarray:
         z = l2_normalize(features)
-        return np.linalg.norm(z[:, None, :] - self.prototypes[None, :, :], axis=2)
+        return pairwise_distances(z, self.prototypes)
 
-    def class_distances(self, features: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        distances = self.distances(features)
+    def class_distances(self, features: np.ndarray, distances: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+        if distances is None:
+            distances = self.distances(features)
         classes = np.array(sorted(set(self.prototype_labels.tolist())))
         per_class = np.stack(
             [distances[:, self.prototype_labels == c].min(axis=1) for c in classes],
@@ -34,7 +46,7 @@ class SprodModel:
         # Higher score means more ID-like, matching OOD convention in eval.
         return -self.distances(features).min(axis=1)
 
-    def softmax_score(self, features: np.ndarray) -> np.ndarray:
+    def softmax_score(self, features: np.ndarray, distances: np.ndarray | None = None) -> np.ndarray:
         """Discriminative SPROD score from the paper's scoring ablation.
 
         The refined prototypes are unchanged; only the OOD score changes from
@@ -42,7 +54,7 @@ class SprodModel:
         distances.
         """
 
-        _, class_distances = self.class_distances(features)
+        _, class_distances = self.class_distances(features, distances)
         logits = -class_distances
         logits = logits - logits.max(axis=1, keepdims=True)
         probs = np.exp(logits)
@@ -52,6 +64,16 @@ class SprodModel:
     def predict(self, features: np.ndarray) -> np.ndarray:
         nearest = self.distances(features).argmin(axis=1)
         return self.prototype_labels[nearest]
+
+    def score_and_predict(self, features: np.ndarray, score: str = "distance") -> tuple[np.ndarray, np.ndarray]:
+        """OOD score (higher = more ID-like) and predicted class, one distance pass."""
+        distances = self.distances(features)
+        pred = self.prototype_labels[distances.argmin(axis=1)]
+        if score == "distance":
+            return -distances.min(axis=1), pred
+        if score == "softmax":
+            return self.softmax_score(features, distances), pred
+        raise ValueError(f"unknown score {score!r}")
 
 
 def _mean_or_none(features: np.ndarray) -> np.ndarray | None:
@@ -119,7 +141,7 @@ def fit_sprod(features: np.ndarray, labels: np.ndarray) -> SprodModel:
         class_z = z[labels == c]
         seed_records = stage2_proto[int(c)]
         seeds = np.stack([proto for proto, _ in seed_records])
-        assign = np.linalg.norm(class_z[:, None, :] - seeds[None, :, :], axis=2).argmin(axis=1)
+        assign = pairwise_distances(class_z, seeds).argmin(axis=1)
         for j, (_, seed_meta) in enumerate(seed_records):
             members = class_z[assign == j]
             if len(members) == 0:

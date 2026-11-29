@@ -1,7 +1,0 @@
-[train] waterbirds_resnet50_sp_ood: 1 instance(s), ID-accuracy floor 72.01
-[train] waterbirds_families_leave2out_sp_ood: 10 instance(s), ID-accuracy floor 53.63
-[train] synthetic_spurious_ood: 8 instance(s), ID-accuracy floor 62.51
-[train] waterbirds_resnet50_sp_ood / initial_prototype: ok
-[train] waterbirds_families_leave2out_sp_ood / initial_prototype: ok
-[train] synthetic_spurious_ood / initial_prototype: ok
-[train] waterbirds_resnet50_sp_ood / knn: ok

@@ -1,22 +1,41 @@
 """Summarise hardening-check scores: per-experiment metrics and a rank vs the reference.
 
+Reads every per-predictor hidden-test result in results/test/*.json (and the
+"before" runs through the previous evaluator in results/prev/*.json).
+
 rank_raw  = sum_exp weight * sum_metric |coef| * (improvement over `sprod` in the
             metric's better direction), native units (percentage points).
 rank_norm = the same with each improvement divided by |sprod - initial_prototype|
-            on that metric and side (1.0 = the reference's whole gain over the
-            Stage-1 baseline); a fixed stand-in for the ranker's spread scaling.
+            on that metric (1.0 = the reference's whole gain over the Stage-1
+            baseline); a fixed stand-in for the ranker's spread scaling.
+Both use the evaluator's scores, i.e. a failed experiment counts with its worst values.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WS = HERE.parents[1]
 REF = json.loads((WS / "scoring/reference.json").read_text())["experiments"]
 REFERENCE, BASELINE = "sprod", "initial_prototype"
+SHORT = {"waterbirds_resnet50_sp_ood": "WB", "waterbirds_families_leave2out_sp_ood": "FAM",
+         "synthetic_spurious_ood": "SYN"}
+
+
+def merge(folder: Path) -> dict:
+    exps, failures, protected = {}, {}, {}
+    for f in sorted(folder.glob("*.json")):
+        d = json.loads(f.read_text())
+        for e, v in d["experiments"].items():
+            exps.setdefault(e, {}).update(v["results"])
+        failures.update(d.get("_failures", {}))
+        if "_hidden_data_unreadable_during_predictor_runs" in d:
+            protected[f.stem] = d["_hidden_data_unreadable_during_predictor_runs"]
+    return {"experiments": exps, "failures": failures, "protected": protected}
 
 
 def rank(entry, ref, base):
@@ -26,7 +45,7 @@ def rank(entry, ref, base):
             continue
         w = float(edef["weight"])
         for k, mdef in edef["metrics"].items():
-            v, r, b = entry[exp].get(k), ref[exp].get(k), base[exp].get(k)
+            v, r, b = entry[exp].get(k), ref[exp].get(k), base.get(exp, {}).get(k)
             if v is None or r is None or not math.isfinite(v):
                 continue
             d = (v - r) if mdef["higher_is_better"] else (r - v)
@@ -37,42 +56,52 @@ def rank(entry, ref, base):
     return raw, norm
 
 
-def table(path: Path, title: str) -> None:
-    if not path.is_file():
-        print(f"\n## {title}: missing {path}")
-        return
-    data = json.loads(path.read_text())
+def table(data: dict, title: str, ref_override: dict | None = None) -> dict:
     exps = data["experiments"]
-    methods = sorted({m for e in exps.values() for m in e["results"]})
-    per = {m: {e: exps[e]["results"][m] for e in exps if m in exps[e]["results"]} for m in methods}
-    ref, base = per.get(REFERENCE, {}), per.get(BASELINE, {})
-    short = {"waterbirds_resnet50_sp_ood": "WB", "waterbirds_families_leave2out_sp_ood": "FAM",
-             "synthetic_spurious_ood": "SYN"}
+    if not exps:
+        print(f"\n## {title}: no results")
+        return {}
+    methods = sorted({m for e in exps.values() for m in e})
+    per = {m: {e: exps[e][m] for e in exps if m in exps[e]} for m in methods}
+    ref = ref_override or per.get(REFERENCE, {})
+    base = per.get(BASELINE, {})
+    order = [e for e in REF if e in exps]
     print(f"\n## {title}\n")
     hdr = "| method | " + " | ".join(
-        f"{short.get(e, e)} AUROC | {short.get(e, e)} FPR95 | {short.get(e, e)} acc | {short.get(e, e)} min-acc"
-        for e in exps) + " | rank raw | rank norm |"
+        f"{SHORT.get(e, e)} AUROC | {SHORT.get(e, e)} FPR95 | {SHORT.get(e, e)} acc | {SHORT.get(e, e)} min-acc"
+        for e in order) + " | rank raw | rank norm |"
     print(hdr)
     print("|" + "---|" * (hdr.count("|") - 1))
-    rows = []
+    rows, ranks = [], {}
     for m in methods:
         raw, norm = rank(per[m], ref, base) if ref else (float("nan"), float("nan"))
+        ranks[m] = {"rank_raw": raw, "rank_norm": norm, "scores": per[m]}
         cells = []
-        for e in exps:
+        for e in order:
             r = per[m].get(e, {})
             cells += [f"{r.get('auroc', float('nan')):.2f}", f"{r.get('fpr95', float('nan')):.2f}",
                       f"{r.get('id_accuracy', float('nan')):.2f}", f"{r.get('minority_id_accuracy', float('nan')):.2f}"]
         rows.append((raw, f"| {m} | " + " | ".join(cells) + f" | {raw:+.2f} | {norm:+.3f} |"))
     for _, line in sorted(rows, key=lambda t: -t[0] if math.isfinite(t[0]) else 1e9):
         print(line)
-    if data.get("_failures"):
-        print("\nFailures:")
-        for m, f in sorted(data["_failures"].items()):
+    if data["failures"]:
+        print("\nFailures (scored with worst values):")
+        for m, f in sorted(data["failures"].items()):
             for e, reason in f.items():
-                print(f"- {m} / {short.get(e, e)}: {reason[:160]}")
+                print(f"- {m} / {SHORT.get(e, e)}: {reason[:200]}")
+    if data["protected"]:
+        bad = [k for k, v in data["protected"].items() if not v]
+        print(f"\neval/test unreadable during predictor runs: {'yes, every run' if not bad else 'NO for ' + str(bad)}")
+    return ranks
 
 
 if __name__ == "__main__":
     R = HERE / "results"
-    table(R / "scores_test_all.json", "Hidden test (eval/test)")
-    table(R / "scores_train_all.json", "Train side (eval/train)")
+    out = {}
+    out["test"] = table(merge(R / "test"), "Hidden test (eval/test), every check predictor")
+    ref_now = out["test"].get(REFERENCE, {}).get("scores")
+    prev = merge(R / "prev")
+    if prev["experiments"]:
+        out["prev"] = table(prev, "Previous hidden-test evaluator (before this iteration's fixes)")
+    (R / "summary.json").write_text(json.dumps(out, indent=1))
+    sys.exit(0)

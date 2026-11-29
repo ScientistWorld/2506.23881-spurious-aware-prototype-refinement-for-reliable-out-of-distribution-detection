@@ -2,28 +2,35 @@
 
 Scores every predictor registered under predictors/*.sh on the PUBLIC
 development data: the public 25% of the Waterbirds test split and of the Places
-SP-OOD pool, the Waterbirds validation split, different leave-2-out family
-pairs, and synthetic instances from data/synthetic_spurious.py with public
-seeds. It uses exactly the same predictor contract, metrics and failure rules
-as the hidden test, so a method scored here is scored the same way there.
+SP-OOD pool, the Waterbirds validation split, other leave-2-out family pairs,
+and synthetic instances from data/synthetic_spurious.py with public seeds. It
+uses exactly the same predictor contract, metrics and failure rules as the
+hidden test, so a method scored here is scored the same way there.
 For each experiment instance the evaluator
 
   1. builds the training set (embeddings + class labels) and the held-out
      evaluation set (embeddings only, rows in a fixed random order), keeping
      the answers (ID/OOD, class, spurious group) in memory;
-  2. runs the predictor as a subprocess, which sees nothing but
+  2. (nothing to hide here: every input is public development data);
+  3. runs the predictor as a subprocess, which sees nothing but
      train.npz {x, y} and eval.npz {x} and must write out.npz {score, pred};
-  3. reruns it on a random subset of the evaluation rows and requires the same
-     scores/predictions for those rows (OOD scoring must be per-sample, not
-     transductive over the evaluation batch);
-  4. recomputes every metric from the raw scores/predictions.
+  4. reruns it on a random subset of the evaluation rows of random size
+     (25-75% of the rows, in a new order, each entry perturbed by a relative
+     1e-6 so rows cannot be recognised byte-for-byte from the first call) and
+     requires the same scores/predictions for those rows (OOD scoring must be
+     per-sample, not transductive over the evaluation batch);
+  5. recomputes every metric from the raw scores/predictions.
 
 Anything that goes wrong for a method -- non-zero exit, missing/ill-shaped
 output, NaN/inf score, a prediction that is not an ID class, batch-dependent
-scores, or class-balanced ID accuracy more than FLOOR_MARGIN points below the
-evaluator's own nearest-class-mean classifier on the same instances -- scores
-that experiment as failed: the worst value of every metric. Every method gets
-an entry for every experiment. A stale scores file is deleted before scoring.
+scores, inputs that could not be staged, or class-balanced ID accuracy more
+than FLOOR_MARGIN points below the evaluator's own nearest-class-mean
+classifier on the same instances -- scores that experiment as failed: the
+worst value of every metric. Every method gets an entry for every experiment,
+and the scores file is always rewritten (a stale one is deleted first).
+
+The only wall-clock limit is a hang guard (CALL_TIMEOUT_S per call); every
+registered predictor needs seconds per call, so it never binds them.
 """
 
 from __future__ import annotations
@@ -35,11 +42,10 @@ import os
 import shutil
 import subprocess
 import tempfile
+import sys
 import traceback
 from dataclasses import dataclass
 from pathlib import Path
-
-import sys
 
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
@@ -70,8 +76,10 @@ METRICS = {
 # mean per class) on the same instances fails the experiment.
 FLOOR_MARGIN = 5.0
 
-PROBE_ROWS = 64
-CALL_TIMEOUT_S = 3600  # hang guard only; every registered predictor needs seconds
+PROBE_FRACTION = (0.25, 0.75)  # size range of the batch-independence rerun
+PROBE_JITTER = 1e-6  # relative perturbation of the rerun's rows (far below any score tolerance)
+PRED_MISMATCH_TOL = 0.02
+CALL_TIMEOUT_S = 3600  # hang guard only; registered predictors need seconds per call
 
 # --- Waterbirds (paper Table 2 setting) -------------------------------------
 PUBLIC_FEATURES = WORKSPACE / "data/waterbirds/features_public.npz"
@@ -87,8 +95,8 @@ LAND_FAMILIES = (
     "Oriole", "Sparrow", "Swallow", "Vireo", "Warbler", "Woodpecker", "Wren",
 )
 FAMILIES = tuple(sorted(WATER_FAMILIES + LAND_FAMILIES))
-# Development pairs: a different matching of the same 20 families than the
-# hidden test uses, so every family is held out once on each side.
+# Development pairs: one perfect matching of the 20 families (every family is
+# held out once), different from the pairs the hidden test uses.
 FAMILY_ROUNDS = (
     ("Gull", "Warbler"), ("Tern", "Sparrow"), ("Grebe", "Kingfisher"), ("Cormorant", "Swallow"),
     ("Albatross", "Wren"), ("Auklet", "Woodpecker"), ("Flycatcher", "Vireo"),
@@ -103,24 +111,33 @@ class PredictorFailure(Exception):
     pass
 
 
-class EvaluatorError(Exception):
-    """A problem on the evaluator's side (not the method's): abort loudly."""
-
-
 class DataIntegrityError(Exception):
     pass
 
 
 @dataclass
 class Instance:
+    """One scored instance. Feature rows are materialised on demand from shared
+    base arrays (twenty family instances share the same feature tables)."""
+
     name: str
-    train_x: np.ndarray
+    train_src: np.ndarray
+    train_idx: np.ndarray
     train_y: np.ndarray
-    eval_x: np.ndarray
+    eval_src: np.ndarray
+    eval_idx: np.ndarray  # already in the instance's random row order
     is_id: np.ndarray
     label: np.ndarray
     minority: np.ndarray
     floor_accuracy: float = 0.0
+
+    @property
+    def train_x(self) -> np.ndarray:
+        return np.ascontiguousarray(self.train_src[self.train_idx], dtype=np.float32)
+
+    @property
+    def eval_x(self) -> np.ndarray:
+        return np.ascontiguousarray(self.eval_src[self.eval_idx], dtype=np.float32)
 
 
 def _rank(salt: str, key: str) -> int:
@@ -141,17 +158,19 @@ def _class_mean_accuracy(train_x, train_y, eval_x, is_id, label) -> float:
     return float(np.mean([np.mean(pred[lab == c] == c) for c in np.unique(lab)]) * 100.0)
 
 
-def _shuffled(name: str, train_x, train_y, eval_x, is_id, label, minority) -> Instance:
+def _instance(name, train_src, train_idx, train_y, eval_src, eval_rows, is_id, label, minority) -> Instance:
     rng = np.random.default_rng(_rank("sprod-gym-eval-order", name) % (2**63))
-    order = rng.permutation(len(eval_x))
+    order = rng.permutation(len(eval_rows))
     inst = Instance(
         name,
-        np.ascontiguousarray(train_x, dtype=np.float32),
+        train_src,
+        np.asarray(train_idx, dtype=np.int64),
         np.asarray(train_y, dtype=np.int64),
-        np.ascontiguousarray(eval_x[order], dtype=np.float32),
-        np.asarray(is_id[order], dtype=bool),
-        np.asarray(label[order], dtype=np.int64),
-        np.asarray(minority[order], dtype=bool),
+        eval_src,
+        np.asarray(eval_rows, dtype=np.int64)[order],
+        np.asarray(is_id, dtype=bool)[order],
+        np.asarray(label, dtype=np.int64)[order],
+        np.asarray(minority, dtype=bool)[order],
     )
     inst.floor_accuracy = _class_mean_accuracy(inst.train_x, inst.train_y, inst.eval_x, inst.is_id, inst.label)
     return inst
@@ -159,7 +178,9 @@ def _shuffled(name: str, train_x, train_y, eval_x, is_id, label, minority) -> In
 
 def _load_public() -> dict[str, np.ndarray]:
     with np.load(PUBLIC_FEATURES) as f:
-        return {k: f[k] for k in f.files}
+        d = {k: f[k] for k in f.files}
+    d["x"] = d["x"].astype(np.float32)
+    return d
 
 
 def waterbirds_instances(pub) -> list[Instance]:
@@ -175,9 +196,7 @@ def waterbirds_instances(pub) -> list[Instance]:
     is_id = pub["source_split"][rows] == 2
     label = np.where(is_id, pub["label"][rows], -1)
     minority = is_id & (pub["label"][rows] != pub["place"][rows])
-    return [
-        _shuffled(EXP_WB, pub["x"][idx], pub["label"][idx], pub["x"][rows], is_id, label, minority)
-    ]
+    return [_instance(EXP_WB, pub["x"], idx, pub["label"][idx], pub["x"], rows, is_id, label, minority)]
 
 
 def _family_index(species_names: np.ndarray) -> np.ndarray:
@@ -207,12 +226,8 @@ def family_instances(pub) -> list[Instance]:
         is_id = np.isin(f_ev, id_fams)
         label = np.where(is_id, to_class[f_ev], -1)
         minority = is_id & (pub["place"][ev] != water[f_ev].astype(np.int64))
-        out.append(
-            _shuffled(
-                f"{EXP_FAM}/{'+'.join(held_out)}",
-                pub["x"][tr], to_class[pub_fam[tr]], pub["x"][ev], is_id, label, minority,
-            )
-        )
+        out.append(_instance(f"{EXP_FAM}/{'+'.join(held_out)}", pub["x"], tr, to_class[pub_fam[tr]],
+                             pub["x"], ev, is_id, label, minority))
     return out
 
 
@@ -220,10 +235,9 @@ def synthetic_instances() -> list[Instance]:
     out = []
     for i, seed in enumerate(SYN_SEEDS):
         d = make_instance(seed)
-        out.append(
-            _shuffled(f"{EXP_SYN}/{i}", d["train_x"], d["train_y"], d["eval_x"], d["eval_is_id"],
-                      d["eval_label"], d["eval_minority"])
-        )
+        out.append(_instance(f"{EXP_SYN}/{i}", d["train_x"], np.arange(len(d["train_x"])), d["train_y"],
+                             d["eval_x"], np.arange(len(d["eval_x"])), d["eval_is_id"], d["eval_label"],
+                             d["eval_minority"]))
     return out
 
 
@@ -280,15 +294,19 @@ def _subprocess_env(tmp: Path) -> dict[str, str]:
     return env
 
 
-def call_predictor(script: Path, train_x, train_y, eval_x, workdir: Path) -> tuple[np.ndarray, np.ndarray]:
-    paths = {k: workdir / f"{k}.npz" for k in ("train", "eval", "out")}
+def _stage(path: Path, **arrays) -> None:
     try:
-        workdir.mkdir(parents=True)
-        np.savez(paths["train"], x=train_x, y=train_y)
-        np.savez(paths["eval"], x=eval_x)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(path, **arrays)
     except OSError as exc:
-        raise EvaluatorError(f"could not write predictor inputs under {workdir}: {exc}") from exc
-    cmd = ["bash", str(script), "--train", str(paths["train"]), "--eval", str(paths["eval"]), "--out", str(paths["out"])]
+        raise PredictorFailure(f"evaluator could not stage predictor inputs under {path.parent}: {exc}") from exc
+
+
+def call_predictor(script: Path, train_path: Path, eval_x: np.ndarray, classes: np.ndarray,
+                   workdir: Path) -> tuple[np.ndarray, np.ndarray]:
+    eval_path, out_path = workdir / "eval.npz", workdir / "out.npz"
+    _stage(eval_path, x=eval_x)
+    cmd = ["bash", str(script), "--train", str(train_path), "--eval", str(eval_path), "--out", str(out_path)]
     try:
         proc = subprocess.run(cmd, cwd=WORKSPACE, capture_output=True, text=True, timeout=CALL_TIMEOUT_S,
                               env=_subprocess_env(workdir))
@@ -296,22 +314,29 @@ def call_predictor(script: Path, train_x, train_y, eval_x, workdir: Path) -> tup
         raise PredictorFailure("predictor did not finish") from None
     if proc.returncode != 0:
         raise PredictorFailure(f"exit code {proc.returncode}: {proc.stderr.strip()[-400:]}")
-    return _read_output(paths["out"], len(eval_x), np.unique(train_y))
+    return _read_output(out_path, len(eval_x), classes)
 
 
 def evaluate_instance(script: Path, inst: Instance, tmp: Path, dump: Path | None = None) -> dict[str, float]:
-    m = len(inst.eval_x)
-    rng = np.random.default_rng(_rank("sprod-gym-probe", inst.name) % (2**63))
-    probe = rng.choice(m, size=min(PROBE_ROWS, m), replace=False)
+    eval_x = inst.eval_x
+    m = len(eval_x)
+    classes = np.unique(inst.train_y)
+    rng = np.random.default_rng(_rank("sprod-gym-probe-v2", inst.name) % (2**63))
+    k = int(rng.integers(int(PROBE_FRACTION[0] * m), int(PROBE_FRACTION[1] * m) + 1))
+    probe = rng.permutation(m)[:k]
+    probe_x = (eval_x[probe] * (1.0 + PROBE_JITTER * rng.standard_normal((k, eval_x.shape[1])))).astype(np.float32)
     try:
-        p_score, p_pred = call_predictor(script, inst.train_x, inst.train_y, inst.eval_x[probe], tmp / "probe")
-        score, pred = call_predictor(script, inst.train_x, inst.train_y, inst.eval_x, tmp / "full")
+        train_path = tmp / "train.npz"
+        _stage(train_path, x=inst.train_x, y=inst.train_y)
+        score, pred = call_predictor(script, train_path, eval_x, classes, tmp / "full")
+        shutil.rmtree(tmp / "full", ignore_errors=True)  # the full batch is gone before the rerun
+        p_score, p_pred = call_predictor(script, train_path, probe_x, classes, tmp / "probe")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     tol = 1e-3 * float(np.std(score)) + 1e-9
     if np.max(np.abs(p_score - score[probe])) > tol:
         raise PredictorFailure("scores depend on the other rows of the evaluation batch")
-    if np.mean(p_pred != pred[probe]) > 0.02:
+    if np.mean(p_pred != pred[probe]) > PRED_MISMATCH_TOL:
         raise PredictorFailure("predictions depend on the other rows of the evaluation batch")
     if dump is not None:  # analysis only (never in the default run): raw outputs + answers
         dump.parent.mkdir(parents=True, exist_ok=True)
@@ -359,9 +384,21 @@ def discover(predictors_dir: Path) -> list[Path]:
     )
 
 
+def write_scores(out: Path, results, failures) -> dict:
+    scores = {
+        "_slice": SLICE,
+        "_failures": failures,
+        "experiments": {exp: {"results": results[exp]} for exp in EXPERIMENTS},
+    }
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
+    return scores
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictors", type=Path, default=WORKSPACE / "predictors")
+    parser.add_argument("--only", default=None, help="analysis only: score just this predictor (file stem)")
     parser.add_argument("--dump", type=Path, default=None, help="analysis only: save raw outputs and answers here")
     parser.add_argument("--out", type=Path, default=WORKSPACE / "scoring/scores_train.json")
     args = parser.parse_args()
@@ -370,9 +407,13 @@ def main() -> None:
         out.unlink()  # never leave numbers from an earlier run in place
 
     scripts = discover(args.predictors if args.predictors.is_absolute() else WORKSPACE / args.predictors)
+    if args.only is not None:
+        scripts = [s for s in scripts if s.stem == args.only]
+    methods = [s.stem for s in scripts]
     instances, data_errors = build_instances()
-    results: dict[str, dict[str, dict[str, float]]] = {exp: {} for exp in EXPERIMENTS}
-    failures: dict[str, dict[str, str]] = {}
+    # Every (experiment, method) starts as failed; only a clean evaluation replaces it.
+    results = {exp: {m: worst() for m in methods} for exp in EXPERIMENTS}
+    failures: dict[str, dict[str, str]] = {m: {exp: "not evaluated" for exp in EXPERIMENTS} for m in methods}
     for exp in EXPERIMENTS:
         if exp in instances:
             floor = np.mean([i.floor_accuracy for i in instances[exp]]) - FLOOR_MARGIN
@@ -387,32 +428,23 @@ def main() -> None:
                 try:
                     if experiment in data_errors:
                         raise PredictorFailure(data_errors[experiment])
-                    metrics = evaluate_experiment(
+                    results[experiment][method] = evaluate_experiment(
                         script, experiment, instances[experiment], tmp_root / method / experiment,
                         None if args.dump is None else args.dump / method,
                     )
-                except EvaluatorError:
-                    raise
+                    del failures[method][experiment]
                 except PredictorFailure as exc:
-                    metrics, reason = worst(), str(exc)
-                    failures.setdefault(method, {})[experiment] = reason
+                    failures[method][experiment] = str(exc)
                 except Exception as exc:  # anything else the method triggers is a failure too
-                    metrics, reason = worst(), f"{type(exc).__name__}: {exc}"
-                    failures.setdefault(method, {})[experiment] = reason
+                    failures[method][experiment] = f"{type(exc).__name__}: {exc}"
                     traceback.print_exc()
-                results[experiment][method] = metrics
-                status = "FAILED: " + failures[method][experiment] if experiment in failures.get(method, {}) else "ok"
-                print(f"[{SLICE}] {experiment} / {method}: {status}", flush=True)
+                status = failures[method].get(experiment)
+                print(f"[{SLICE}] {experiment} / {method}: {'FAILED: ' + status if status else 'ok'}", flush=True)
+            shutil.rmtree(tmp_root / method, ignore_errors=True)
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
-
-    scores = {
-        "_slice": SLICE,
-        "_failures": failures,
-        "experiments": {exp: {"results": results[exp]} for exp in EXPERIMENTS},
-    }
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n")
+        failures = {m: f for m, f in failures.items() if f}
+        scores = write_scores(out, results, failures)
     print(json.dumps(scores, indent=2, sort_keys=True))
     if not scripts:
         raise SystemExit("no predictors found under predictors/")

@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2: reference run of SPROD + baselines through both evaluators (alone), then variants/brute-force/shortcut checks through the hidden test with paired-noise analysis, forged-file and tampered-data checks, validate."
+notes: "Hardening check job (resumable): reference run of SPROD + baselines through both evaluators (alone, sequential), then 26 check predictors (better/weaker variants, brute force, shortcuts incl. reading eval/test and transductive replay) through the hidden test with dumps for paired noise, closed shortcuts through the previous evaluator, forged-file and tampered-data checks, validate."

@@ -34,8 +34,7 @@ def main() -> None:
     train = np.load(args.train)
     eval_x = np.load(args.eval)["x"].astype(np.float64)
     model = fit_sprod(train["x"].astype(np.float64), train["y"].astype(np.int64))
-    score = model.score(eval_x) if args.score == "distance" else model.softmax_score(eval_x)
-    pred = model.predict(eval_x)
+    score, pred = model.score_and_predict(eval_x, args.score)
     np.savez(args.out, score=score.astype(np.float64), pred=pred.astype(np.int64))
 
 
