@@ -96,7 +96,7 @@ def table(data: dict, title: str, ref_override: dict | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    R = HERE / "results"
+    R = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "results"
     out = {}
     out["test"] = table(merge(R / "test"), "Hidden test (eval/test), every check predictor")
     ref_now = out["test"].get(REFERENCE, {}).get("scores")

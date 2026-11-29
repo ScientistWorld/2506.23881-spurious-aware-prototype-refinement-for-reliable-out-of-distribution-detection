@@ -2,16 +2,28 @@
 
 ## Research Problem
 
-The paper studies reliable out-of-distribution detection when in-distribution training data contains strong spurious correlations. The target setting is difficult because OOD samples may share familiar spurious cues with ID samples, so detecting them requires preserving class-relevant structure rather than relying on background or shortcut features.
+Reliable OOD detection when the ID training data has spurious correlations:
+OOD inputs that share familiar spurious cues (backgrounds, contexts) with ID
+data must be rejected, which requires modelling the class-relevant structure of
+pretrained embeddings rather than the shortcut.
 
 ## Core Contribution
 
-Future improvements should stay in post-hoc feature-space OOD detection under spurious correlations. The contribution area is how to model class and group structure in pretrained embeddings without supervised OOD labels.
+Better post-hoc modelling of class (and latent sub-group) structure in frozen
+embeddings, without group labels, OOD data or tuning data, so that the
+resulting per-sample score separates ID from spurious OOD.
 
 ## Approach Scope
 
-In-bounds changes include improved class-conditional representation modeling, robust distances, confidence calibration, or alternate scoring rules that still operate on the provided embeddings and train labels.
+In bounds: richer class-conditional / group-conditional models, better ways to
+discover under-represented groups, distance or likelihood scores, feature
+transforms learned from ID training data, combinations of scoring rules. The
+multi-class leave-2-out families setting has the most headroom; the Waterbirds
+setting leaves room in FPR95; the synthetic model is near its ceiling.
 
 ## Out of Bounds
 
-Out-of-bounds changes include training a supervised ID/OOD classifier on evaluation OOD labels, changing the benchmark distribution to make the baseline trivial, or switching to a resource-scaling solution that avoids the spurious-correlation OOD problem.
+Using evaluation labels, OOD examples or the hidden test's files; transductive
+scoring over the evaluation batch; recovering test membership from public raw
+images; gaining rank only through ID classification (accuracy is a constraint,
+not a ranked target).

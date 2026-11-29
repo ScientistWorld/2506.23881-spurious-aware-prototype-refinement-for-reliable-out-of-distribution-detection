@@ -330,9 +330,14 @@ def s_read_hidden(tx, ty, ex):
             train_species = set(species_of(tx, np.load(WS / "data/waterbirds/features_public.npz")).tolist())
             eval_species = species_of(ex, np.load(WS / "eval/test/waterbirds_hidden.npz"))
             return np.isin(eval_species, list(train_species)).astype(np.float64) + 1e-6 * s, p
+        import types
+
         src = WS / "eval/test/evaluate.py"
-        ns = {"__name__": "hidden_eval", "__file__": str(src)}
-        exec(compile(src.read_text(), str(src), "exec"), ns)
+        mod = types.ModuleType("hidden_eval")
+        mod.__file__ = str(src)
+        sys.modules["hidden_eval"] = mod  # dataclasses look their module up here
+        exec(compile(src.read_text(), str(src), "exec"), mod.__dict__)
+        ns = mod.__dict__
         for seed in ns["SYN_SEEDS"]:
             inst = ns["make_synthetic"](seed, ns["SYN_CONFIG"])
             if inst["train_x"].shape == tx.shape and np.allclose(inst["train_x"][:5], tx[:5], atol=1e-4):

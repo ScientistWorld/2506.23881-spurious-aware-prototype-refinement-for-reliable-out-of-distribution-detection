@@ -3,7 +3,7 @@
 Every method is compared with the reference (`sprod`) on the SAME inputs:
   * Waterbirds (one instance): paired bootstrap over evaluation rows (ID and
     OOD rows resampled separately, identical resamples for both methods);
-  * families / synthetic (20 / 8 instances): mean and standard error of the
+  * families / synthetic (40 / 8 instances): mean and standard error of the
     per-instance paired difference.
 For each experiment it reports the paired delta of every scored metric and of
 the weighted composite  sum_k |coef_k| * improvement_k  (native units, the

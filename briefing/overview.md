@@ -6,6 +6,16 @@
 
 **Domain:** Computer vision / out-of-distribution detection
 
-The paper proposes SPROD, a post-hoc OOD detector for settings where ID data contains spurious correlations. It refines class prototypes into subgroup prototypes using misclassification patterns in the training embeddings, then scores test samples by nearest-prototype distance. This workspace implements the SPROD algorithm and evaluates it on a controlled SP-OOD feature benchmark with AUROC, FPR@95, AUPR-IN, and ID accuracy.
+The paper proposes SPROD, a post-hoc OOD detector for settings where the ID
+training data contains spurious correlations. It refines class prototypes into
+group prototypes using the training samples' misclassification pattern and
+scores test samples by the distance to the nearest refined prototype.
 
-The validated reproduction reaches `core_claim_plus` on two controlled feature-space settings. The default setting shows SPROD improving AUROC from 80.52 to 100.00 over the initial-prototype baseline; the harder setting improves AUROC from 56.85 to 92.55 while preserving ID accuracy.
+This gym scores any detector that maps (training embeddings, labels, held-out
+embeddings) to per-row ID scores and class predictions, on three settings:
+real ResNet-50 Waterbirds features vs Places SP-OOD (the paper's Table 2
+setting), leave-2-out bird families on the same features (the paper's
+multi-class protocol), and the paper's Appendix-A synthetic feature model. The
+hidden test runs the method on held-out instances only the evaluator holds.
+Reference (SPROD) on the hidden test: AUROC 98.93 / 63.8 / 96.20; the Stage-1
+baseline: 98.75 / 62.1 / 67.36 (see `scoring/reference.json`).

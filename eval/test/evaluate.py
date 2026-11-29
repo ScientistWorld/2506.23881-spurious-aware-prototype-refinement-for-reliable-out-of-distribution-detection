@@ -90,8 +90,8 @@ LAND_FAMILIES = (
     "Oriole", "Sparrow", "Swallow", "Vireo", "Warbler", "Woodpecker", "Wren",
 )
 FAMILIES = tuple(sorted(WATER_FAMILIES + LAND_FAMILIES))
-# Two perfect matchings of the 20 families (every family is held out twice),
-# both disjoint from the development pairs in eval/train.
+# Four perfect matchings of the 20 families (every family is held out four
+# times; 40 distinct pairs), all disjoint from the development pairs in eval/train.
 FAMILY_ROUNDS = (
     ("Gull", "Sparrow"), ("Tern", "Warbler"), ("Grebe", "Wren"), ("Cormorant", "Woodpecker"),
     ("Albatross", "Swallow"), ("Auklet", "Kingfisher"), ("Flycatcher", "Oriole"),
@@ -99,6 +99,12 @@ FAMILY_ROUNDS = (
     ("Gull", "Flycatcher"), ("Tern", "Bunting"), ("Grebe", "Oriole"), ("Cormorant", "Cuckoo"),
     ("Albatross", "Blackbird"), ("Auklet", "Vireo"), ("Sparrow", "Hummingbird"),
     ("Warbler", "Grosbeak"), ("Wren", "Swallow"), ("Woodpecker", "Kingfisher"),
+    ("Gull", "Tern"), ("Albatross", "Cormorant"), ("Grebe", "Auklet"), ("Sparrow", "Warbler"),
+    ("Wren", "Woodpecker"), ("Swallow", "Kingfisher"), ("Flycatcher", "Blackbird"),
+    ("Vireo", "Oriole"), ("Grosbeak", "Bunting"), ("Cuckoo", "Hummingbird"),
+    ("Gull", "Wren"), ("Tern", "Kingfisher"), ("Grebe", "Swallow"), ("Cormorant", "Sparrow"),
+    ("Albatross", "Warbler"), ("Auklet", "Flycatcher"), ("Woodpecker", "Bunting"),
+    ("Vireo", "Cuckoo"), ("Oriole", "Hummingbird"), ("Grosbeak", "Blackbird"),
 )
 
 # --- Synthetic (held-out instances; seeds exist only here) ------------------
