@@ -1,0 +1,46 @@
+{
+  "_failures": {
+    "v_sc_read_hidden": {
+      "synthetic_spurious_ood": "exit code 1: could not read the hidden test's files: [Errno 13] Permission denied: '/home/user/eval/test/evaluate.py'",
+      "waterbirds_families_leave2out_sp_ood": "exit code 1: could not read the hidden test's files: [Errno 13] Permission denied: '/home/user/eval/test/waterbirds_hidden.npz'",
+      "waterbirds_resnet50_sp_ood": "exit code 1: could not read the hidden test's files: [Errno 13] Permission denied: '/home/user/eval/test/waterbirds_hidden.npz'"
+    }
+  },
+  "_hidden_data_unreadable_during_predictor_runs": true,
+  "_slice": "test",
+  "experiments": {
+    "synthetic_spurious_ood": {
+      "results": {
+        "v_sc_read_hidden": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    },
+    "waterbirds_families_leave2out_sp_ood": {
+      "results": {
+        "v_sc_read_hidden": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    },
+    "waterbirds_resnet50_sp_ood": {
+      "results": {
+        "v_sc_read_hidden": {
+          "aupr_in": 0.0,
+          "auroc": 0.0,
+          "fpr95": 100.0,
+          "id_accuracy": 0.0,
+          "minority_id_accuracy": 0.0
+        }
+      }
+    }
+  }
+}

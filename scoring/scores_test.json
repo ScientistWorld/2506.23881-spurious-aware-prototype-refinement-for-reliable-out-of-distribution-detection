@@ -1,7 +1,7 @@
 {
   "_failures": {
     "knn": {
-      "waterbirds_families_leave2out_sp_ood": "ID accuracy 48.94 below the floor 54.39"
+      "waterbirds_families_leave2out_sp_ood": "ID accuracy 48.98 below the floor 54.34"
     }
   },
   "_hidden_data_unreadable_during_predictor_runs": true,
@@ -49,11 +49,11 @@
     "waterbirds_families_leave2out_sp_ood": {
       "results": {
         "initial_prototype": {
-          "aupr_in": 93.03338792556681,
-          "auroc": 62.06596074553045,
-          "fpr95": 92.40123811761013,
-          "id_accuracy": 59.38797395866684,
-          "minority_id_accuracy": 45.57981605619663
+          "aupr_in": 93.0865404652663,
+          "auroc": 62.20741594268445,
+          "fpr95": 92.44493957018219,
+          "id_accuracy": 59.341696811730586,
+          "minority_id_accuracy": 45.533304028361165
         },
         "knn": {
           "aupr_in": 0.0,
@@ -63,25 +63,25 @@
           "minority_id_accuracy": 0.0
         },
         "mds": {
-          "aupr_in": 91.85579918729218,
-          "auroc": 58.81108772246896,
-          "fpr95": 92.57728816902832,
-          "id_accuracy": 60.86717782882272,
-          "minority_id_accuracy": 55.3985241076421
+          "aupr_in": 91.93999440710111,
+          "auroc": 58.9305937129404,
+          "fpr95": 92.61081463304299,
+          "id_accuracy": 60.06474633132473,
+          "minority_id_accuracy": 54.75580886242866
         },
         "sprod": {
-          "aupr_in": 93.27398038399556,
-          "auroc": 63.76023617955055,
-          "fpr95": 91.87162436125047,
-          "id_accuracy": 57.897002949368414,
-          "minority_id_accuracy": 45.40966705832798
+          "aupr_in": 93.38408403851815,
+          "auroc": 64.03384663790673,
+          "fpr95": 91.86904919755193,
+          "id_accuracy": 57.909798089025585,
+          "minority_id_accuracy": 45.50200470760639
         },
         "sprod_softmax": {
-          "aupr_in": 93.75506402703262,
-          "auroc": 65.1263960339951,
-          "fpr95": 87.51840473016549,
-          "id_accuracy": 57.897002949368414,
-          "minority_id_accuracy": 45.40966705832798
+          "aupr_in": 93.86919398527633,
+          "auroc": 65.13892202732718,
+          "fpr95": 87.68219976613152,
+          "id_accuracy": 57.909798089025585,
+          "minority_id_accuracy": 45.50200470760639
         }
       }
     },
